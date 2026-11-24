@@ -107,6 +107,15 @@ h1,h2,h3,p{margin:0}
 .home-btn--bbl{background:var(--surface)}
 .home-btn--alat{background:var(--surface);border-style:dashed}
 .home-btn--lab{background:var(--surface);border-color:var(--hl-edge)}
+.home-btn--poli{background:var(--surface);border-color:var(--pk-edge)}
+.home-btn--poli .hb-ico{background:var(--pk-soft);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--pk-edge)}
+/* Sakura gugur di menu depan: hiasan saja, tidak bisa diklik, berhenti bila menu depan tersembunyi atau gerak dikurangi */
+.sakura{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:2;contain:strict}
+.sakura i{position:absolute;top:-28px;left:var(--x);width:var(--w);height:calc(var(--w) * 1.2);opacity:0;will-change:transform,opacity;animation:sk-jatuh var(--t) linear var(--d) infinite}
+.sakura i::before{content:"";position:absolute;inset:0;opacity:var(--o);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 24'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='1' x2='0' y2='0'%3E%3Cstop offset='0' stop-color='%23E8789F'/%3E%3Cstop offset='1' stop-color='%23F9C4D6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M10 23.5C4.5 20 .5 13.5 1.6 7.6 2.4 3.6 5.2 1.2 8 1.6L10 4.6 12 1.6C14.8 1.2 17.6 3.6 18.4 7.6 19.5 13.5 15.5 20 10 23.5Z' fill='url(%23g)'/%3E%3C/svg%3E") center/contain no-repeat;animation:sk-goyang var(--s) ease-in-out var(--d) infinite alternate}
+@keyframes sk-jatuh{0%{opacity:0;transform:translate3d(0,0,0)}7%{opacity:1}90%{opacity:1}100%{opacity:0;transform:translate3d(0,calc(100vh + 56px),0)}}
+@keyframes sk-goyang{0%{transform:translateX(calc(var(--dx) * -1)) rotate(-30deg) rotateY(0deg)}100%{transform:translateX(var(--dx)) rotate(40deg) rotateY(170deg)}}
+@media (prefers-reduced-motion:reduce){.sakura{display:none}}
 .home-btn--edu{background:var(--pk-soft);border-color:var(--pk-edge)}
 .home-btn--edu .hb-ico{background:var(--pk);color:var(--pk-ink)}
 .alat-off{display:none!important}
@@ -768,6 +777,7 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
 
 <!-- ===== Menu depan (tanpa password; password diminta saat masuk menu) ===== -->
 <div class="home" id="home">
+  <div class="sakura" id="sakura" aria-hidden="true"></div>
   <nav class="home-card" aria-label="Menu">
     <h1 class="brand">
       <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="5.4" stroke-width="1.4"/><path d="M12 6.6v10.8M7.3 9.3l9.4 5.4M7.3 14.7l9.4-5.4" stroke-width="1.4"/></svg></span>
@@ -785,6 +795,7 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
     <p class="home-lede">Mau mengerjakan apa?</p>
     <button type="button" class="home-btn home-btn--cppt" data-go="cppt"><span class="hb-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8l3 3v13H5V4z"/><path d="M9 10h6M9 14h6M9 18h3"/></svg></span><span><span class="hb-t">CPPT</span><span class="hb-s">Dewasa dan anak, konsul WA</span></span><span class="hb-go" aria-hidden="true">›</span></button>
     <button type="button" class="home-btn home-btn--lab" data-go="lab"><span class="hb-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6.5L4.8 18.3A1.8 1.8 0 0 0 6.3 21h11.4a1.8 1.8 0 0 0 1.5-2.7L14 9.5V3"/><path d="M7.5 15h9"/></svg></span><span><span class="hb-t">Hasil lab</span><span class="hb-s">Tempel dari SIMRS, urut tanggal, salin</span></span><span class="hb-go" aria-hidden="true">›</span></button>
+    <button type="button" class="home-btn home-btn--poli" data-go="poli"><span class="hb-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.6 20.4a5 5 0 0 1-7-7l9.8-9.8a5 5 0 0 1 7 7z"/><path d="M8.5 8.5l7 7"/></svg></span><span><span class="hb-t">Riwayat poli</span><span class="hb-s">Kartu per kunjungan, resep dirapikan, salin</span></span><span class="hb-go" aria-hidden="true">›</span></button>
     <button type="button" class="home-btn home-btn--bbl" data-go="bbl"><span class="hb-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M6 21v-2a6 6 0 0 1 12 0v2"/><path d="M10.5 8h.01M13.5 8h.01"/></svg></span><span><span class="hb-t">Lapor bayi</span><span class="hb-s">Bayi baru lahir untuk DPJP</span></span><span class="hb-go" aria-hidden="true">›</span></button>
     <button type="button" class="home-btn home-btn--edu" data-go="edu"><span class="hb-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg></span><span><span class="hb-t">Edukasi</span><span class="hb-s">Pilih materi, tunjukkan QR ke pasien</span></span><span class="hb-go" aria-hidden="true">›</span></button>
     <button type="button" class="home-btn home-btn--alat" data-go="alat"><span class="hb-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h3.5"/></svg></span><span><span class="hb-t">Alat</span><span class="hb-s">Skor, eGFR, cairan, status gizi</span></span><span class="hb-go" aria-hidden="true">›</span></button>
@@ -880,6 +891,11 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
       <section class="sec" id="secLab" aria-labelledby="hL" hidden>
         <div class="sec-head sec-head--card"><span class="tab" aria-hidden="true">L</span><h2 id="hL">Hasil lab</h2><span class="sec-note">Untuk pasien di tab ini; sama dengan Lab di CPPT.</span></div>
         <div class="sec-body"><div id="labBody"></div></div>
+      </section>
+
+      <section class="sec" id="secPoli" aria-labelledby="hR" hidden>
+        <div class="sec-head sec-head--card"><span class="tab" aria-hidden="true">R</span><h2 id="hR">Riwayat poli</h2><span class="sec-note">Untuk pasien di tab ini; sama dengan Riwayat poli di S CPPT.</span></div>
+        <div class="sec-body"><div id="poliBody"></div></div>
       </section>
 
       <section class="sec" id="secBBL" aria-labelledby="hB" hidden>
@@ -1077,7 +1093,7 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
   // Ceklis gejala. Id yang sama di dua grup = gejala yang sama (tidak ditulis dobel).
   // Grup "umum" menggabungkan umum, paru, jantung, dan cerna (sering muncul bersama pada satu pasien);
   // subs = kelompok kecil di dalam panelnya, items dihitung dari subs (lihat di bawah).
-  // bb = baris BAB/BAK: bagian sendiri di S, selalu tampil, bawaan "tidak ada keluhan"; label = kata sesudah "BAB"/"BAK".
+  // bb = baris BAB/BAK: bagian sendiri di S, selalu tampil, bawaan belum diklik (sesudah aktif: "tidak ada keluhan"); label = kata sesudah "BAB"/"BAK".
   const GX = [
     { id: 'umum', lab: 'Umum, paru, jantung, cerna', subs: [
       ['Umum', [['demam', 'demam'], ['menggigil', 'menggigil'], ['lemas', 'lemas'], ['anoreksia', 'nafsu makan turun'], ['bbturun', 'BB turun'], ['keringat', 'keringat malam']]],
@@ -1103,6 +1119,7 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
   const DUR = ['jam', 'hari', 'minggu', 'bulan', 'tahun'];
   const USIA_U = ['tahun', 'bulan', 'hari'];
   const KU = ['baik', 'tampak sakit ringan', 'tampak sakit sedang', 'tampak sakit berat'];
+  const KU_DEF = 2;   // KU bawaan TTV utama: tampak sakit sedang (TTV tambahan tetap kosong)
   const KES = ['CM', 'apatis', 'delirium', 'somnolen', 'sopor', 'koma'];
   const O2 = [
     { l: 'udara ruang', o: 'udara ruang' },
@@ -1600,15 +1617,16 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
     const pf = {};
     PF.forEach(L => { pf[L.id] = freshLine(L, !L.optional || !!settings.pfOnDef[L.id]); });
     // v3: neurologi lengkap bawaan "tidak dilakukan" (v1/v2: bawaan normal, lihat hydrate)
+    // v4: BAB/BAK bawaan belum diklik, KU bawaan tampak sakit sedang (v1-v3: BAB/BAK aktif, KU kosong)
     return {
-      v: 3, who: who || prefs.who, kind: kind || prefs.kind,
+      v: 4, who: who || prefs.who, kind: kind || prefs.kind,
       s: { auto: false, allo: false, alloW: '', ku: '', durN: '', durU: 1, rps: '', rps2: '', hari: '', fu: '', bebas: '' },   // bebas = kolom S bebas dari versi sebelumnya
       gx: {}, gxOpen: [],
-      bb: { on: true, bab: '', bak: '' },   // BAB/BAK: on = ditulis (bawaan "tidak ada keluhan"); bab/bak = keterangan tiap baris
+      bb: { on: false, bab: '', bak: '' },   // BAB/BAK: bawaan belum diklik (tidak ditulis); on = ditulis, mulai dari "tidak ada keluhan"; bab/bak = keterangan tiap baris
       amp: { m: '', p: '', l: '', e: '' },
       rw: {}, rwAdd: [], rwCustom: [], rwK: '', rwPoli: [],
       obg: { on: false, g: '', p: '', a: '', hpht: '', hamil: null, menarche: '', siklus: null, siklusH: '', lama: '', dismen: null, kb: null, kbK: '', sc: null, scN: '', ket: '' },
-      o: { jam: '', ku: null, kes: 0, gcsOn: true, e: '4', vv: '5', m: '6', td: '', n: '', rr: '', s: '', spo2: '', o2: null, o2k: '', nyeri: '', nyS: 0, wb: null, flacc: [null, null, null, null, null], gds: '' },
+      o: { jam: '', ku: KU_DEF, kes: 0, gcsOn: true, e: '4', vv: '5', m: '6', td: '', n: '', rr: '', s: '', spo2: '', o2: null, o2k: '', nyeri: '', nyS: 0, wb: null, flacc: [null, null, null, null, null], gds: '' },
       tv: [],
       ant: { usia: '', usiaU: 0, bb: '', tb: '', sex: null, idn: '', umur: '' },   // idn = nama/no. RM, umur = teks umur; keduanya ditempel dari ERM untuk baris "atas nama" konsul WA
       ps: { on: false, a: null, aAct: [], cspine: false, b: null, nadi: null, irama: null, bleed: null, bleedK: '', lat: null, jejas: null, jejasK: '' },
@@ -1661,10 +1679,10 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
   }
   function hydrate(d) {
     const s = fresh();
-    if (!d || [1, 2, 3].indexOf(d.v) < 0) return s;
+    if (!d || [1, 2, 3, 4].indexOf(d.v) < 0) return s;
     // Isian versi sebelum v3: neurologi lengkap bawaannya normal. Blok yang belum diaktifkan dimulai dari "tidak dilakukan";
     // blok yang sudah aktif dipertahankan apa adanya (sudah tampil dan tertulis normal).
-    const nlOld = d.v !== 3;
+    const nlOld = d.v < 3;
     try {
       // indeks pilihan harus valid
       const fix = (obj, k, n) => { if (obj[k] !== null && !inIdx(obj[k], n)) obj[k] = null; };
@@ -1772,9 +1790,16 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
         dst.v = keepOrder(dst.v, src.v);
         dst.d = keepOrder(dst.d, src.d);
       });
-      // Isian dari versi sebelum ada bagian BAB/BAK: pasien yang sudah diisi tidak tiba-tiba ditulis "tidak ada keluhan",
-      // kecuali sudah ada keluhan BAB/BAK yang diklik (keluhan itu tetap ditulis)
-      if (!d.bb && !isBlank(s) && !GX.some(G => G.bb && gxItems(G).some(it => s.gx[it[0]]))) s.bb.on = false;
+      // Isian dari versi sebelum ada bagian BAB/BAK: tetap tidak ditulis, kecuali sudah ada keluhan BAB/BAK yang diklik
+      // (keluhan itu tetap ditulis)
+      if (!d.bb && GX.some(G => G.bb && gxItems(G).some(it => s.gx[it[0]]))) s.bb.on = true;
+      // Sebelum v4 bawaannya BAB/BAK aktif dan KU kosong. Pasien yang belum diisi sama sekali ikut bawaan baru
+      // (BAB/BAK belum diklik, KU tampak sakit sedang); pasien yang sudah diisi dibiarkan apa adanya.
+      if (d.v < 4) {
+        const lama = fresh(s.who, s.kind);
+        lama.bb.on = true; lama.o.ku = null;
+        if (isBlank(s, lama)) { s.bb.on = false; s.o.ku = KU_DEF; }
+      }
     } catch (e) { return fresh(); }
     return s;
   }
@@ -1883,7 +1908,8 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
   function saveFlush() { if (!saveTimer || !db) return; clearTimeout(saveTimer); saveTimer = 0; saveNow(); }
   // Isian pasien masih sama dengan keadaan kosong? Panel gejala yang dibuka, riwayat yang diklik lalu dibatalkan,
   // kartu riwayat poli yang belum diisi, dan tanda "sudah dicek" di PF tidak dihitung.
-  function isBlank(st) {
+  // ref = keadaan kosong pembanding (bawaan: pasien baru dengan bawaan sekarang)
+  function isBlank(st, ref) {
     const norm = x => {
       const c = JSON.parse(JSON.stringify(x));
       c.gxOpen = [];
@@ -1892,7 +1918,7 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
       Object.keys(c.pf || {}).forEach(k => { c.pf[k].tk = false; });
       return JSON.stringify(c);
     };
-    return norm(st) === norm(fresh(st.who, st.kind));
+    return norm(st) === norm(ref || fresh(st.who, st.kind));
   }
   const anyFilled = () => !!db && db.list.some(p => !isBlank(p.st));
   function addPatient() {
@@ -1986,18 +2012,21 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
     renderTabs();
     // mode ringkas (Dewasa/Anak): hanya bagian S; O, A, P tidak ditampilkan dan tidak ditulis (isiannya tetap tersimpan)
     const bbl = state.who === 'bbl', onlyS = !bbl && appMode === 'ringkas', alat = area === 'alat' && !bbl;
-    const labA = area === 'lab' && !bbl;
+    const labA = area === 'lab' && !bbl, poliA = area === 'poli' && !bbl;
     $('#secAlat').hidden = !alat;
     $('#secLab').hidden = !labA;
-    if (labA) {
+    $('#secPoli').hidden = !poliA;
+    // Hasil lab dan Riwayat poli: menu sendiri, hanya bagian itu (isian sama dengan di CPPT)
+    if (labA || poliA) {
       ['#secPt', '#secS', '#secO', '#secA', '#secP', '#secBBL'].forEach(s => { $(s).hidden = true; });
-      ['#ptBody', '#ptTog', '#sBody', '#oBody', '#bblBody', '#fluidBox', '#alatBody'].forEach(s => { $(s).textContent = ''; });
-      renderLabArea();
+      ['#ptBody', '#ptTog', '#sBody', '#oBody', '#bblBody', '#fluidBox', '#alatBody', labA ? '#poliBody' : '#labBody'].forEach(s => { $(s).textContent = ''; });
+      if (labA) renderLabArea(); else renderPoliArea();
       syncModes(); applySecs(); measureBar(); updateSums();
-      growAll($$('textarea', $('#labBody')).filter(t => t.offsetParent));
+      growAll($$('textarea', $(labA ? '#labBody' : '#poliBody')).filter(t => t.offsetParent));
       return;
     }
     $('#labBody').textContent = '';
+    $('#poliBody').textContent = '';
     if (alat) {
       ['#secS', '#secO', '#secA', '#secP', '#secBBL'].forEach(s => { $(s).hidden = true; });
       $('#secPt').hidden = false;
@@ -2041,6 +2070,25 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
     const L = [{ t: 'Laboratorium:', c: 'Laboratorium:' }];
     lines.forEach(x => L.push({ t: waBold(x), c: cPlain(x), p: x, b: true }));
     return L;
+  }
+
+  /* ================= Riwayat poli (menu sendiri): kartu yang sama dengan Riwayat poli di S CPPT ================= */
+  function renderPoliArea() {
+    const b = $('#poliBody');
+    b.textContent = '';
+    b.appendChild(blk('S:poli', poliEl));
+    b.appendChild(h('p', { class: 'hint' }, 'Semua yang diisi di sini juga masuk ke Riwayat poli di S CPPT pasien ini (asesmen awal), ditulis paling bawah.'));
+  }
+  // Lembar Riwayat poli: teks polos (sama di WA dan EMR), satu blok per kunjungan dipisah baris kosong
+  function buildPoliSheet() {
+    const L = [];
+    state.rwPoli.forEach(e => {
+      const ls = poliLines(e);
+      if (!ls.length) return;
+      if (L.length) L.push({ t: '', c: '' });
+      ls.forEach(x => L.push({ t: x, c: x }));
+    });
+    return L.length ? L : [{ t: '', hint: 'Belum ada riwayat poli. Klik "+ Tambah" lalu isi kartunya.' }];
   }
 
   /* ================= Alat: skor, status gizi, eGFR, cairan ================= */
@@ -2788,16 +2836,34 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
     }
     return w;
   }
-  // BAB dan BAK: bagian sendiri, bawaan aktif dan "tidak ada keluhan"; keluhan diklik seperti ceklis gejala
+  // BAB dan BAK: bagian sendiri, bawaan belum diklik (tidak ditulis). Klik "tidak ada keluhan" atau keluhannya = aktif;
+  // sesudah aktif baris yang belum diklik ditulis "tidak ada keluhan", keluhan diklik seperti ceklis gejala.
   const BB_PH = { bab: 'keterangan, mis. terakhir kemarin', bak: 'keterangan, mis. via kateter' };
   function bbEl() {
-    const x = state.bb;
+    const x = state.bb, BG = GX.filter(G => G.bb);
+    const kosongkan = () => BG.forEach(G => { gxItems(G).forEach(it => { delete state.gx[it[0]]; }); x[G.id] = ''; });
     const box = h('div', { class: 'bb' });
     box.appendChild(h('div', { class: 'sub-head' }, h('h3', null, 'BAB dan BAK'),
-      chip({ l: x.on ? 'Aktif' : 'Aktifkan' }, x.on, () => { x.on = !x.on; refresh(['S:bb']); }, 'bb:on', 'chip--sm'),
-      h('span', { class: 'hint' }, x.on ? 'Bawaan tidak ada keluhan. Klik keluhan: sekali (+), dua kali (-), tiga kali hapus.' + (state.kind === 'awal' ? ' Ditulis paragraf sendiri di bawah RPS.' : '') : 'Tidak ditulis.')));
-    if (!x.on) return box;
-    GX.filter(G => G.bb).forEach(G => {
+      chip({ l: x.on ? 'Aktif' : 'Aktifkan' }, x.on, () => {
+        if (!x.on) { x.on = true; refresh(['S:bb']); return; }
+        // dimatikan = keluhan dan keterangan BAB/BAK dikosongkan (bisa diurungkan), supaya tampilan "belum diklik" tetap jujur
+        undoable('BAB dan BAK tidak ditulis', () => { x.on = false; kosongkan(); refresh(['S:bb']); });
+      }, 'bb:on', 'chip--sm'),
+      h('span', { class: 'hint' }, x.on ? 'Klik keluhan: sekali (+), dua kali (-), tiga kali hapus.' + (state.kind === 'awal' ? ' Ditulis paragraf sendiri di bawah RPS.' : '') : 'Belum diklik, tidak ditulis. Klik "tidak ada keluhan" atau keluhannya.')));
+    if (!x.on) {
+      // belum aktif: semua pilihan tampil tanpa tanda; klik mana saja = aktif (sisa isian lama dibuang dulu)
+      const mulai = fn => () => { kosongkan(); x.on = true; if (fn) fn(); refresh(['S:bb']); };
+      BG.forEach(G => {
+        const none = chip({ l: 'tidak ada keluhan' }, false, mulai(null), 'bb:none:' + G.id, 'chip--sm');
+        const items = gxItems(G).map(it => h('span', { class: 'gx-item' }, h('button', {
+          type: 'button', class: 'gx', 'aria-label': G.lab + ' ' + it[1] + ', belum ditanyakan. Klik untuk ganti.', 'data-fk': 'gx:i:' + it[0],
+          onclick: mulai(() => { state.gx[it[0]] = { st: 1, d: '' }; })
+        }, it[1])));
+        box.appendChild(row(G.lab, [none, items]));
+      });
+      return box;
+    }
+    BG.forEach(G => {
       const items = gxItems(G);
       const isDef = () => !items.some(it => state.gx[it[0]]) && !clean(x[G.id]);
       const none = chip({ l: 'tidak ada keluhan' }, isDef(), () => {
@@ -5539,7 +5605,8 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
 
   /* ================= Lembar (laporan WA) & bagian turunan ================= */
   // Tampilan lembar: 'bbl' (lapor bayi) atau 'wa' (konsul WhatsApp; bagian S, O, A, P di dalamnya bisa disalin untuk CPPT)
-  const sheetMode = () => (state.who === 'bbl' ? 'bbl' : area === 'lab' ? 'lab' : 'wa');
+  const sheetMode = () => (state.who === 'bbl' ? 'bbl' : area === 'lab' ? 'lab' : area === 'poli' ? 'poli' : 'wa');
+  const copyLbl = () => (state && sheetMode() === 'poli' ? 'Salin' : 'Salin WA');
   // Perbarui daftar baris secara bertahap: baris yang sama tidak digambar ulang
   function patchList(box, keys, mk) {
     const old = box._k || [], kids = box.children;
@@ -5575,14 +5642,14 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
     body.textContent = '';
     body._mode = mode;
     const lines = h('div', { class: 'sh-lines' });
-    body.appendChild(h('section', { class: 'sh-sec rep', 'aria-label': mode === 'bbl' ? 'Lapor bayi baru lahir' : mode === 'lab' ? 'Hasil lab' : 'Konsul WhatsApp' }, lines));
+    body.appendChild(h('section', { class: 'sh-sec rep', 'aria-label': mode === 'bbl' ? 'Lapor bayi baru lahir' : mode === 'lab' ? 'Hasil lab' : mode === 'poli' ? 'Riwayat poli' : 'Konsul WhatsApp' }, lines));
     body._secs = { rep: { lines: lines } };
   }
   function renderSheet() {
     const body = $('#sheetBody'), mode = sheetMode();
     if (body._mode !== mode) sheetSkeleton(body, mode);
     syncSheetHead(mode);
-    const items = mode === 'bbl' ? bblLines().map(t => ({ t: t })) : mode === 'lab' ? buildLabSheet() : buildWA();
+    const items = mode === 'bbl' ? bblLines().map(t => ({ t: t })) : mode === 'lab' ? buildLabSheet() : mode === 'poli' ? buildPoliSheet() : buildWA();
     const has = {};
     items.forEach(x => { if (x.k && !x.h && !x.hint && x.t !== '') has[x.k] = 1; });
     body._items = items;
@@ -5590,8 +5657,16 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
   }
   function syncSheetHead(mode) {
     const lab = curPat().label;
-    $('#waBar').hidden = mode === 'lab';
-    $('#btnSoap').hidden = mode === 'bbl';
+    $('#waBar').hidden = mode === 'lab' || mode === 'poli';
+    $('#btnSoap').hidden = mode === 'bbl' || mode === 'poli';
+    $$('.js-copyall').forEach(b => { b.title = mode === 'poli' ? 'Salin riwayat poli (teks polos, bisa untuk WA atau CPPT di EMR)' : 'Salin seluruh pesan WhatsApp'; const l = $('.lbl', b); if (l && l.textContent !== 'Tersalin') l.textContent = copyLbl(); });
+    if (mode === 'poli') {
+      $('#sheetTitle').textContent = 'RIWAYAT POLI';
+      $('#sheetSub').textContent = lab + ' · teks polos';
+      $('#sheetFoot').textContent = 'Sama persis dengan yang ditulis di S CPPT. Huruf kecil otomatis kecuali DPJP.';
+      if (!document.documentElement.classList.contains('sheet-open')) $('#btnJump').textContent = 'Lihat hasil';
+      return;
+    }
     $('#btnSoap').textContent = mode === 'lab' ? 'Salin polos' : 'Salin SOAP';
     if (mode === 'lab') {
       $('#btnSoap').title = 'Salin hasil lab untuk CPPT di EMR: tanpa tanda bintang tebal, nilai abnormal diberi *';
@@ -5810,16 +5885,16 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
   function copyAll() {
     if (!state) return;
     const mode = sheetMode();
-    copyText(mode === 'bbl' ? bblLines().join('\n') : mode === 'lab' ? waText(buildLabSheet().filter(x => !x.hint)) : waText(buildWA()), mode === 'bbl' ? 'Laporan' : mode === 'lab' ? 'Hasil lab' : 'Konsul WA').then(ok => {
+    copyText(mode === 'bbl' ? bblLines().join('\n') : mode === 'lab' ? waText(buildLabSheet().filter(x => !x.hint)) : mode === 'poli' ? waText(buildPoliSheet().filter(x => !x.hint)) : waText(buildWA()), mode === 'bbl' ? 'Laporan' : mode === 'lab' ? 'Hasil lab' : mode === 'poli' ? 'Riwayat poli' : 'Konsul WA').then(ok => {
       if (!ok) return;
       $$('.js-copyall .lbl').forEach(l => { l.textContent = 'Tersalin'; });
       clearTimeout(flashT);
-      flashT = setTimeout(() => $$('.js-copyall .lbl').forEach(l => { l.textContent = 'Salin WA'; }), 1500);
+      flashT = setTimeout(() => $$('.js-copyall .lbl').forEach(l => { l.textContent = copyLbl(); }), 1500);
     });
   }
   // Salin per bagian dan Salin SOAP: teks polos untuk CPPT di EMR (tanpa tanda bintang)
   function copySection(k) { if (state && state.who !== 'bbl') copyText(waSectionText(buildWA(), k), WA_NAME[k]); }
-  function copySoap() { if (!state || state.who === 'bbl') return; if (sheetMode() === 'lab') { copyText(buildLabSheet().filter(x => !x.hint).map(x => x.c).join('\n'), 'Hasil lab'); return; } copyText(soapText(buildWA()), 'SOAP'); }
+  function copySoap() { if (!state || state.who === 'bbl' || sheetMode() === 'poli') return; if (sheetMode() === 'lab') { copyText(buildLabSheet().filter(x => !x.hint).map(x => x.c).join('\n'), 'Hasil lab'); return; } copyText(soapText(buildWA()), 'SOAP'); }
 
   /* ================= Modal: atur default & sumber ================= */
   let modalView = null, modalReturn = null, modalPopSkip = false;
@@ -6106,7 +6181,7 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
 
   /* ================= Menu depan & area (CPPT, Lapor bayi, Edukasi) ================= */
   let area = null, pendingArea = null;
-  const AREA_NAMA = { cppt: 'CPPT', bbl: 'Lapor bayi', edu: 'Edukasi', alat: 'Alat', lab: 'Hasil lab' };
+  const AREA_NAMA = { cppt: 'CPPT', bbl: 'Lapor bayi', edu: 'Edukasi', alat: 'Alat', lab: 'Hasil lab', poli: 'Riwayat poli' };
   // Pasien Lapor bayi dan pasien CPPT punya daftar tab sendiri-sendiri
   function inArea(p, a) { return (p.st.who === 'bbl') === (a === 'bbl'); }
   function newAreaPatient(a) {
@@ -6135,13 +6210,13 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
     const edu = a === 'edu';
     $('#edu').hidden = !edu;
     $('.desk').hidden = edu; $('.dock').hidden = edu; $('.bar-pt').hidden = edu;
-    $('.modes').hidden = edu || a === 'lab'; $('#btnNew').hidden = edu;
+    $('.modes').hidden = edu || a === 'lab' || a === 'poli'; $('#btnNew').hidden = edu;
     $('#segWho').hidden = a === 'bbl';
     $('#segKind').classList.toggle('alat-off', a === 'alat');
     if (edu) { renderEdu(); measureBar(); window.scrollTo(0, 0); bumpIdle(); return; }
     if (db) {
       if (!db.lastCur) db.lastCur = { cppt: null, bbl: null };
-      const lk = a === 'bbl' ? 'bbl' : 'cppt';   // Alat dan Hasil lab memakai pasien CPPT yang sama
+      const lk = a === 'bbl' ? 'bbl' : 'cppt';   // Alat, Hasil lab, dan Riwayat poli memakai pasien CPPT yang sama
       const list = db.list.filter(p => inArea(p, lk));
       let id = db.lastCur[lk];
       if (!list.some(p => p.id === id)) id = list.some(p => p.id === db.cur) ? db.cur : (list[0] && list[0].id);
@@ -6293,7 +6368,7 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
     if (key && !noSave) saveChain = saveChain.then(() => encSave(key, json, filled)).then(() => true, () => false);
   }
   function clearPage() {
-    ['#ptTog', '#ptBody', '#sBody', '#oBody', '#bblBody', '#fluidBox', '#alatBody', '#labBody', '#ptabs', '#waBar', '#modalBody', '#toast', '#sheetSub'].forEach(s => { const el = $(s); if (el) el.textContent = ''; });
+    ['#ptTog', '#ptBody', '#sBody', '#oBody', '#bblBody', '#fluidBox', '#alatBody', '#labBody', '#poliBody', '#ptabs', '#waBar', '#modalBody', '#toast', '#sheetSub'].forEach(s => { const el = $(s); if (el) el.textContent = ''; });
     const body = $('#sheetBody');
     body.textContent = ''; body._mode = null; body._secs = null; body._items = null;
     $('#waBar')._sig = null;
@@ -6397,6 +6472,18 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
   document.body.appendChild(dl);
   $('#lockForm').addEventListener('submit', tryUnlock);
   $$('[data-go]').forEach(b => b.addEventListener('click', () => goArea(b.getAttribute('data-go'))));
+  // Sakura gugur di menu depan: kelopak dengan posisi, ukuran, dan kecepatan acak; delay negatif = sudah berjatuhan saat dibuka
+  (function sakura() {
+    const box = $('#sakura');
+    if (!box) return;
+    const r = (a, b) => a + Math.random() * (b - a);
+    const n = Math.round(Math.min(18, Math.max(10, (window.innerWidth || 400) / 45)));
+    for (let i = 0; i < n; i++) {
+      const t = r(9, 17), el = document.createElement('i');
+      el.style.cssText = '--x:' + r(-2, 98).toFixed(1) + '%;--w:' + r(9, 16).toFixed(1) + 'px;--t:' + t.toFixed(1) + 's;--d:' + (-r(0, t)).toFixed(1) + 's;--s:' + r(2.2, 4).toFixed(1) + 's;--dx:' + (r(18, 55) * (Math.random() < .5 ? -1 : 1)).toFixed(0) + 'px;--o:' + r(.6, .92).toFixed(2);
+      box.appendChild(el);
+    }
+  })();
   $('#lockBack').addEventListener('click', showHome);
   $('#btnHome').addEventListener('click', showHome);
   $('#eduCari').addEventListener('input', eduCari);
