@@ -125,6 +125,68 @@ h1,h2,h3,p{margin:0}
 .lock-dest{display:inline-block;padding:1px 8px;border-radius:5px;background:var(--pk-soft);color:var(--ink);font-weight:800}
 @media (prefers-reduced-motion:reduce){.home-btn:hover{transform:none}}
 
+.home-btn--v2{background:var(--hl-tint);border-color:var(--hl-edge)}
+.home-btn--v2 .hb-ico{background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 2px var(--hl-edge)}
+.home-btn--tpl{background:var(--surface);border-color:var(--pk-edge)}
+.home-btn--tpl .hb-ico{background:var(--pk-soft);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--pk-edge)}
+.home-btn--lain{background:var(--surface);border-style:dashed}
+.home-btn--lain .hb-chev{display:inline-block;transition:transform .15s}
+.home-btn--lain[aria-expanded="true"] .hb-chev{transform:rotate(90deg)}
+.home-sub{display:grid;gap:8px;margin:-4px 0 0 18px;padding-left:12px;border-left:2px solid var(--rule)}
+.home-sub[hidden]{display:none}
+.home-btn--sub{min-height:60px;padding:8px 14px;grid-template-columns:36px minmax(0,1fr) auto}
+.home-btn--sub .hb-ico{width:36px;height:36px}
+.home-btn--sub .hb-t{font-size:16px}
+.home-btn--sub .hb-s{font-size:12.5px}
+@media (prefers-reduced-motion:reduce){.home-btn--lain .hb-chev{transition:none}}
+
+/* ===== CPPT v2 (edit langsung di teks chat) & Template ===== */
+.v2,.tpl{max-width:980px;margin:0 auto;padding-block:16px 130px;padding-inline:var(--gutter)}
+.tpl{padding-bottom:60px}
+.v2-tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:10px 12px;border:1.5px dashed var(--rule);border-radius:12px}
+.v2-tools select{flex:1 1 200px;min-width:0}
+.v2-tools .hint{flex-basis:100%}
+.v2-sec{margin-top:10px;border:1.5px solid var(--rule);border-radius:12px;background:var(--surface);overflow:hidden}
+.v2-h{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:6px 8px 6px 10px;background:var(--hl-tint);border-bottom:1.5px solid var(--rule)}
+.v2-sec--pk .v2-h{background:var(--pk-soft)}
+.v2-sec.shut .v2-h{border-bottom:0}
+.v2-tog{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:0;border:0;background:transparent;color:var(--ink);text-align:left}
+.v2-k{min-width:30px;height:30px;padding:0 6px;flex:none;display:grid;place-items:center;border-radius:7px;background:var(--tab-bg);color:var(--tab-fg);font-family:var(--f-mono);font-size:15px;font-weight:700}
+.v2-sec--pk .v2-k{background:var(--pk);color:var(--pk-ink)}
+.v2-t{font-size:16px;font-weight:800}
+.v2-sum{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;color:var(--muted)}
+.v2-sec:not(.shut) .v2-sum{display:none}
+.v2-ta{display:block;width:100%;min-height:44px;padding:10px 12px;border:0;border-radius:0;background:var(--surface);color:var(--ink);font:15px/1.5 var(--f-ui);resize:none;overflow:hidden}
+.v2-ta:focus{outline:2px solid var(--hl-edge);outline-offset:-2px}
+.v2-sec.shut .v2-ta{display:none}
+.v2-empty{margin-top:14px;color:var(--muted)}
+.v2-bar .edu-info{flex:1;min-width:0;font-size:13px}
+.tpl-head h2{font-size:22px;font-weight:800}
+.tpl-head p{color:var(--muted);margin-top:4px}
+.tpl-head code{font-family:var(--f-mono);font-size:.92em;padding:0 4px;border-radius:4px;background:var(--hl-tint);color:var(--ink)}
+.tpl-tools{position:sticky;top:calc(var(--bar-h) + env(safe-area-inset-top,0px));z-index:5;display:flex;gap:8px;align-items:center;padding-block:12px;background:var(--ground)}
+.tpl-tools .in{flex:1}
+.tpl-grup{margin-top:14px}
+.tpl-grup h3{margin-bottom:8px;font-size:12.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+.tpl-card{margin-top:8px;border:1.5px solid var(--rule);border-radius:12px;background:var(--surface);overflow:hidden}
+.tpl-card.def{border-color:var(--hl-edge)}
+.tpl-ch{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:9px 12px;background:var(--pk-soft)}
+.tpl-card.def .tpl-ch{background:var(--hl-tint)}
+.tpl-nm{font-size:16px;font-weight:800;margin-right:auto}
+.tpl-pill{padding:1px 8px;border-radius:999px;border:1px solid var(--rule);background:var(--surface);font-size:12px;font-weight:700;color:var(--ink-2)}
+.tpl-pre{margin:0;padding:10px 12px;white-space:pre-wrap;word-break:break-word;font:14px/1.5 var(--f-ui);color:var(--ink);max-height:9.5em;overflow:hidden;position:relative}
+.tpl-card.open .tpl-pre{max-height:none}
+.tpl-acts{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 12px}
+.tpl-acts .armed{background:var(--hl);border-color:var(--hl-edge)}
+.tpl-ed{display:grid;gap:8px;padding:12px}
+.tpl-ed-row{display:flex;flex-wrap:wrap;gap:8px}
+.tpl-ed-row .in{flex:1 1 180px}
+.tpl-ed textarea.in{min-height:180px;font:14px/1.5 var(--f-ui);resize:vertical}
+.tpl-ex{margin-top:28px;padding-top:14px;border-top:1px solid var(--rule)}
+.tpl-ex h3{font-size:15px;font-weight:800}
+.tpl-ex textarea{margin-top:8px;min-height:80px;font-family:var(--f-mono);font-size:12px}
+.tpl-ex .tpl-acts{padding:8px 0 0}
+
 /* ===== Edukasi (mode dokter, di dalam aplikasi) ===== */
 .edu{max-width:980px;margin:0 auto;padding-block:20px 130px;padding-inline:var(--gutter)}
 .edu-head h2{font-size:22px;font-weight:800}
@@ -794,11 +856,16 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
     </svg>
     <p class="home-lede">Mau mengerjakan apa?</p>
     <button type="button" class="home-btn home-btn--cppt" data-go="cppt"><span class="hb-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8l3 3v13H5V4z"/><path d="M9 10h6M9 14h6M9 18h3"/></svg></span><span><span class="hb-t">CPPT</span><span class="hb-s">Dewasa dan anak, konsul WA</span></span><span class="hb-go" aria-hidden="true">›</span></button>
-    <button type="button" class="home-btn home-btn--lab" data-go="lab"><span class="hb-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6.5L4.8 18.3A1.8 1.8 0 0 0 6.3 21h11.4a1.8 1.8 0 0 0 1.5-2.7L14 9.5V3"/><path d="M7.5 15h9"/></svg></span><span><span class="hb-t">Hasil lab</span><span class="hb-s">Tempel dari SIMRS, urut tanggal, salin</span></span><span class="hb-go" aria-hidden="true">›</span></button>
-    <button type="button" class="home-btn home-btn--poli" data-go="poli"><span class="hb-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.6 20.4a5 5 0 0 1-7-7l9.8-9.8a5 5 0 0 1 7 7z"/><path d="M8.5 8.5l7 7"/></svg></span><span><span class="hb-t">Riwayat poli</span><span class="hb-s">Kartu per kunjungan, resep dirapikan, salin</span></span><span class="hb-go" aria-hidden="true">›</span></button>
+    <button type="button" class="home-btn home-btn--v2" data-go="v2"><span class="hb-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12.5h5"/></svg></span><span><span class="hb-t">CPPT v2</span><span class="hb-s">Langsung edit di teks chat, satu tempat</span></span><span class="hb-go" aria-hidden="true">›</span></button>
     <button type="button" class="home-btn home-btn--bbl" data-go="bbl"><span class="hb-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M6 21v-2a6 6 0 0 1 12 0v2"/><path d="M10.5 8h.01M13.5 8h.01"/></svg></span><span><span class="hb-t">Lapor bayi</span><span class="hb-s">Bayi baru lahir untuk DPJP</span></span><span class="hb-go" aria-hidden="true">›</span></button>
     <button type="button" class="home-btn home-btn--edu" data-go="edu"><span class="hb-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg></span><span><span class="hb-t">Edukasi</span><span class="hb-s">Pilih materi, tunjukkan QR ke pasien</span></span><span class="hb-go" aria-hidden="true">›</span></button>
-    <button type="button" class="home-btn home-btn--alat" data-go="alat"><span class="hb-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h3.5"/></svg></span><span><span class="hb-t">Alat</span><span class="hb-s">Skor, eGFR, cairan, status gizi</span></span><span class="hb-go" aria-hidden="true">›</span></button>
+    <button type="button" class="home-btn home-btn--tpl" data-go="tpl"><span class="hb-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg></span><span><span class="hb-t">Template</span><span class="hb-s">Simpan template chat, PF, dan lainnya</span></span><span class="hb-go" aria-hidden="true">›</span></button>
+    <button type="button" class="home-btn home-btn--lain" id="homeLain" aria-expanded="false" aria-controls="homeLainBox"><span class="hb-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/></svg></span><span><span class="hb-t">Lain-lain</span><span class="hb-s">Hasil lab, riwayat poli, alat (skor, eGFR, cairan, status gizi)</span></span><span class="hb-go hb-chev" aria-hidden="true">›</span></button>
+    <div class="home-sub" id="homeLainBox" hidden>
+      <button type="button" class="home-btn home-btn--sub home-btn--lab" data-go="lab"><span class="hb-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6.5L4.8 18.3A1.8 1.8 0 0 0 6.3 21h11.4a1.8 1.8 0 0 0 1.5-2.7L14 9.5V3"/><path d="M7.5 15h9"/></svg></span><span><span class="hb-t">Hasil lab</span><span class="hb-s">Tempel dari SIMRS, urut tanggal, salin</span></span><span class="hb-go" aria-hidden="true">›</span></button>
+      <button type="button" class="home-btn home-btn--sub home-btn--poli" data-go="poli"><span class="hb-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.6 20.4a5 5 0 0 1-7-7l9.8-9.8a5 5 0 0 1 7 7z"/><path d="M8.5 8.5l7 7"/></svg></span><span><span class="hb-t">Riwayat poli</span><span class="hb-s">Kartu per kunjungan, resep dirapikan, salin</span></span><span class="hb-go" aria-hidden="true">›</span></button>
+      <button type="button" class="home-btn home-btn--sub home-btn--alat" data-go="alat"><span class="hb-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h3.5"/></svg></span><span><span class="hb-t">Alat</span><span class="hb-s">Skor, eGFR, cairan, status gizi</span></span><span class="hb-go" aria-hidden="true">›</span></button>
+    </div>
     <p class="home-foot">Password diminta sekali saat masuk, berlaku untuk semua menu sampai 15 menit tidak dipakai.</p>
   </nav>
 </div>
@@ -947,6 +1014,21 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
       <p class="edu-st" id="eduSt" aria-live="polite"></p>
       <p class="edu-note" id="eduNote" hidden></p>
     </div></dialog>
+  </section>
+
+  <section class="v2" id="v2" aria-label="CPPT v2" hidden>
+    <div class="v2-tools" id="v2Tools"></div>
+    <div id="v2Body"></div>
+    <div class="edu-bar v2-bar"><div class="edu-bar-in">
+      <div class="edu-info" id="v2Info" aria-live="polite"></div>
+      <button type="button" class="bbtn" id="v2Soap" title="S, O, A, P, plan saja, dengan judulnya">Salin SOAP</button>
+      <button type="button" class="btn btn--hl" id="v2Salin"><span class="lbl">Salin WA</span></button>
+    </div></div>
+  </section>
+
+  <section class="tpl" id="tpl" aria-labelledby="tplJudul" hidden>
+    <div class="tpl-head"><h2 id="tplJudul">Template</h2><p>Tersimpan di perangkat ini (bukan isian pasien). Tulis <code>{waktu}</code> untuk pagi/siang/sore/malam dan <code>{nama}</code> untuk nama di Atur › Konsul WA; keduanya terisi otomatis saat disalin atau dipakai.</p></div>
+    <div id="tplBody"></div>
   </section>
 
   <div class="dock">
@@ -1841,7 +1923,7 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
     const seq = Math.max(raw && typeof raw.seq === 'number' ? raw.seq : 0, list.length);
     const cur = raw && list.some(p => p.id === raw.cur) ? raw.cur : list[0].id;
     const lastCur = raw && raw.lastCur && typeof raw.lastCur === 'object' ? { cppt: raw.lastCur.cppt || null, bbl: raw.lastCur.bbl || null } : { cppt: null, bbl: null };
-    db = { v: 2, cur: cur, seq: seq, list: list, lastCur: lastCur };
+    db = { v: 2, cur: cur, seq: seq, list: list, lastCur: lastCur, v2: v2Load(raw && raw.v2) };
     state = curPat().st;
   }
   const curPat = () => db.list.filter(p => p.id === db.cur)[0] || db.list[0];
@@ -1920,7 +2002,7 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
     };
     return norm(st) === norm(ref || fresh(st.who, st.kind));
   }
-  const anyFilled = () => !!db && db.list.some(p => !isBlank(p.st));
+  const anyFilled = () => !!db && (db.list.some(p => !isBlank(p.st)) || !!(db.v2 && db.v2.list.some(n => n.ed)));
   function addPatient() {
     if (db.list.length >= MAX_PAT) { toast('Maksimal ' + MAX_PAT + ' pasien dalam satu tab'); return; }
     db.seq += 1;
@@ -5783,6 +5865,7 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
   const SVG_PEN = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>';
   function renderTabs() {
     if (!db) return;
+    if (area === 'v2') { renderV2Tabs(); return; }
     const box = $('#ptabs');
     box.textContent = '';
     db.list.filter(p => inArea(p, area === 'bbl' ? 'bbl' : 'cppt')).forEach(p => {
@@ -5883,6 +5966,8 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
   let flashT = 0;
   // Salin WA: seluruh pesan WhatsApp (dengan *tebal*); lapor bayi: seluruh laporan
   function copyAll() {
+    if (area === 'v2') { v2CopyAll(); return; }
+    if (area === 'tpl') return;
     if (!state) return;
     const mode = sheetMode();
     copyText(mode === 'bbl' ? bblLines().join('\n') : mode === 'lab' ? waText(buildLabSheet().filter(x => !x.hint)) : mode === 'poli' ? waText(buildPoliSheet().filter(x => !x.hint)) : waText(buildWA()), mode === 'bbl' ? 'Laporan' : mode === 'lab' ? 'Hasil lab' : mode === 'poli' ? 'Riwayat poli' : 'Konsul WA').then(ok => {
@@ -6181,7 +6266,7 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
 
   /* ================= Menu depan & area (CPPT, Lapor bayi, Edukasi) ================= */
   let area = null, pendingArea = null;
-  const AREA_NAMA = { cppt: 'CPPT', bbl: 'Lapor bayi', edu: 'Edukasi', alat: 'Alat', lab: 'Hasil lab', poli: 'Riwayat poli' };
+  const AREA_NAMA = { cppt: 'CPPT', v2: 'CPPT v2', bbl: 'Lapor bayi', edu: 'Edukasi', tpl: 'Template', alat: 'Alat', lab: 'Hasil lab', poli: 'Riwayat poli' };
   // Pasien Lapor bayi dan pasien CPPT punya daftar tab sendiri-sendiri
   function inArea(p, a) { return (p.st.who === 'bbl') === (a === 'bbl'); }
   function newAreaPatient(a) {
@@ -6207,13 +6292,14 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
     area = a;
     $('#home').hidden = true; $('#lock').hidden = true; $('#app').hidden = false;
     document.documentElement.setAttribute('data-area', a);
-    const edu = a === 'edu';
-    $('#edu').hidden = !edu;
-    $('.desk').hidden = edu; $('.dock').hidden = edu; $('.bar-pt').hidden = edu;
-    $('.modes').hidden = edu || a === 'lab' || a === 'poli'; $('#btnNew').hidden = edu;
+    const edu = a === 'edu', v2 = a === 'v2', tpl = a === 'tpl', sendiri = edu || v2 || tpl;
+    $('#edu').hidden = !edu; $('#v2').hidden = !v2; $('#tpl').hidden = !tpl;
+    $('.desk').hidden = sendiri; $('.dock').hidden = sendiri; $('.bar-pt').hidden = edu || tpl;
+    $('.modes').hidden = sendiri || a === 'lab' || a === 'poli'; $('#btnNew').hidden = sendiri;
     $('#segWho').hidden = a === 'bbl';
     $('#segKind').classList.toggle('alat-off', a === 'alat');
     if (edu) { renderEdu(); measureBar(); window.scrollTo(0, 0); bumpIdle(); return; }
+    if (v2 || tpl) { setSheet(false); if (v2) renderV2(); else renderTpl(); measureBar(); window.scrollTo(0, 0); bumpIdle(); return; }
     if (db) {
       if (!db.lastCur) db.lastCur = { cppt: null, bbl: null };
       const lk = a === 'bbl' ? 'bbl' : 'cppt';   // Alat, Hasil lab, dan Riwayat poli memakai pasien CPPT yang sama
@@ -6226,6 +6312,334 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
       syncAP(); refresh(); saveSoon();
     }
     measureBar(); window.scrollTo(0, 0); bumpIdle();
+  }
+
+  /* ================= Template (localStorage, bukan isian pasien) ================= */
+  const K_TPL = 'cpptkilat.tpl.v1';
+  const TPL_KAT = { chat: 'Chat / konsul', pf: 'PF', cppt: 'CPPT', lain: 'Lainnya' };
+  const TPL_MAX = 80;
+  const TPL_KONSUL = "Assalamu'alaikum warahmatullah dokter, selamat {waktu}, ini dengan {nama}\nsaya izin konsul pasien dari ruang **, atas nama:\n\n...\n...\n\ndengan:\n...\n\nS:\npasien datang ke IGD dengan keluhan awal berupa ..., sejak ... hari yang lalu. \n\nriw. operasi\nriw. alergi obat\nriw. alergi makanan\n\nriw. Penyakit dahulu:\nDM disangkal\nHT disangkal\nAsma disangkal\n\nriw. kebidanan:\nh.1 \nh.2 \nh.3 \n\nO:\nK/U: tampak sakit // menangis kuat, bergerak aktif\nkes: CM, GCS E4M6V5\n\nTTV awal .. WIB\nBP:  mmHg\nHR:  x/menit\nRR:  x/menit\nTemp:  C\nSpO2: %\n\nTTV .. WIB\nBP:  mmHg\nHR:  x/menit\nRR:  x/menit\nTemp:  C\nSpO2: %\n\nBB:  Kg\nTB:  cm\n\nmata: ca (-/-), si (-/-)\nhidung: darah (-), nafas cuping hidung (-)\nmulut: mukosa lembab\nleher: KGB (-), kaku kuduk (-)\nthoraks: simetris saat dinamis dan statis\nparu: vesikuler (+/+), rh (-/-), wh (-/-)\nabd: supel, datar, NT (-), BU (+)n\neks: nadi kuat angkat, hangat, crt <2s\n\nstatus lokalis:\npada regio ..., terdapat ..., ROM tidak terbatas.\n\nmotorik:\n5555/5555\n5555/5555\n//\nlateralisasi dextra\n\nP:\nIVFD \nFluid challenge\ninj.\ninj.\ndrip \n.. PO\n\nplan:\nro thoraks, EKG, H2TL, hitung jenis, GDS\n\nterima kasih dokter, mohon advis lebih lanjut";
+  const TPL_PF = "mata: ca (-/-), si (-/-)\nhidung: darah (-), nafas cuping hidung (-)\nmulut: mukosa lembab\nleher: KGB (-), kaku kuduk (-)\nthoraks: simetris saat dinamis dan statis\nparu: vesikuler (+/+), rh (-/-), wh (-/-)\nabd: supel, datar, NT (-), BU (+)n\neks: nadi kuat angkat, hangat, crt <2s";
+  const tplBawaan = () => [{ id: 't-konsul', nama: 'Konsul WA', kat: 'chat', isi: TPL_KONSUL }, { id: 't-pf', nama: 'PF standar', kat: 'pf', isi: TPL_PF }];
+  const tplNewId = () => 't-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  function tplSan(x) {
+    if (!x || typeof x !== 'object' || !Array.isArray(x.list)) return { v: 1, def: 't-konsul', list: tplBawaan() };
+    const seen = {};
+    const list = x.list.filter(t => t && typeof t.isi === 'string').slice(0, TPL_MAX).map(t => {
+      let id = /^t-[a-z0-9-]{1,40}$/.test(t.id || '') ? t.id : tplNewId();
+      while (seen[id]) id = tplNewId();
+      seen[id] = 1;
+      return { id: id, nama: clean(t.nama).slice(0, 60) || 'Tanpa nama', kat: TPL_KAT[t.kat] ? t.kat : 'lain', isi: String(t.isi).replace(/\r\n?/g, '\n').slice(0, 20000) };
+    });
+    return { v: 1, def: list.some(t => t.id === x.def) ? x.def : (list[0] ? list[0].id : null), list: list };
+  }
+  let tpls = tplSan(store.get('localStorage', K_TPL));
+  const saveTpl = () => store.set('localStorage', K_TPL, tpls);
+  const tplById = id => tpls.list.filter(t => t.id === id)[0] || null;
+  // {waktu} = pagi/siang/sore/malam saat dipakai; {nama} = nama di Atur › Konsul WA
+  const tplIsi = t => String(t || '').replace(/\{waktu\}/g, waktuSalam()).replace(/\{nama\}/g, konsSet('nama') || '...');
+
+  /* ================= CPPT v2: edit langsung di teks chat (satu tempat, tanpa lembar terpisah) ================= */
+  // Baris "S:", "O:", "A:", "P:", "plan:" jadi judul bagian; teks sebelum S = Pembuka; "terima kasih..." di akhir = Penutup.
+  // Isian v2 ikut tersimpan terenkripsi bersama pasien CPPT (db.v2) dan ikut terhapus 12 jam setelah edit terakhir.
+  const V2_HDR = /^\s*(S|O|A|P|plan)\s*:\s*$/i;
+  const V2_NAMA = { buka: 'Pembuka', S: 'Subjektif', O: 'Objektif', A: 'Asesmen', P: 'Tata laksana', plan: 'Rencana', tutup: 'Penutup' };
+  const V2_SOAP = ['S', 'O', 'A', 'P', 'plan'];
+  const v2Trim = a => { let i = 0, j = a.length; while (i < j && !a[i].trim()) i++; while (j > i && !a[j - 1].trim()) j--; return a.slice(i, j); };
+  function v2Parse(text) {
+    const L = String(text || '').replace(/\r\n?/g, '\n').split('\n');
+    const secs = [];
+    let cur = { h: null, k: 'buka', t: [] };
+    const push = () => { const t = v2Trim(cur.t); if (cur.h || t.length) secs.push({ h: cur.h, k: cur.k, t: t.join('\n') }); };
+    L.forEach((ln, i) => {
+      const m = ln.match(V2_HDR);
+      if (m) { push(); cur = { h: ln.trim(), k: m[1].length === 1 ? m[1].toUpperCase() : 'plan', t: [] }; return; }
+      if (cur.h && /^\s*terima kasih/i.test(ln) && (i === 0 || !L[i - 1].trim())) { push(); cur = { h: null, k: 'tutup', t: [] }; }
+      cur.t.push(ln);
+    });
+    push();
+    return secs;
+  }
+  const v2Blok = s => (s.h ? s.h + '\n' : '') + s.t.replace(/\s+$/, '');
+  const v2Text = n => n.secs.filter(s => clean(s.t)).map(v2Blok).join('\n\n');
+  function v2Load(r) {
+    const list = r && Array.isArray(r.list) ? r.list.filter(n => n && n.id && Array.isArray(n.secs)).slice(0, MAX_PAT).map(n => ({
+      id: String(n.id), label: clean(n.label).slice(0, 24) || 'Pasien', ed: !!n.ed, tpl: typeof n.tpl === 'string' ? n.tpl : null,
+      secs: n.secs.filter(s => s && typeof s.t === 'string').slice(0, 40).map(s => ({ h: typeof s.h === 'string' ? s.h.slice(0, 40) : null, k: V2_NAMA[s.k] ? s.k : 'buka', t: s.t.slice(0, 40000) }))
+    })) : [];
+    return { list: list, cur: r && list.some(n => n.id === r.cur) ? r.cur : (list[0] ? list[0].id : null), seq: Math.max(r && typeof r.seq === 'number' ? r.seq : 0, list.length) };
+  }
+  function v2Db() { if (!db.v2) db.v2 = { list: [], cur: null, seq: 0 }; return db.v2; }
+  function v2Cur() { const V = v2Db(); return V.list.filter(n => n.id === V.cur)[0] || V.list[0] || null; }
+  let v2Ren = null, v2RenNew = false, v2Arm = null, v2ArmT = 0, v2Fokus = null;
+  const v2Shut = {};
+  function v2New(tid, ask) {
+    const V = v2Db();
+    if (V.list.length >= MAX_PAT) { toast('Maksimal ' + MAX_PAT + ' pasien'); return null; }
+    V.seq += 1;
+    const t = tplById(tid) || tplById(tpls.def);
+    const n = { id: 'v' + Date.now().toString(36) + V.seq, label: 'Pasien ' + V.seq, ed: false, tpl: t ? t.id : null, secs: v2Parse(tplIsi(t ? t.isi : TPL_KONSUL)) };
+    V.list.push(n);
+    V.cur = n.id;
+    if (ask) { v2Ren = n.id; v2RenNew = true; }
+    saveSoon();
+    return n;
+  }
+  function renderV2Tabs() {
+    if (!db) return;
+    const box = $('#ptabs'), V = v2Db();
+    box.textContent = '';
+    V.list.forEach(n => {
+      const on = n.id === V.cur;
+      const t = h('div', { class: 'ptab' + (on ? ' on' : '') });
+      if (v2Ren === n.id) {
+        const inp = h('input', { class: 'ptab-in', type: 'text', value: v2RenNew ? '' : n.label, maxlength: '24', placeholder: 'Bed …', 'aria-label': 'Nama tab pasien (pakai nomor bed, bukan nama pasien)' });
+        const done = save => {
+          if (v2Ren !== n.id) return;
+          v2Ren = null; v2RenNew = false;
+          if (save) { n.label = clean(inp.value).slice(0, 24) || n.label; saveSoon(); }
+          renderV2Tabs(); v2Info();
+        };
+        inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); done(true); } else if (e.key === 'Escape') { e.preventDefault(); done(false); } });
+        inp.addEventListener('blur', () => done(true));
+        t.appendChild(inp);
+        setTimeout(() => { if (document.contains(inp)) { inp.focus(); inp.select(); } }, 0);
+      } else {
+        t.appendChild(h('button', { type: 'button', class: 'ptab-btn', 'aria-pressed': on ? 'true' : 'false', title: on ? 'Klik untuk ganti nama (pakai nomor bed)' : 'Buka ' + n.label, onclick: () => {
+          if (on) { v2Ren = n.id; v2RenNew = false; renderV2Tabs(); return; }
+          V.cur = n.id; v2Fokus = null; saveSoon(); renderV2(); window.scrollTo(0, 0);
+        } }, n.label, on ? h('span', { class: 'ptab-ed' }, ico(SVG_PEN)) : null));
+      }
+      const armed = v2Arm === n.id;
+      t.appendChild(h('button', { type: 'button', class: 'ptab-x' + (armed ? ' armed' : ''), title: armed ? 'Klik lagi untuk menghapus isian pasien ini' : 'Tutup pasien ini', 'aria-label': 'Tutup ' + n.label, onclick: () => {
+        if (!armed) { v2Arm = n.id; clearTimeout(v2ArmT); v2ArmT = setTimeout(() => { v2Arm = null; if (area === 'v2') renderV2Tabs(); }, 3000); renderV2Tabs(); return; }
+        v2Arm = null; clearTimeout(v2ArmT);
+        const i = V.list.indexOf(n);
+        V.list.splice(i, 1);
+        if (!V.list.length) v2New(null, false);
+        else if (V.cur === n.id) V.cur = V.list[Math.max(0, Math.min(i, V.list.length - 1))].id;
+        saveSoon(); renderV2(); toast('Pasien ditutup');
+      } }, armed ? 'hapus?' : '×'));
+      box.appendChild(t);
+    });
+    box.appendChild(h('button', { type: 'button', class: 'bbtn bbtn--sm', onclick: () => { if (v2New(null, true)) { renderV2(); window.scrollTo(0, 0); } } }, '+ Pasien'));
+    measureBar();
+  }
+  function v2Grow(el) { el.style.height = 'auto'; el.style.height = Math.max(el.scrollHeight + 2, 44) + 'px'; }
+  const v2Ringkas = t => { const l = String(t || '').split('\n').map(clean).filter(Boolean); return l.length ? l[0].slice(0, 70) + (l.length > 1 ? ' …' : '') : 'kosong'; };
+  function v2Info() {
+    const n = db && v2Cur(), el = $('#v2Info');
+    if (!el) return;
+    el.textContent = '';
+    if (!n) return;
+    el.appendChild(h('span', null, h('b', null, n.label), n.ed ? ' · sudah diedit' : ' · masih template'));
+  }
+  function renderV2Tools() {
+    const box = $('#v2Tools'), n = v2Cur();
+    box.textContent = '';
+    if (!tpls.list.length) {
+      box.appendChild(h('span', { class: 'hint' }, 'Belum ada template. Tambahkan di menu Template; sementara dipakai template konsul bawaan.'));
+      return;
+    }
+    const sel = h('select', { class: 'in in--sm', 'aria-label': 'Pilih template' });
+    const pilih = (n && tplById(n.tpl)) ? n.tpl : tpls.def;
+    Object.keys(TPL_KAT).forEach(k => {
+      const g = tpls.list.filter(t => t.kat === k);
+      if (!g.length) return;
+      const og = h('optgroup', { label: TPL_KAT[k] });
+      g.forEach(t => og.appendChild(h('option', { value: t.id, selected: t.id === pilih }, t.nama)));
+      sel.appendChild(og);
+    });
+    const sisip = h('button', { type: 'button', class: 'btn btn--sm', title: 'Masukkan template terpilih di posisi kursor bagian yang terakhir diketuk', onclick: () => {
+      const ta = v2Fokus && document.contains(v2Fokus) ? v2Fokus : null;
+      const t = tplById(sel.value);
+      if (!t) return;
+      if (!ta) { toast('Ketuk dulu bagian yang mau disisipi, lalu klik Sisipkan', true); return; }
+      const sec = ta.closest('.v2-sec');
+      if (sec && sec.classList.contains('shut')) { const tg = $('.v2-tog', sec); if (tg) tg.click(); }
+      const v = ta.value, a = ta.selectionStart, e = ta.selectionEnd, pre = v.slice(0, a), post = v.slice(e);
+      const isi = (pre && !/\n$/.test(pre) ? '\n' : '') + tplIsi(t.isi) + (post && !/^\n/.test(post) ? '\n' : '');
+      ta.value = pre + isi + post;
+      ta.dispatchEvent(new Event('input'));
+      try { ta.focus({ preventScroll: true }); ta.setSelectionRange(a + isi.length, a + isi.length); } catch (err) { /* abaikan */ }
+      toast(t.nama + ' disisipkan');
+    } }, 'Sisipkan di kursor');
+    let arm = false, armT = 0;
+    const ganti = h('button', { type: 'button', class: 'btn btn--sm', title: 'Isi pasien ini diganti dengan template terpilih', onclick: () => {
+      const t = tplById(sel.value), cur = v2Cur();
+      if (!t || !cur) return;
+      if (cur.ed && !arm) { arm = true; ganti.classList.add('armed'); ganti.textContent = 'Yakin? Isi diganti'; clearTimeout(armT); armT = setTimeout(() => { arm = false; if (document.contains(ganti)) { ganti.classList.remove('armed'); ganti.textContent = 'Ganti isi'; } }, 3000); return; }
+      cur.secs = v2Parse(tplIsi(t.isi)); cur.tpl = t.id; cur.ed = false; v2Fokus = null;
+      saveSoon(); renderV2(); toast('Isi diganti dengan ' + t.nama);
+    } }, 'Ganti isi');
+    box.appendChild(sel); box.appendChild(sisip); box.appendChild(ganti);
+    box.appendChild(h('span', { class: 'hint' }, 'Edit langsung di kotak putih; yang tersalin persis seperti yang terlihat. Sisipkan = template masuk di posisi kursor. Ganti isi = pasien ini mulai ulang dari template.'));
+  }
+  function renderV2() {
+    if (!db) return;
+    const V = v2Db();
+    if (!V.list.length) v2New(null, false);
+    if (!V.list.some(n => n.id === V.cur)) V.cur = V.list[0].id;
+    const n = v2Cur();
+    renderV2Tabs(); renderV2Tools();
+    const b = $('#v2Body');
+    b.textContent = '';
+    const tas = [];
+    n.secs.forEach((s, i) => {
+      const pk = s.k === 'buka' || s.k === 'tutup', key = n.id + ':' + i, nama = V2_NAMA[s.k] || s.h;
+      const sec = h('section', { class: 'v2-sec' + (pk ? ' v2-sec--pk' : '') + (v2Shut[key] ? ' shut' : '') });
+      const ta = h('textarea', { class: 'v2-ta', rows: '2', spellcheck: 'false', autocapitalize: 'off', 'aria-label': nama, 'data-fk': 'v2:' + n.id + ':' + i });
+      ta.value = s.t;
+      const sum = h('span', { class: 'v2-sum' }, v2Ringkas(s.t));
+      const tog = h('button', { type: 'button', class: 'v2-tog', 'aria-expanded': v2Shut[key] ? 'false' : 'true', onclick: () => {
+        v2Shut[key] = !v2Shut[key];
+        sec.classList.toggle('shut', v2Shut[key]);
+        tog.setAttribute('aria-expanded', v2Shut[key] ? 'false' : 'true');
+        sum.textContent = v2Ringkas(s.t);
+        if (!v2Shut[key]) v2Grow(ta);
+      } }, h('span', { class: 'v2-k', 'aria-hidden': 'true' }, s.h ? s.h.replace(/\s*:\s*$/, '') : (s.k === 'buka' ? '✉' : '✓')), h('span', { class: 'v2-t' }, nama), sum);
+      const cp = h('button', { type: 'button', class: 'btn btn--sm', title: 'Salin isi bagian ini saja (tanpa judul), mis. untuk CPPT di EMR', onclick: () => copyText(ta.value.replace(/\s+$/, ''), nama) }, ico(SVG_COPY), 'Salin');
+      sec.appendChild(h('div', { class: 'v2-h' }, tog, cp));
+      ta.addEventListener('input', () => { s.t = ta.value; if (!n.ed) { n.ed = true; v2Info(); } v2Grow(ta); saveSoon(); });
+      ta.addEventListener('focus', () => { v2Fokus = ta; });
+      sec.appendChild(ta);
+      b.appendChild(sec);
+      tas.push(ta);
+    });
+    if (!n.secs.length) b.appendChild(h('p', { class: 'v2-empty' }, 'Template ini kosong. Pilih template lain di atas lalu klik Ganti isi.'));
+    tas.forEach(v2Grow);
+    v2Info();
+  }
+  function v2Flash(lbl) {
+    const l = $('#v2Salin .lbl');
+    l.textContent = 'Tersalin';
+    clearTimeout(l._t);
+    l._t = setTimeout(() => { l.textContent = lbl; }, 1500);
+  }
+  function v2CopyAll() {
+    const n = db && v2Cur();
+    if (!n) return;
+    const t = v2Text(n);
+    if (!t) { toast('Belum ada isi'); return; }
+    copyText(t, 'Konsul WA').then(ok => { if (ok) v2Flash('Salin WA'); });
+  }
+  function v2CopySoap() {
+    const n = db && v2Cur();
+    if (!n) return;
+    const t = V2_SOAP.map(k => n.secs.filter(s => s.k === k && clean(s.t)).map(v2Blok).join('\n\n')).filter(Boolean).join('\n\n');
+    if (!t) { toast('Tidak ada bagian S, O, A, P, atau plan yang terisi', true); return; }
+    copyText(t, 'SOAP');
+  }
+
+  /* ================= Menu Template ================= */
+  let tplEdit = null, tplCari = '', tplArm = null, tplArmT = 0;
+  const tplOpen = {};
+  function tplPakai(id) {
+    if (!db) return;
+    if (v2New(id, true)) enterArea('v2');
+  }
+  function renderTpl() {
+    const b = $('#tplBody');
+    b.textContent = '';
+    const cari = h('input', { class: 'in', type: 'search', value: tplCari, placeholder: 'Cari template…', 'aria-label': 'Cari template', autocomplete: 'off', spellcheck: 'false' });
+    cari.addEventListener('input', () => { tplCari = cari.value; drawTplList(); });
+    b.appendChild(h('div', { class: 'tpl-tools' }, cari, h('button', { type: 'button', class: 'btn btn--hl', onclick: () => { tplEdit = 'new'; drawTplList(); window.scrollTo(0, 0); } }, '+ Template baru')));
+    b.appendChild(h('div', { id: 'tplList' }));
+    // Pindahkan ke komputer lain
+    const kode = h('textarea', { class: 'in', 'aria-label': 'Kode template', spellcheck: 'false' });
+    kode.value = JSON.stringify(tpls);
+    b.appendChild(h('section', { class: 'tpl-ex' }, h('h3', null, 'Pindahkan ke komputer lain'),
+      h('p', { class: 'hint' }, 'Salin kode ini, tempel di menu Template komputer lain, lalu klik Terapkan. Template dengan nama yang sama ditimpa, yang lain ditambahkan.'),
+      kode,
+      h('div', { class: 'tpl-acts' },
+        h('button', { type: 'button', class: 'btn btn--sm', onclick: () => copyText(JSON.stringify(tpls), 'Kode template') }, 'Salin kode'),
+        h('button', { type: 'button', class: 'btn btn--sm', onclick: () => {
+          let x = null;
+          try { x = JSON.parse(kode.value); } catch (e) { x = null; }
+          if (!x || !Array.isArray(x.list)) { toast('Kode tidak terbaca. Salin ulang seluruh kodenya.', true); return; }
+          const masuk = tplSan(x).list;
+          masuk.forEach(t => {
+            const lama = tpls.list.filter(z => z.id === t.id || z.nama.toLowerCase() === t.nama.toLowerCase())[0];
+            if (lama) { lama.nama = t.nama; lama.kat = t.kat; lama.isi = t.isi; }
+            else if (tpls.list.length < TPL_MAX) tpls.list.push(t);
+          });
+          if (!tplById(tpls.def)) tpls.def = tpls.list[0] ? tpls.list[0].id : null;
+          saveTpl(); renderTpl(); toast(masuk.length + ' template diterapkan');
+        } }, 'Terapkan'),
+        h('button', { type: 'button', class: 'btn btn--sm', title: 'Tambahkan lagi Konsul WA dan PF standar bawaan bila sudah terhapus', onclick: () => {
+          let n = 0;
+          tplBawaan().forEach(t => { if (!tplById(t.id) && tpls.list.length < TPL_MAX) { tpls.list.push(t); n++; } });
+          if (!tplById(tpls.def)) tpls.def = 't-konsul';
+          saveTpl(); renderTpl(); toast(n ? 'Template bawaan ditambahkan' : 'Template bawaan masih ada');
+        } }, 'Tambah template bawaan'))));
+    drawTplList();
+  }
+  function drawTplList() {
+    const box = $('#tplList');
+    if (!box) return;
+    box.textContent = '';
+    if (tplEdit === 'new') box.appendChild(tplEditor(null));
+    const q = tplCari.trim().toLowerCase();
+    const L = tpls.list.filter(t => !q || (t.nama + '\n' + t.isi).toLowerCase().indexOf(q) >= 0);
+    if (!L.length && tplEdit !== 'new') box.appendChild(h('p', { class: 'v2-empty' }, tpls.list.length ? 'Tidak ada template yang cocok.' : 'Belum ada template. Klik "+ Template baru".'));
+    Object.keys(TPL_KAT).forEach(k => {
+      const g = L.filter(t => t.kat === k);
+      if (!g.length) return;
+      const grp = h('div', { class: 'tpl-grup' }, h('h3', null, TPL_KAT[k]));
+      g.forEach(t => grp.appendChild(tplEdit === t.id ? tplEditor(t) : tplCard(t)));
+      box.appendChild(grp);
+    });
+  }
+  function tplCard(t) {
+    const def = t.id === tpls.def, open = !!tplOpen[t.id], panjang = t.isi.split('\n').length > 6;
+    const card = h('div', { class: 'tpl-card' + (def ? ' def' : '') + (open ? ' open' : '') });
+    card.appendChild(h('div', { class: 'tpl-ch' }, h('span', { class: 'tpl-nm' }, t.nama), def ? h('span', { class: 'tpl-pill' }, 'Bawaan CPPT v2') : null));
+    card.appendChild(h('pre', { class: 'tpl-pre' }, t.isi));
+    const armed = tplArm === t.id;
+    const del = h('button', { type: 'button', class: 'btn btn--sm' + (armed ? ' armed' : ''), onclick: () => {
+      if (!armed) { tplArm = t.id; clearTimeout(tplArmT); tplArmT = setTimeout(() => { tplArm = null; if (area === 'tpl') drawTplList(); }, 3000); drawTplList(); return; }
+      tplArm = null; clearTimeout(tplArmT);
+      tpls.list = tpls.list.filter(z => z !== t);
+      if (tpls.def === t.id) { const c = tpls.list.filter(z => z.kat === 'chat')[0] || tpls.list[0]; tpls.def = c ? c.id : null; }
+      saveTpl(); drawTplList(); toast('Template dihapus');
+    } }, armed ? 'Yakin hapus?' : 'Hapus');
+    card.appendChild(h('div', { class: 'tpl-acts' },
+      h('button', { type: 'button', class: 'btn btn--sm btn--hl', onclick: () => copyText(tplIsi(t.isi), t.nama) }, ico(SVG_COPY), 'Salin'),
+      panjang ? h('button', { type: 'button', class: 'btn btn--sm', onclick: () => { tplOpen[t.id] = !open; drawTplList(); } }, open ? 'Ringkas' : 'Lihat semua') : null,
+      h('button', { type: 'button', class: 'btn btn--sm', title: 'Buat pasien baru di CPPT v2 dari template ini', onclick: () => tplPakai(t.id) }, 'Pakai di CPPT v2'),
+      def ? null : h('button', { type: 'button', class: 'btn btn--sm', title: 'Pasien baru di CPPT v2 mulai dari template ini', onclick: () => { tpls.def = t.id; saveTpl(); drawTplList(); toast(t.nama + ' jadi bawaan CPPT v2'); } }, 'Jadikan bawaan v2'),
+      h('button', { type: 'button', class: 'btn btn--sm', onclick: () => { tplEdit = t.id; drawTplList(); } }, 'Ubah'),
+      del));
+    return card;
+  }
+  function tplEditor(t) {
+    const nm = h('input', { class: 'in', type: 'text', value: t ? t.nama : '', maxlength: '60', placeholder: 'Nama, mis. Konsul anak', 'aria-label': 'Nama template' });
+    const kat = h('select', { class: 'in', 'aria-label': 'Jenis template' });
+    Object.keys(TPL_KAT).forEach(k => kat.appendChild(h('option', { value: k, selected: k === (t ? t.kat : 'chat') }, TPL_KAT[k])));
+    const isi = h('textarea', { class: 'in', spellcheck: 'false', autocapitalize: 'off', 'aria-label': 'Isi template', placeholder: 'Tempel atau ketik isi template di sini' });
+    isi.value = t ? t.isi : '';
+    setTimeout(() => { if (document.contains(nm)) nm.focus(); }, 0);
+    return h('div', { class: 'tpl-card' },
+      h('div', { class: 'tpl-ch' }, h('span', { class: 'tpl-nm' }, t ? 'Ubah template' : 'Template baru')),
+      h('div', { class: 'tpl-ed' },
+        h('div', { class: 'tpl-ed-row' }, nm, kat),
+        isi,
+        h('p', { class: 'hint' }, 'Di CPPT v2, baris yang isinya hanya S:, O:, A:, P:, atau plan: jadi judul bagian berwarna; teks sebelum S jadi Pembuka, dan kalimat "terima kasih…" di akhir jadi Penutup.'),
+        h('div', { class: 'tpl-acts', style: 'padding:0' },
+          h('button', { type: 'button', class: 'btn btn--sm btn--hl', onclick: () => {
+            const v = isi.value.replace(/\r\n?/g, '\n').replace(/\s+$/, '');
+            if (!clean(v)) { isi.focus(); toast('Isi template masih kosong'); return; }
+            const nama = clean(nm.value).slice(0, 60) || 'Tanpa nama';
+            if (t) { t.nama = nama; t.kat = kat.value; t.isi = v.slice(0, 20000); }
+            else {
+              if (tpls.list.length >= TPL_MAX) { toast('Maksimal ' + TPL_MAX + ' template'); return; }
+              const baru = { id: tplNewId(), nama: nama, kat: kat.value, isi: v.slice(0, 20000) };
+              tpls.list.push(baru);
+              if (!tpls.def) tpls.def = baru.id;
+            }
+            tplEdit = null; saveTpl(); drawTplList(); toast('Template disimpan');
+          } }, 'Simpan'),
+          h('button', { type: 'button', class: 'btn btn--sm', onclick: () => { tplEdit = null; drawTplList(); } }, 'Batal'))));
   }
 
   /* ================= Edukasi: pilih materi + QR (mode dokter, di balik password) ================= */
@@ -6363,12 +6777,13 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
     encKey = null;
     db = null; state = null; BLK = {}; gzMemo = { k: null, r: null };
     undoSnap = null; renaming = null; renameNew = false; tabArm = null; focusSec = null;
+    v2Ren = null; v2RenNew = false; v2Arm = null; v2Fokus = null; tplEdit = null;
     clearPage();
     if (key && !noSave && json !== lastJson) { lastJson = json; editTs = Date.now(); } else noSave = true;
     if (key && !noSave) saveChain = saveChain.then(() => encSave(key, json, filled)).then(() => true, () => false);
   }
   function clearPage() {
-    ['#ptTog', '#ptBody', '#sBody', '#oBody', '#bblBody', '#fluidBox', '#alatBody', '#labBody', '#poliBody', '#ptabs', '#waBar', '#modalBody', '#toast', '#sheetSub'].forEach(s => { const el = $(s); if (el) el.textContent = ''; });
+    ['#ptTog', '#ptBody', '#sBody', '#oBody', '#bblBody', '#fluidBox', '#alatBody', '#labBody', '#poliBody', '#ptabs', '#waBar', '#modalBody', '#toast', '#sheetSub', '#v2Body', '#v2Tools', '#v2Info', '#tplBody'].forEach(s => { const el = $(s); if (el) el.textContent = ''; });
     const body = $('#sheetBody');
     body.textContent = ''; body._mode = null; body._secs = null; body._items = null;
     $('#waBar')._sig = null;
@@ -6472,6 +6887,16 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
   document.body.appendChild(dl);
   $('#lockForm').addEventListener('submit', tryUnlock);
   $$('[data-go]').forEach(b => b.addEventListener('click', () => goArea(b.getAttribute('data-go'))));
+  // Lain-lain di menu depan: buka/tutup daftar Hasil lab, Riwayat poli, Alat
+  $('#homeLain').addEventListener('click', () => { const box = $('#homeLainBox'), buka = box.hidden; box.hidden = !buka; $('#homeLain').setAttribute('aria-expanded', buka ? 'true' : 'false'); });
+  $('#v2Salin').addEventListener('click', v2CopyAll);
+  $('#v2Soap').addEventListener('click', v2CopySoap);
+  // Template diubah di jendela lain: muat ulang daftarnya
+  window.addEventListener('storage', e => {
+    if (e.key !== K_TPL) return;
+    tpls = tplSan(store.get('localStorage', K_TPL));
+    if (!locked && area === 'tpl' && tplEdit == null) drawTplList();
+  });
   // Sakura gugur di menu depan: kelopak dengan posisi, ukuran, dan kecepatan acak; delay negatif = sudah berjatuhan saat dibuka
   (function sakura() {
     const box = $('#sakura');
