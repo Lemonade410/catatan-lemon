@@ -2252,14 +2252,15 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
     EMR_K.forEach(x => { if (sec[x]) sec[x] = emrRapi(sec[x]); });
     return { sec: sec, ada: cur >= 0, lagi: lagi };
   }
-  // KU: satu-satunya baris O yang dirapikan ("Ku: sedang, kesadaran: cm" -> "K/U: tampak sakit sedang" + "kes: CM").
-  // TTV, balans cairan, dan PF ditulis persis seperti di EMR.
+  // O ditulis ulang ke format konsul: "K/U: …" + "kes: …, GCS E?M?V?", lalu TTV satu per baris (BP, HR, RR, Temp, SpO2).
+  // Keterangan di samping TTV (jam, O2, obat) tetap ikut. Balans cairan dan PF ditulis persis seperti di EMR;
+  // temuan PF yang positif/tidak normal hanya ditebalkan.
   const EMR_KU = /^(?:k\s*\/\s*u|k\.\s*u|ku|keadaan\s+umum)\.?(?![a-z])\s*[:=\-]?\s*/i;
   const EMR_KES = /^(?:kesadaran|kes)\.?(?![a-z])\s*[:=\-]?\s*/i;
+  const EMR_GCS = /^gcs(?![a-z])/i;
   const EMR_KW = '(?:cm|compos\\s*mentis|composmentis|apatis|apatik|delirium|delir|somnolen[st]?|sopor|soporous|stupor|koma|coma|gcs|e\\s*[1-4]\\s*[vm])(?![a-z])';
   const EMR_KESW = new RegExp('^' + EMR_KW, 'i');
   const EMR_KESMID = new RegExp('^(.+?)\\s+(' + EMR_KW + '[\\s\\S]*)$', 'i');   // "sedang cm" tanpa koma
-  const EMR_TTV = /^(?:td|bp|tensi|n|hr|nadi|rr|r|p|s|t|suhu|temp|spo2|sat|saturasi|gds|bb|tb|nyeri|vas)\s*[:=]?\s*\d/i;
   function emrKuBit(t) {
     const x = clean(t).replace(/\s+/g, ' ');
     let m = /^(?:tampak\s+)?(?:sakit\s+)?(ringan|sedang|berat)$/i.exec(x);
@@ -2268,31 +2269,127 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
     if (m) { const v = { r: 'ringan', s: 'sedang', b: 'berat' }[m[1].toLowerCase()]; return { t: 'tampak sakit ' + v, abn: v === 'berat' }; }
     return { t: x, abn: false };
   }
+  // GCS ditulis urut E, M, V seperti template ("GCS E4M6V5")
   function emrKesBit(t) {
     let x = clean(t).replace(/\s+/g, ' ').replace(/^(compos\s*mentis|composmentis|cm)(?![a-z])/i, 'CM');
     if (x === 'CM') return { t: 'CM', abn: false };
     if (/^(apatis|apatik|delirium|delir|somnolen[st]?|sopor|soporous|stupor|koma|coma)$/i.test(x)) return { t: x.toLowerCase(), abn: true };
     if (/^(gcs(?![a-z])|e\s*[1-4x])/i.test(x)) {
-      x = x.replace(/^gcs\s*[:=]?\s*/i, '').replace(/([evm])\s*([0-9x])/gi, (s, a, b) => a.toUpperCase() + b.toLowerCase());
-      const tot = /^(\d{1,2})(?!\d)/.exec(x), ev = /E([1-4])\s*V([1-5x])\s*M([1-6])|E([1-4])\s*M([1-6])\s*V([1-5x])/.exec(x);
+      x = x.replace(/^gcs\s*[:=]?\s*/i, '').replace(/([evm])\s*([0-9x])/gi, (s, a, b) => a.toUpperCase() + b.toLowerCase())
+        .replace(/E([1-4])\s*V([1-5x])\s*M([1-6])/, 'E$1M$3V$2').replace(/E([1-4])\s*M([1-6])\s*V([1-5x])/, 'E$1M$2V$3');
+      const tot = /^(\d{1,2})(?!\d)/.exec(x), ev = /E([1-4])M([1-6])V([1-5x])/.exec(x);
       let n = tot ? +tot[1] : null;
-      if (n == null && ev) { const v = ev[2] || ev[6]; n = v === 'x' ? null : (+(ev[1] || ev[4]) + +v + +(ev[3] || ev[5])); }
-      return { t: 'GCS ' + x, abn: (n != null && n < 15) || /Vx/.test(x) };
+      if (n == null && ev && ev[3] !== 'x') n = +ev[1] + +ev[2] + +ev[3];
+      return { t: 'GCS ' + x, abn: (n != null && n < 15) || /Vx/.test(x), n: n, evm: ev ? +ev[1] + +ev[2] + (ev[3] === 'x' ? 0 : +ev[3]) : null };
     }
     return { t: x, abn: false };
   }
-  // Hasil: baris teks atau potongan [{t, abn}] (K/U dan kes; yang tidak normal ditebalkan di WA)
+  // Usia untuk batas TTV: kolom Usia CPPT klik bila diisi, kalau tidak dari teks usia ERM ("45 th 2 bln", "8 bulan", "12 hari")
+  function emrAgeM() {
+    const m0 = ageMonths();
+    if (m0 != null) return m0;
+    const t = clean(state.ant.umur).toLowerCase();
+    if (!t) return null;
+    const g = re => { const m = re.exec(t); return m ? toNum(m[1]) : 0; };
+    const y = g(/(\d+(?:[.,]\d+)?)\s*(?:th|thn|tahun|y|yo|yr|years?)(?![a-z])/), mo = g(/(\d+)\s*(?:bl|bln|bulan|mo|mos|months?)(?![a-z])/), d = g(/(\d+)\s*(?:hr|hari|h|d|days?)(?![a-z])/);
+    if (!y && !mo && !d) { const n = /^(\d{1,3})$/.exec(t); return n ? +n[1] * 12 : null; }
+    return y * 12 + mo + d / 30.44;
+  }
+  function emrFlagV(k, v) {
+    const m = emrAgeM(), adult = m == null ? state.who !== 'anak' : m >= 216, pr = adult || m == null ? null : pedRangeM(m);
+    if (k === 'bp') {
+      const b = /(\d{2,3})\s*\/\s*(\d{2,3})/.exec(v);
+      if (!b) return false;
+      const sy = +b[1], di = +b[2];
+      return adult ? (sy >= 140 || sy <= 90 || di >= 90) : pr ? sy < pr.sbpMin : false;
+    }
+    const x = toNum(v);
+    if (isNaN(x)) return false;
+    if (k === 'hr') return adult ? (x > 100 || x < 60) : pr ? (x > pr.hr[1] || x < pr.hr[0]) : false;
+    if (k === 'rr') return adult ? (x > 20 || x < 12) : pr ? (x > pr.rr[1] || x < pr.rr[0]) : false;
+    if (k === 'temp') return x >= 37.5 || x < 36;
+    if (k === 'spo2') return x < 95;
+    return false;
+  }
+  const EMR_UX = /^\s*(?:(?:x|kali)\s*(?:\/|per)?\s*(?:menit|mnt|min|m)?(?![a-z])\.?|\/\s*(?:menit|mnt|min|m)(?![a-z])\.?|(?:bpm|rpm|tpm|kpm)(?![a-z]))/i;
+  const EMR_NUM = '\\d{1,3}(?:[.,]\\d{1,2})?';
+  const EMR_V = [
+    { k: 'bp', w: 'BP', l: 'td|bp|tensi|tekanan\\s+darah', v: '\\d{2,3}\\s*\\/\\s*\\d{2,3}', u: /^\s*mm\s*hg(?![a-z])\.?/i, s: ' mmHg', ok: v => { const b = /(\d+)\s*\/\s*(\d+)/.exec(v); return +b[1] >= 40 && +b[1] <= 300 && +b[2] >= 10 && +b[2] <= 200; } },
+    { k: 'hr', w: 'HR', l: 'hr|n|nadi|pr|pulse|heart\\s+rate', v: EMR_NUM, u: EMR_UX, s: ' x/menit', ok: v => toNum(v) >= 20 && toNum(v) <= 300 },
+    { k: 'rr', w: 'RR', l: 'rr|r|p|pernapasan|pernafasan|respirasi|napas|nafas|frekuensi\\s+napas', v: EMR_NUM, u: EMR_UX, s: ' x/menit', ok: v => toNum(v) >= 3 && toNum(v) <= 150 },
+    { k: 'temp', w: 'Temp', l: 's|t|suhu|temp|temperatur|temperature', v: EMR_NUM, u: /^\s*(?:(?:°|º|o)?\s*c(?![a-z])\.?|derajat(?:\s+celc?ius)?|celc?ius)/i, s: ' °C', ok: v => toNum(v) >= 25 && toNum(v) <= 45 },
+    { k: 'spo2', w: 'SpO2', l: 'sp\\s*[o0]\\s*2|sat\\s*o2|sao2|sat|saturasi', v: EMR_NUM, u: /^\s*%/, s: '%', ok: v => toNum(v) >= 30 && toNum(v) <= 100 }
+  ];
+  EMR_V.forEach((d, i) => { d.r = i; d.re = new RegExp('(^|[^A-Za-z0-9])(' + d.l + ')(?![A-Za-z0-9])(?:\\s*[:=]\\s*|\\s+)(' + d.v + ')(?![\\d\\/])', 'gi'); });
+  const EMR_TTVW = /^(?:ttv|tanda[\s-]+tanda\s+vital|tanda\s+vital|vital\s+signs?|vs)(?![a-z])/i;
+  const EMR_JAM = /^\(?\s*(?:jam|pukul|pkl)?\s*\d{1,2}(?:[.:]\d{2})?\s*(?:wib)?\s*\)?$/i;
+  // Satu baris EMR -> null (bukan baris TTV) atau { head: baris judul/null, items: [{r, parts}] }
+  function emrVitals(line) {
+    const ms = [];
+    EMR_V.forEach(d => {
+      d.re.lastIndex = 0;
+      let m;
+      while ((m = d.re.exec(line))) {
+        const st = m.index + m[1].length;
+        if (d.ok(m[3])) ms.push({ d: d, st: st, end: m.index + m[0].length, v: m[3] });
+        d.re.lastIndex = m.index + m[0].length;
+      }
+    });
+    if (!ms.length) return null;
+    ms.sort((x, y) => x.st - y.st);
+    const L = ms.filter((x, i) => !i || x.st >= ms[i - 1].end);
+    // teks sebelum TTV pertama: kosong, "TTV …" (jadi judul set), atau jam saja; selain itu baris biasa (mis. PF yang menyebut nadi)
+    const pre = clean(line.slice(0, L[0].st)).replace(/[\s,;:\-–]+$/, '');
+    let head = null, jam = '';
+    if (pre) {
+      if (EMR_TTVW.test(pre)) { if (clean(pre.replace(EMR_TTVW, '').replace(/^[\s:\-]+/, ''))) head = clean(line.slice(0, L[0].st)).replace(/[\s,;]+$/, ''); }
+      else if (EMR_JAM.test(pre)) jam = pre;   // "Jam 06.00 S: 38,5 SpO2: 97%": jamnya ditulis di samping tiap TTV
+      else return null;
+    }
+    const items = L.map((x, i) => {
+      const d = x.d, v = d.k === 'bp' ? x.v.replace(/\s+/g, '') : x.v;
+      let tail = line.slice(x.end, i + 1 < L.length ? L[i + 1].st : line.length).replace(d.u, '').replace(/[\s,;|]+$/, '');
+      if (jam) tail = (clean(tail) ? tail : '') + ' ' + jam;
+      const ex = clean(tail) ? (/^\s*[,;)]/.test(tail) ? tail.replace(/^\s+/, '') : ' ' + clean(tail)) : '';
+      const parts = [{ t: d.w + ': ' }, { t: v + d.s, abn: emrFlagV(d.k, v) }];
+      if (ex) parts.push({ t: ex });
+      return { r: d.r, parts: parts };
+    });
+    return { head: head, items: items };
+  }
+  // Temuan PF yang ditebalkan: nama temuan + tanda positif (rh +/+, NT (+), edema tungkai +/-), atau frasa yang memang tidak normal
+  const EMR_PFPOS = '(?:rh|rhonki|ronki|ronkhi|rhonkhi|wh|wheezing|wheez|nt|nyeri\\s+tekan|nyeri\\s+ketok(?:\\s+cva)?|nyeri\\s+lepas|nyeri\\s+gerak|cva|edema|oedema|udem|ikterik|ikt|ca|anemis|konjungtiva\\s+anemis|si|sklera\\s+ikterik|sianosis|murmur|gallop|defans(?:\\s+muskular)?|asites|ascites|undulasi|shifting\\s+dullness|retraksi|pch|nch|napas\\s+cuping\\s+hidung|nafas\\s+cuping\\s+hidung|kgb|kaku\\s+kuduk|kk|brudzinski(?:\\s+[iv1-4]+)?|kernig|lasegue|laseque|babinski|chaddock|hoffman|tromner|krepitasi|deformitas|hematom|hematoma|jejas|distensi|meteorismus|murphy(?:\\s+sign)?|mc\\s*burney|rovsing|psoas(?:\\s+sign)?|obturator(?:\\s+sign)?|blumberg|ballotement|mata\\s+cekung|stridor|gurgling|snoring|darah)(?![a-z])';
+  const EMR_SIGN = '\\s*\\(?\\s*(?:\\+\\s*\\/\\s*[+-]|-\\s*\\/\\s*\\+|\\+{1,3}|positif)\\s*\\)?';
+  const EMR_PFRE = new RegExp('(^|[^a-z0-9])(' + EMR_PFPOS + '(?:\\s+[a-z.]+){0,2}' + EMR_SIGN + '|anisokor|akral\\s+dingin|asimetris|crt\\s*[>≥]\\s*[2-9](?:\\s*(?:s|dtk|detik)(?![a-z]))?|bu\\s*(?:\\(\\s*-\\s*\\)|-(?!\\s*\\/)|menurun|meningkat|↑|↓)|ves(?:ikuler)?\\s*(?:↓|menurun)|(?:gds|gula\\s+darah\\s+sewaktu)\\s*[:=]?\\s*(?:[2-9]\\d{2}|[1-6]\\d)(?!\\d)(?:\\s*mg\\s*\\/\\s*dl)?|(?:vas|nrs|skala\\s+nyeri|nyeri)\\s*[:=]\\s*(?:[4-9]|10)(?!\\d))', 'gi');
+  function emrMark(line) {
+    const parts = [];
+    let last = 0, m;
+    EMR_PFRE.lastIndex = 0;
+    while ((m = EMR_PFRE.exec(line))) {
+      const st = m.index + m[1].length, txt = m[2].replace(/\s+$/, '');
+      if (st > last) parts.push({ t: line.slice(last, st) });
+      parts.push({ t: txt, abn: true });
+      last = st + txt.length;
+      EMR_PFRE.lastIndex = last;
+    }
+    if (last < line.length) parts.push({ t: line.slice(last) });
+    return parts.length ? parts : [{ t: line }];
+  }
+  // Baris judul kecil yang diakhiri titik dua ("Terapi saat ini:") ditebalkan
+  const emrJudul = l => /^[^:]{1,60}:$/.test(l) && /[a-z]/i.test(l);
+  // Hasil: daftar baris; '' = baris kosong, selain itu potongan [{t, abn, bo}]
   function emrO(lines) {
-    const out = [], ku = [], kes = [], ekor = [];
-    let at = -1, kuL = false, kesL = false;
+    const pre = [], ku = [], kes = [], ekor = [];
+    let at = -1, kuL = false, kesL = false, gcsL = false;
     const bitPush = (arr, x) => { if (x.t && !arr.some(y => y.t.toLowerCase() === x.t.toLowerCase())) arr.push(x); };
     // "cm gcs 15" -> CM, GCS 15
     const kesPush = t => clean(t).split(/gcs/i.test(t) ? /\s+(?=gcs(?![a-z]))/i : /\s+(?=e\s*[1-4]\s*[vm])/i).forEach(x => { if (clean(x)) bitPush(kes, emrKesBit(x)); });
     lines.forEach(l => {
-      const isK = !kuL && EMR_KU.test(l), isS = !isK && !kesL && EMR_KES.test(l);
-      if (!isK && !isS) { out.push(l); return; }
-      if (isK) kuL = true; else kesL = true;
-      if (at < 0) { at = out.length; out.push(null); }
+      const isK = !kuL && EMR_KU.test(l), isS = !isK && !kesL && EMR_KES.test(l), isG = !isK && !isS && !gcsL && EMR_GCS.test(l) && !emrVitals(l);
+      if (!isK && !isS && !isG) { pre.push(l); return; }
+      if (isK) kuL = true; else if (isS) kesL = true; else gcsL = true;
+      if (at < 0) { at = pre.length; pre.push(null); }
+      if (isG) { kesPush(l); return; }
       const body = l.replace(isK ? EMR_KU : EMR_KES, '');
       let mode = isK ? 'ku' : 'kes';
       const re = /[^,;]+/g;
@@ -2300,7 +2397,7 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
       while ((m = re.exec(body))) {
         const b0 = clean(m[0]);
         if (!b0) continue;
-        if (EMR_TTV.test(b0)) { ekor.push(clean(body.slice(m.index))); break; }   // TTV yang ikut satu baris: ditulis apa adanya
+        if (emrVitals(b0) && !EMR_KESW.test(b0)) { ekor.push(clean(body.slice(m.index))); break; }   // TTV yang ikut satu baris dengan KU
         b0.split(/\s+(?=(?:kesadaran|kes)(?![a-z]))/i).forEach(b => {
           const lab = EMR_KES.exec(b);
           if (lab) { mode = 'kes'; kesPush(b.slice(lab[0].length)); return; }
@@ -2311,13 +2408,34 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
         });
       }
     });
-    if (at >= 0) {
-      const rep = [];
-      if (ku.length) rep.push(joinBits(ku, 'K/U: '));
-      if (kes.length) rep.push(joinBits(kes, 'kes: '));
-      out.splice.apply(out, [at, 1].concat(rep, ekor));
-    }
-    return out;
+    // "GCS 15" dan "GCS E4M6V5" yang jumlahnya sama: cukup yang lengkap
+    const evmSum = kes.filter(x => x.evm != null).map(x => x.evm);
+    const kesF = kes.filter(x => !(x.n != null && x.evm == null && evmSum.indexOf(x.n) >= 0));
+    const out = [];
+    const put1 = l => { if (Array.isArray(l)) out.push(l); else if (!l) out.push(''); else out.push(emrJudul(l) ? [{ t: l, bo: true }] : emrMark(l)); };
+    let run = [];
+    const flush = () => { if (!run.length) return; run.map((x, i) => ({ x: x, i: i })).sort((a, b) => a.x.r - b.x.r || a.i - b.i).forEach(o => out.push(o.x.parts)); run = []; out.push(''); };
+    const src = [];
+    pre.forEach(l => {
+      if (l !== null) { src.push(l); return; }
+      if (ku.length) src.push(joinBits(ku, 'K/U: '));
+      if (kesF.length) src.push(joinBits(kesF, 'kes: '));
+      src.push('');
+      ekor.forEach(e => src.push(e));
+    });
+    src.forEach(l => {
+      const v = typeof l === 'string' && l ? emrVitals(l) : null;
+      if (!v) { flush(); put1(l); return; }
+      if (v.head) { flush(); out.push([{ t: v.head, bo: true }]); }   // judul set TTV ("TTV jam 08.00", "Jam 06.00")
+      v.items.forEach(it => run.push(it));
+    });
+    flush();
+    // rapikan baris kosong
+    const res = [];
+    out.forEach(x => { if (x === '' && (!res.length || res[res.length - 1] === '')) return; res.push(x); });
+    while (res.length && res[0] === '') res.shift();
+    while (res.length && res[res.length - 1] === '') res.pop();
+    return res;
   }
   // "Plan:" di Planning: baris sesudahnya sampai baris kosong (enter 2x) jadi blok Plan, sisanya tetap di P
   function emrPlan(lines) {
@@ -2358,7 +2476,7 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
     b.appendChild(h('div', { class: 'sub-head sub-head--first' }, h('h3', null, 'Tempel CPPT dari EMR'), clr));
     b.appendChild(raw);
     b.appendChild(info);
-    b.appendChild(h('p', { class: 'hint emr-note' }, 'Yang dirapikan hanya baris KU. TTV, balans cairan, dan PF ditulis persis seperti di EMR. Tulis "Plan:" di Planning bila perlu: baris sesudahnya sampai enter 2x dinaikkan ke blok Plan di atas S.'));
+    b.appendChild(h('p', { class: 'hint emr-note' }, 'KU, kesadaran, dan TTV dirapikan ke format konsul (BP, HR, RR, Temp, SpO2); keterangan di samping TTV seperti jam atau O2 tetap ikut. Balans cairan dan PF ditulis persis, temuan positif ditebalkan. Batas TTV normal memakai usia di bawah (dewasa bila kosong). Tulis "Plan:" di Planning bila perlu: baris sesudahnya sampai enter 2x dinaikkan ke blok Plan di atas S.'));
     // 2. Baris identitas konsul
     b.appendChild(h('div', { class: 'sub-head' }, h('h3', null, 'Identitas & konsul')));
     b.appendChild(fldIdent());
@@ -2391,25 +2509,26 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
     let k = null;
     const add = t => L.push({ t: t, c: t, k: k });
     const addP = parts => L.push({ t: waBold(parts), c: cPlain(parts), p: parts, b: true, k: k });
-    const head = (key, t) => { k = key; L.push({ t: t, c: t, h: key, k: key }); };
+    const addL = t => { if (emrJudul(t)) addP([{ t: t, bo: true }]); else add(t); };   // judul kecil ("Terapi saat ini:") tebal
+    const head = (key, t) => { k = key; L.push({ t: boldT(t), c: t, p: [{ t: t, bo: true }], b: true, h: key, k: key }); };
     const blank = () => L.push({ t: '', c: '', k: k });
     const one = s => clean(s).replace(/\s+/g, ' ');
     add(salamLine(konsSet('salam'), settings.kons.kenal, konsSet('nama')));
-    add('saya izin konsul dari ruang ' + (one(e.ruang) || '...') + ', atas nama:');
+    addP([{ t: 'saya izin konsul dari ruang ' }, one(e.ruang) ? { t: one(e.ruang), bo: true } : { t: '...' }, { t: ', atas nama:' }]);
     blank();
     const idl = identLines();
-    if (idl[0]) add(idl[0]); else L.push({ t: '', hint: 'nama / no. RM (isi di kiri)' });
+    if (idl[0]) addP([{ t: idl[0], bo: true }]); else L.push({ t: '', hint: 'nama / no. RM (isi di kiri)' });
     if (idl[1]) add(idl[1]); else L.push({ t: '', hint: 'jenis kelamin / usia (isi di kiri)' });
-    if (one(e.dpjp)) add('DPJP: ' + one(e.dpjp)); else L.push({ t: '', hint: 'DPJP: (isi di kiri)' });
+    if (one(e.dpjp)) addP([{ t: 'DPJP: ' }, { t: one(e.dpjp), bo: true }]); else L.push({ t: '', hint: 'DPJP: (isi di kiri)' });
     if (one(e.raber)) add('raber: ' + one(e.raber)); else L.push({ t: '', hint: 'raber: (isi di kiri bila ada)' });
     blank();
     if (!r.ada) L.push({ t: '', hint: clean(e.raw) ? 'Tempelan belum terbaca: perlu judul Subjective, Objective, Assessment, Planning.' : 'Tempel CPPT dari EMR di kiri; S, O, A, P tersusun otomatis di sini.' });
     const pl = emrPlan(S.P || []);
-    if (S.A && S.A.length) { head('A', 'dengan:'); S.A.forEach(x => add(x)); blank(); }
-    if (pl.plan.length) { head('plan', 'Plan:'); pl.plan.forEach(x => add(x)); blank(); }
-    if (S.S && S.S.length) { head('S', 'S:'); S.S.forEach(x => add(x)); blank(); }
-    if (S.O && S.O.length) { head('O', 'O:'); emrO(S.O).forEach(x => { if (Array.isArray(x)) addP(x); else add(x); }); blank(); }
-    if (pl.P.length) { head('P', 'P:'); pl.P.forEach(x => add(x)); blank(); }
+    if (S.A && S.A.length) { head('A', 'dengan:'); S.A.forEach(addL); blank(); }
+    if (pl.plan.length) { head('plan', 'Plan:'); pl.plan.forEach(addL); blank(); }
+    if (S.S && S.S.length) { head('S', 'S:'); S.S.forEach(addL); blank(); }
+    if (S.O && S.O.length) { head('O', 'O:'); emrO(S.O).forEach(x => { if (x === '') blank(); else addP(x); }); blank(); }
+    if (pl.P.length) { head('P', 'P:'); pl.P.forEach(addL); blank(); }
     k = null;
     blank();
     add(EMR_TUTUP);
@@ -3506,9 +3625,8 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
   }
   // Rentang normal anak (PALS 2020). Nadi dan RR memakai kelompok usia yang sama;
   // tabel remaja PALS (12-15 tahun) dipakai sampai 18 tahun.
-  function pedRange() {
-    if (state.who !== 'anak') return null;
-    const m = ageMonths();
+  function pedRange() { return state.who === 'anak' ? pedRangeM(ageMonths()) : null; }
+  function pedRangeM(m) {
     if (m == null) return null;
     const y = m / 12;
     let r;
@@ -5620,7 +5738,7 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
     const m = /^(\s*)([\s\S]*?)(\s*)$/.exec(t);
     return m[2] ? m[1] + '*' + m[2] + '*' + m[3] : t;
   }
-  const waBold = parts => parts.map(p => (p.abn ? boldT(p.t) : p.t)).join('').replace(/\s+$/, '');
+  const waBold = parts => parts.map(p => (p.abn || p.bo ? boldT(p.t) : p.t)).join('').replace(/\s+$/, '');   // bo = tebal saja (judul, nama), tanpa stabilo
   const waPlain = parts => parts.map(p => p.t).join('').replace(/\s+$/, '');
   const cPlain = parts => parts.map(p => (p.c != null ? p.c : p.t)).join('').replace(/\s+$/, '');
   /* Baris laporan: t = teks WA (dengan *tebal*), c = teks polos untuk CPPT di EMR, p = potongan (stabilo di lembar),
@@ -5955,6 +6073,10 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
   const WA_NAME = { A: 'Diagnosa kerja', S: 'Subjektif', O: 'Objektif', P: 'Plan', plan: 'Plan (rencana)' };
   // Potongan baris: tidak normal = stabilo; di O juga ditebalkan (*…*) sama seperti teks yang disalin
   function waPartEl(p, bold) {
+    if (p.bo && !p.abn && bold) {
+      const m = /^(\s*)([\s\S]*?)(\s*)$/.exec(p.t);
+      return m[2] ? [m[1], h('b', null, h('span', { class: 'ast' }, '*'), m[2], h('span', { class: 'ast' }, '*')), m[3]] : document.createTextNode(p.t);
+    }
     if (!p.abn) return document.createTextNode(p.t);
     if (!bold) return h('mark', null, p.t);
     const m = /^(\s*)([\s\S]*?)(\s*)$/.exec(p.t);
@@ -5964,7 +6086,7 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
   // has = bagian yang berisi (tombol salinnya aktif)
   function waItemEl(x, has) {
     if (x.hint) return h('div', { class: 'ln hint', 'aria-label': 'Baris kosong untuk ' + x.hint }, x.hint);
-    if (x.h) return h('div', { class: 'ln sh-head' }, h('span', { class: 'sh-k' }, x.t),
+    if (x.h) return h('div', { class: 'ln sh-head' }, h('span', { class: 'sh-k' }, x.p ? x.p.map(p => waPartEl(p, x.b)) : x.t),
       h('button', { type: 'button', class: 'sh-copy', 'data-fk': 'sh:' + x.h, disabled: !has[x.h], title: 'Salin isi ' + WA_NAME[x.h] + ' untuk CPPT (tanpa judul dan tanda bintang)', onclick: () => copySection(x.h) }, ico(SVG_COPY), 'Salin ' + x.h));
     if (!x.p) return repLineEl(x.t);
     const d = h('div', { class: 'ln' });
@@ -6015,7 +6137,7 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
     if (mode === 'emr') {
       $('#sheetTitle').textContent = 'KONSUL WA';
       $('#sheetSub').textContent = lab + ' · dari CPPT EMR (v3)';
-      $('#sheetFoot').textContent = 'Stabilo = K/U atau kesadaran tidak normal, ditebalkan (*…*). Baris putus-putus tidak ikut tersalin.';
+      $('#sheetFoot').textContent = 'Stabilo = tidak normal (TTV, K/U, PF positif), ditebalkan (*…*). Judul, ruang, nama, dan DPJP tebal saja. Baris putus-putus tidak ikut tersalin.';
       if (!document.documentElement.classList.contains('sheet-open')) $('#btnJump').textContent = 'Lihat konsul';
       return;
     }
