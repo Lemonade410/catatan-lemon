@@ -816,112 +816,69 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
 .alat-link{margin-top:12px}
 #secAlat .fold:first-child{margin-top:0}
 
-/* ===== CPPT v4: teks + klik di tempat yang sama ===== */
+/* ===== CPPT v4: notepad ===== */
 .home-btn--v4{background:var(--hl-tint);border-color:var(--pk-edge)}
 .home-btn--v4 .hb-ico{background:var(--pk);color:var(--pk-ink)}
 .v4-only{display:none}
-[data-area="v4"] .v4-only:not([hidden]){display:block}
-[data-area="v4"],[data-area="v4"] body{overflow-anchor:none}
-[data-area="v4"] .desk{display:block;max-width:760px;padding-block:12px 96px}
-[data-area="v4"] .form{gap:10px}
-[data-area="v4"] .sheet-wrap,[data-area="v4"] .sheet-scrim{display:none!important}
-/* Judul kartu: tipis, tombol Template dan Salin di kanan */
-[data-area="v4"] .sec{position:relative}
-[data-area="v4"] .sec-tog{min-height:50px;padding:6px 12px;pointer-events:none}
-[data-area="v4"] .sec-tog .tab{width:34px;height:34px;font-size:19px}
-[data-area="v4"] .sec-tog .sec-t{font-size:17px}
-[data-area="v4"] .sec-tog .chev,[data-area="v4"] .sec-tog .sec-sum,[data-area="v4"] .sec-tog .sec-note{display:none}
-[data-area="v4"] .sec-body{padding:4px 12px 10px}
-[data-area="v4"] .v4-hd:not([hidden]){position:absolute;top:5px;right:8px;display:flex;gap:6px}
-.v4-hd .btn{min-height:40px;padding:0 12px;font-size:14px}
-.v4-hd .v4-cp{width:42px;padding:0}
-.v4-tpls{margin-block:6px;padding:10px 12px;border:1.5px dashed var(--rule);border-radius:10px}
-.v4-tpls .chip{min-height:38px}
-.v4-tpls .lnk{margin-top:10px}
-/* Blok: label + tombol, lalu teks polos tanpa bingkai (seperti isi chat) */
-.v4-blok{border-top:1px solid var(--rule)}
-.v4-wadah>.v4-blok:first-child{border-top:0}
-.v4-atas{padding-block:2px 8px;background:var(--surface)}
-.v4-bh{display:flex;align-items:center;justify-content:flex-end;gap:8px 12px;min-height:44px}
-.v4-bt{margin-right:auto;font-size:13.5px;font-weight:800;color:var(--ink-2)}
-.v4-klik{min-height:38px;padding:0 10px 0 13px;border-color:var(--hl-edge);background:var(--hl-tint);font-size:14px}
-.v4-klik:hover{background:var(--hl)}
-.v4-klik .chev{margin:0 2px 4px;width:8px;height:8px}
-.v4-klik[aria-expanded="true"]{background:var(--hl);color:var(--hl-ink)}
-.v4-klik[aria-expanded="true"] .chev{transform:rotate(-135deg);margin:4px 2px 0}
-.v4-bh .chip{min-height:36px;padding-inline:12px}
-.v4-bh .lnk{font-size:13px}
-.v4-hari{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;color:var(--ink-2)}
-.v4-allo{width:100%;margin-bottom:6px}
-.v4-ta{display:block;width:100%;min-height:0;padding:7px 10px;border:1.5px solid transparent;border-radius:9px;background:var(--field);color:var(--ink);font:15px/1.5 var(--f-ui);resize:none;overflow:auto}
-.v4-ta::placeholder{color:var(--muted);opacity:.95}
-.v4-ta:focus{outline:none;border-color:var(--hl-edge);background:var(--surface)}
-@supports (field-sizing:content){.v4-ta{field-sizing:content;height:auto!important}}
-[data-area="v4"] .v4-sisa:not([hidden]){display:flex;margin-top:2px;padding-top:10px;border-top:1px solid var(--rule)}
-.v4-plus{min-height:38px;border-style:dashed}
-/* Blok terbuka: teksnya menempel di atas, pilihannya digulir di bawahnya */
-.v4-blok.buka .v4-atas{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;margin-inline:-12px;padding-inline:12px;border-bottom:1.5px solid var(--rule)}
-.v4-blok.buka .v4-ta{max-height:min(38vh,232px)}
-.v4-isi{padding-block:4px 10px}
-.v4-isi>.sub-head:first-child,.v4-isi>.blk:first-child>div>.sub-head:first-child{margin-top:8px}
-.v4-lanjut{display:flex;gap:8px;margin-top:16px}
-.v4-lanjut .btn{min-height:44px}
-.v4-lanjut .btn--hl{flex:1;white-space:normal}
-.v4-miss{margin-top:8px;padding:9px 11px;border:1.5px solid var(--hl-edge);border-radius:10px;background:var(--hl-soft);color:var(--ink);font-size:13px}
-.v4-blok.buka .v4-miss{max-height:150px;overflow:auto}
-.v4-miss ul{display:grid;gap:10px;margin:4px 0 0;padding:0;list-style:none}
-.v4-miss li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px}
-.v4-miss q{font-weight:700;quotes:none;overflow-wrap:anywhere}
-.v4-pil{display:flex;flex-wrap:wrap;gap:6px}
-.v4-pil .btn{min-height:38px}
-/* A dan P */
-[data-area="v4"] #aIn,[data-area="v4"] #pIn{padding:7px 10px;border:1.5px solid transparent;border-radius:9px;background:var(--field);font:15px/1.5 var(--f-ui);resize:none}
-[data-area="v4"] #aIn:focus,[data-area="v4"] #pIn:focus{border-color:var(--hl-edge);background:var(--surface);box-shadow:none}
-[data-area="v4"] #aIn{margin-top:6px}
-[data-area="v4"] #pWrap .v4-bt{display:block;margin-block:8px 5px}
-[data-area="v4"] .v4-plan{margin-top:6px;padding-top:4px;border-top:1px solid var(--rule)}
-[data-area="v4"] .fav{margin-top:6px}
-[data-area="v4"] .fav>.hint{display:none}
-[data-area="v4"] .fav-edu{min-height:38px}
-.v4-auto{margin-top:6px}
-/* Data pasien: satu baris */
-[data-area="v4"] #secPt{padding-bottom:0;overflow:visible}
-[data-area="v4"] #secPt>#ptBody:not([hidden]){padding-top:12px}
-[data-area="v4"] #secPt .pt-head{flex-wrap:nowrap;margin-bottom:0;padding:6px 10px 6px 12px;border-radius:13px}
-[data-area="v4"] #secPt .pt-head h2,[data-area="v4"] #ptHint,[data-area="v4"] .pt-id-note{display:none}
-[data-area="v4"] .v4-ptb:not([hidden]){flex:1;min-width:0;display:grid;min-height:44px;align-content:center;padding:0;border:0;background:transparent;color:var(--ink);text-align:left}
-.v4-ptt{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800}
-.v4-ptb[aria-expanded="false"] .chev{transform:rotate(-45deg);margin-bottom:0}
-.v4-pts{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;color:var(--ink-2)}
-[data-area="v4"] #secPt .pt-tog .chip{min-height:38px}
-[data-area="v4"] #secPt .fold{margin:14px 0}
-.v4-kons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px;margin-top:14px}
-.v4-kons .f-box{min-height:38px}
-.v4-kons .v4-f1{grid-column:1/-1}
-.v4-ruang{margin-top:8px}
-.v4-ruang .chip{min-height:36px;padding-inline:11px}
-/* Bilah bawah: lompat ke S O A P, salin */
-.v4-bar .edu-bar-in{gap:8px}
-.v4-nav{display:flex;gap:6px;margin-right:auto}
-.v4-nav button{width:40px;height:40px;padding:0;border:1.5px solid var(--bar-line);border-radius:9px;background:transparent;color:var(--bar-ink);font-family:var(--f-mono);font-size:17px;font-weight:700}
-.v4-nav button:hover{border-color:var(--bar-ink)}
-.v4-bar .bbtn,.v4-bar .btn{height:42px;min-height:42px;padding:0 12px}
-.v4-awas{display:block;width:100%;margin:-10px 0 10px;padding:9px var(--gutter);border:0;background:var(--hl);color:var(--hl-ink);font-size:13.5px;font-weight:800;text-align:center}
-@media (max-width:479px){.v4-pj{display:none}}
-@media (max-width:760px){[data-area="v4"]{scroll-padding-top:190px}}
-@media (min-width:761px){.v4-blok.buka .v4-atas{top:calc(var(--bar-h) + env(safe-area-inset-top,0px))}}
-/* Laptop: S, A, P di kiri; O di kanan */
-@media (min-width:1000px){
-  [data-area="v4"] .desk,[data-area="v4"] .v4-bar .edu-bar-in{max-width:1320px}
-  [data-area="v4"] .form{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;gap:12px 16px;align-items:start}
-  [data-area="v4"] #secPt{grid-column:1/-1}
-  [data-area="v4"] #secS{grid-column:1;grid-row:2}
-  [data-area="v4"] #secA{grid-column:1;grid-row:3}
-  [data-area="v4"] #secP{grid-column:1;grid-row:4}
-  [data-area="v4"] #secO{grid-column:2;grid-row:2/5}
-  [data-area="v4"] #ptBody:not([hidden]){display:block}
+[data-area="v4"] .toast{width:max-content}
+/* Bar atas satu baris tipis */
+[data-area="v4"] .v4-only:not([hidden]){display:inline-flex}
+[data-area="v4"] .bar-in{flex-wrap:nowrap;gap:6px;max-width:none;padding-block:5px;padding-inline:10px}
+[data-area="v4"] .bar-in>.brand,[data-area="v4"] .bar-in>.modes,[data-area="v4"] #btnNew{display:none}
+[data-area="v4"] .bar-in .acts{gap:6px}
+[data-area="v4"] .bar-in .bbtn{height:34px;padding:0 11px}
+[data-area="v4"] .bar-in .bbtn--icon{width:34px;padding:0}
+[data-area="v4"] .bar-in>*{flex:none}
+[data-area="v4"] #v4Nav:not([hidden]){flex:0 1 auto;min-width:0;gap:4px;overflow-x:auto}
+#v4Nav .bbtn[aria-pressed="true"]{background:var(--hl);border-color:var(--hl);color:var(--hl-ink)}
+.v4{position:fixed;left:0;right:0;top:46px;height:80vh;display:grid;gap:1px;background:var(--rule);--fs:15px;--lh:21px;grid-auto-rows:minmax(0,1fr)}
+.v4[data-n="2"]{--fs:13.5px;--lh:18px}
+.v4[data-n="3"]{--fs:12.5px;--lh:16px}
+.v4-pane{display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--surface)}
+.v4-pane[hidden]{display:none}
+.v4-kop{flex:none;display:flex;align-items:center;gap:4px;height:34px;padding:0 6px 0 4px;border-bottom:1px solid var(--rule);background:var(--pk-soft)}
+.v4-nama,.v4-nama-in{flex:1;min-width:0;height:28px;padding:0 6px;border:0;border-radius:5px;background:transparent;color:var(--ink);font-size:13.5px;font-weight:800;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v4-nama-in{background:var(--surface);outline:1.5px solid var(--hl-edge)}
+.v4-kb{position:relative;flex:none;min-width:30px;height:27px;padding:0 8px;border:1px solid var(--rule);border-radius:6px;background:var(--surface);color:var(--ink);font-size:12.5px;font-weight:800;line-height:1}
+.v4-kb::after{content:"";position:absolute;inset:-4px -2px}
+.v4-kb--hl{background:var(--hl);border-color:var(--hl-edge);color:var(--hl-ink)}
+.v4-kb--x{border-color:transparent;background:transparent;font-size:16px}
+.v4-kb.armed{background:var(--ink);color:var(--surface)}
+.v4-gulir{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
+.v4-kertas{position:relative;min-height:100%}
+/* Teks dan lapisan sorot harus berukuran sama persis */
+.v4-sorot,.v4-ta{margin:0;padding:6px 10px 40vh;border:0;font-family:var(--f-ui);font-size:var(--fs);line-height:var(--lh);font-weight:400;letter-spacing:0;tab-size:4;white-space:pre-wrap;overflow-wrap:break-word;word-break:normal}
+.v4-sorot{color:var(--ink);pointer-events:none}
+.v4-sorot>div{min-height:var(--lh)}
+.v4-sorot b{font-weight:400;-webkit-text-stroke:.045em currentColor}
+.v4-sorot .v4-u{margin-inline:-10px;padding-inline:10px;background:var(--hl);color:var(--hl-ink)}
+.v4-sorot .v4-k{margin-inline:-10px;padding-inline:10px;background:var(--hl-tint)}
+.v4-ta{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;resize:none;border-radius:0;background:transparent;color:transparent;-webkit-text-fill-color:transparent;caret-color:var(--ink);outline:none}
+.v4-ta:focus,.v4-ta:focus-visible{outline:none}
+.v4-ta::selection{background:rgba(240,120,160,.42);color:transparent}
+.v4-pane.aktif .v4-kop{box-shadow:inset 0 -2px 0 var(--pk-edge)}
+.v4-tanda{position:absolute;inset:0;pointer-events:none}
+.v4-seru{position:absolute;right:6px;transform:translateY(-100%);display:inline-flex;align-items:center;gap:4px;height:calc(var(--lh) - 1px);padding:0 7px 0 2px;border:1px solid var(--pk-edge);border-radius:999px;background:var(--pk);color:var(--pk-ink);font-size:11px;font-weight:800;line-height:1;pointer-events:auto;white-space:nowrap}
+.v4-seru::after{content:"";position:absolute;inset:-9px -6px}
+.v4-seru b{display:grid;place-items:center;width:calc(var(--lh) - 5px);height:calc(var(--lh) - 5px);border-radius:50%;background:#121211;color:#FFE033;font-size:12px}
+/* Popup template */
+.v4-pop{display:grid;gap:10px}
+.v4-tp{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 12px;border:1.5px solid var(--rule);border-radius:10px}
+.v4-tp-n{flex:1 1 200px;min-width:0;display:grid;gap:2px}
+.v4-tp-n .hint{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v4-tp-b{display:flex;gap:6px}
+.v4-tp-b .btn{min-height:38px}
+.v4-atur{justify-self:start;margin-top:4px;font-size:13.5px}
+@media (min-width:761px){
+  .v4{--fs:15.5px;--lh:22px}
+  .v4[data-n="2"]{--fs:14px;--lh:19px}
+  .v4[data-n="3"]{--fs:13px;--lh:17px}
+  .v4[data-n="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .v4[data-n="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
-.v4-bar #v4Soap{gap:4px}
+/* HP mendatar: juga berdampingan */
+@media (max-width:960px) and (orientation:landscape){.v4[data-n="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}.v4[data-n="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:479px){[data-area="v4"] #btnTheme,.v4-pj{display:none}[data-area="v4"] .bar-in .bbtn:not(.bbtn--icon){padding:0 10px}}
 
 /* ===== Panel hasil (HP): lembar konsul jadi laci dari bawah ===== */
 @media (max-width:999px){
@@ -972,12 +929,12 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
       <g transform="translate(196 22)" fill="#F48FB1" opacity=".75"><circle r="5"/><circle cx="-14" cy="70" r="3.5"/></g>
     </svg>
     <p class="home-lede">Mau mengerjakan apa?</p>
-    <button type="button" class="home-btn home-btn--cppt" id="homeCppt" data-sub="homeCpptBox" aria-expanded="false" aria-controls="homeCpptBox"><span class="hb-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8l3 3v13H5V4z"/><path d="M9 10h6M9 14h6M9 18h3"/></svg></span><span><span class="hb-t">CPPT</span><span class="hb-s">Pilih: versi klik, teks chat (v2), tempel dari EMR (v3), atau gabungan (v4)</span></span><span class="hb-go hb-chev" aria-hidden="true">›</span></button>
+    <button type="button" class="home-btn home-btn--cppt" id="homeCppt" data-sub="homeCpptBox" aria-expanded="false" aria-controls="homeCpptBox"><span class="hb-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8l3 3v13H5V4z"/><path d="M9 10h6M9 14h6M9 18h3"/></svg></span><span><span class="hb-t">CPPT</span><span class="hb-s">Pilih: versi klik, teks chat (v2), tempel dari EMR (v3), atau notepad (v4)</span></span><span class="hb-go hb-chev" aria-hidden="true">›</span></button>
     <div class="home-sub" id="homeCpptBox" hidden>
       <button type="button" class="home-btn home-btn--sub home-btn--cppt" data-go="cppt"><span class="hb-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8l3 3v13H5V4z"/><path d="M9 10h6M9 14h6M9 18h3"/></svg></span><span><span class="hb-t">CPPT klik</span><span class="hb-s">Versi lama: isi dengan klik, dewasa dan anak</span></span><span class="hb-go" aria-hidden="true">›</span></button>
       <button type="button" class="home-btn home-btn--sub home-btn--v2" data-go="v2"><span class="hb-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12.5h5"/></svg></span><span><span class="hb-t">CPPT chat (v2)</span><span class="hb-s">Langsung edit di teks chat, satu tempat</span></span><span class="hb-go" aria-hidden="true">›</span></button>
       <button type="button" class="home-btn home-btn--sub home-btn--v3" data-go="emr"><span class="hb-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M9 10h6M9 13.5h6M9 17h3"/></svg></span><span><span class="hb-t">CPPT tempel (v3)</span><span class="hb-s">Tempel CPPT dari EMR, dirapikan jadi konsul WA</span></span><span class="hb-go" aria-hidden="true">›</span></button>
-      <button type="button" class="home-btn home-btn--sub home-btn--v4" data-go="v4"><span class="hb-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 10h9M4 15h5"/><path d="M13.5 12.5l7 2.6-3 1.4-1.4 3z"/></svg></span><span><span class="hb-t">CPPT gabungan (v4)</span><span class="hb-s">Ketik dan klik di tempat yang sama</span></span><span class="hb-go" aria-hidden="true">›</span></button>
+      <button type="button" class="home-btn home-btn--sub home-btn--v4" data-go="v4"><span class="hb-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12v17H6z"/><path d="M9 8h6M9 12h6M9 16h3.5"/></svg></span><span><span class="hb-t">CPPT notepad (v4)</span><span class="hb-s">Teks biasa, sampai 3 pasien dalam satu layar</span></span><span class="hb-go" aria-hidden="true">›</span></button>
     </div>
     <button type="button" class="home-btn home-btn--bbl" data-go="bbl"><span class="hb-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M6 21v-2a6 6 0 0 1 12 0v2"/><path d="M10.5 8h.01M13.5 8h.01"/></svg></span><span><span class="hb-t">Lapor bayi</span><span class="hb-s">Bayi baru lahir untuk DPJP</span></span><span class="hb-go" aria-hidden="true">›</span></button>
     <button type="button" class="home-btn home-btn--edu" data-go="edu"><span class="hb-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg></span><span><span class="hb-t">Edukasi</span><span class="hb-s">Pilih materi, tunjukkan QR ke pasien</span></span><span class="hb-go" aria-hidden="true">›</span></button>
@@ -1030,6 +987,9 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
           <button type="button" data-kind="fu" aria-pressed="false">Follow-up</button>
         </div>
       </div>
+      <button type="button" class="bbtn v4-only" id="v4Tpl">Template</button>
+      <button type="button" class="bbtn v4-only" id="v4Plus" aria-label="Tambah pasien">+<span class="v4-pj">&nbsp;Pasien</span></button>
+      <div class="v4-only" id="v4Nav" role="group" aria-label="Halaman pasien" hidden></div>
       <div class="acts">
         <button type="button" class="bbtn" id="btnNew" title="Kosongkan isian pasien yang sedang dibuka">Kosongkan</button>
         <button type="button" class="bbtn bbtn--icon" id="btnSet" title="Atur default" aria-label="Atur default"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button>
@@ -1153,14 +1113,7 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
     </div></div>
   </section>
 
-  <div class="edu-bar v4-bar" id="v4Bar" hidden>
-    <button type="button" class="v4-awas" id="v4Awas" hidden></button>
-    <div class="edu-bar-in">
-      <div class="v4-nav" role="group" aria-label="Lompat ke bagian"><button type="button" data-lompat="S" aria-label="Ke Subjektif">S</button><button type="button" data-lompat="O" aria-label="Ke Objektif">O</button><button type="button" data-lompat="A" aria-label="Ke Asesmen">A</button><button type="button" data-lompat="P" aria-label="Ke Plan">P</button></div>
-      <button type="button" class="bbtn" id="v4Soap" aria-label="Salin SOAP" title="S, O, A, P polos untuk CPPT di EMR: tanpa salam, identitas, dan tanda bintang"><span class="v4-pj">Salin </span>SOAP</button>
-      <button type="button" class="btn btn--hl js-v4copy" id="v4Salin"><span class="lbl">Salin WA</span></button>
-    </div>
-  </div>
+  <section class="v4" id="v4Papan" aria-label="CPPT v4: notepad" hidden></section>
 
   <section class="tpl" id="tpl" aria-labelledby="tplJudul" hidden>
     <div class="tpl-head"><h2 id="tplJudul">Template</h2><p>Tersimpan di perangkat ini (bukan isian pasien). Tulis <code>{waktu}</code> untuk pagi/siang/sore/malam dan <code>{nama}</code> untuk nama di Atur › Konsul WA; keduanya terisi otomatis saat disalin atau dipakai.</p></div>
@@ -1862,8 +1815,8 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
       lab: { cr: '', crU: 0 },
       fl: { cond: null, dx: null, dbd: null, tbsa: '', jam: '', listrik: false, bbMode: 0 },
       bbl: freshBBL(),
-      emr: { raw: '', ruang: '', dpjp: '', raber: '' },   // CPPT v3: tempelan CPPT dari EMR + baris identitas konsul (ruang, DPJP, raber dipakai juga oleh v4)
-      v4: freshV4(),   // CPPT v4: teks yang diedit manual + Plan
+      emr: { raw: '', ruang: '', dpjp: '', raber: '' },   // CPPT v3: tempelan CPPT dari EMR + baris identitas konsul
+      v4: freshV4(),   // CPPT v4: notepad
       a: '', p: ''
     };
   }
@@ -1912,7 +1865,7 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
       ['lok', 'pen', 'a', 'p'].forEach(k => { if (typeof d[k] === 'string') s[k] = d[k]; });
       ['s', 'o', 'ant', 'ps', 'sc', 'amp', 'pat', 'lab', 'fl', 'bbl', 'obg', 'kons', 'gz', 'bb', 'emr'].forEach(k => mergeShallow(s[k], d[k]));
       s.emr.raw = s.emr.raw.slice(0, 40000);
-      s.v4 = v4San(d.v4);
+      s.v4 = v4San(d.v4, d);
       ['rwK', 'penLab', 'penRad'].forEach(k => { if (typeof d[k] === 'string') s[k] = d[k]; });
       if (Array.isArray(d.labSets)) s.labSets = d.labSets.filter(x => x && (typeof x.raw === 'string' || x.luar)).slice(0, 10).map(x => Object.assign({ id: typeof x.id === 'string' ? x.id : uid('L'), raw: typeof x.raw === 'string' ? x.raw.slice(0, 20000) : '' }, labWaktu(x), x.luar ? { luar: true, it: luarItSan(x.it) } : {}));
       if (d.nl && typeof d.nl === 'object') {
@@ -2231,6 +2184,7 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
     changed();
   }
   function renderForm() {
+    if (area === 'v4') { BLK = {}; v4Gambar(); return; }
     BLK = {};
     renderTabs();
     // mode ringkas (Dewasa/Anak): hanya bagian S; O, A, P tidak ditampilkan dan tidak ditulis (isiannya tetap tersimpan)
@@ -2240,7 +2194,6 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
     $('#secLab').hidden = !labA;
     $('#secPoli').hidden = !poliA;
     $('#secEmr').hidden = !emrA;
-    const v4A = isV4();
     // Hasil lab, Riwayat poli, dan CPPT v3 (tempel dari EMR): menu sendiri, hanya bagian itu (isian ikut pasien CPPT)
     if (labA || poliA || emrA) {
       const own = labA ? '#labBody' : poliA ? '#poliBody' : '#emrBody';
@@ -2267,7 +2220,6 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
     ['#secO', '#secA', '#secP'].forEach(s => { $(s).hidden = bbl || onlyS; });
     $('#secBBL').hidden = !bbl;
     if (bbl) { $('#ptTog').textContent = ''; $('#ptBody').textContent = ''; $('#sBody').textContent = ''; $('#oBody').textContent = ''; $('#fluidBox').textContent = ''; renderBBL(); }
-    else if (v4A) { $('#bblBody').textContent = ''; $('#fluidBox').textContent = ''; renderPt(); if (!onlyS) { renderFav('a'); renderFav('p'); } v4Render(); }
     else if (onlyS) { $('#bblBody').textContent = ''; $('#oBody').textContent = ''; $('#fluidBox').textContent = ''; renderPt(); renderS(); }
     else { $('#bblBody').textContent = ''; $('#fluidBox').textContent = ''; renderPt(); renderS(); renderO(); renderFav('a'); renderFav('p'); }
     syncModes(); applySecs(); measureBar();
@@ -2760,8 +2712,8 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
     });
     return rows;
   }
-  function labSerialLines() {
-    const sets = labUrut(state.labSets || []).map(x => ({ jam: labLabel(x), rows: x.luar ? luarRows(x) : labBaca(x.raw) })).filter(x => x.rows.length);
+  function labSerialLines(dari) {
+    const sets = labUrut(dari || state.labSets || []).map(x => ({ jam: labLabel(x), rows: x.luar ? luarRows(x) : labBaca(x.raw) })).filter(x => x.rows.length);
     if (!sets.length) return [];
     const n = sets.length, peta = new Map();
     let urut = 0;
@@ -3078,7 +3030,7 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
   const SUM_SKIP = /:(crU|durU)(:|$)|^bb:on$|^o:gcsOn$|^o:nyS:/;   // pilihan bawaan/satuan, tidak ikut ringkasan
   function sumOf(root) {
     const parts = [];
-    $$('input.in, textarea.in, input.det, textarea.det, textarea.v4-ta', root).forEach(el => {
+    $$('input.in, textarea.in, input.det, textarea.det', root).forEach(el => {
       if (el.type === 'checkbox' || el.type === 'radio' || el.type === 'hidden') return;
       const v = clean(el.value); if (v) parts.push(v.length > 40 ? v.slice(0, 40) + '…' : v);
     });
@@ -3107,7 +3059,7 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
   }
   function applySecs() {
     $$('.sec-tog').forEach(b => {
-      const L = b.getAttribute('data-sec'), open = isV4() || !(prefs.sec && prefs.sec[L] === false);
+      const L = b.getAttribute('data-sec'), open = !(prefs.sec && prefs.sec[L] === false);
       b.setAttribute('aria-expanded', open ? 'true' : 'false');
       const body = document.getElementById(b.getAttribute('aria-controls'));
       if (body) body.hidden = !open;
@@ -3115,7 +3067,6 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
     });
   }
   function toggleSec(b) {
-    if (isV4()) return;
     const L = b.getAttribute('data-sec'), open = b.getAttribute('aria-expanded') !== 'true';
     prefs.sec = Object.assign({}, prefs.sec, { [L]: open }); savePrefs();
     applySecs();
@@ -3175,7 +3126,7 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
       row.appendChild(fldDate('dob', 'Tgl lahir', null));
       row.appendChild(fldDate('tgl', 'Tgl periksa', 'kosong = hari ini'));
     }
-    return area === 'v4' ? [fldIdent(), row, v4Konsul()] : [fldIdent(), row];
+    return [fldIdent(), row];
   }
   // Identitas dari ERM (teks bebas, ditempel apa adanya): hanya untuk baris "atas nama" di konsul WA, tidak ikut Salin SOAP
   function fldIdent() {
@@ -5355,7 +5306,7 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
   function allergyCheck() {
     const r = state.rw.al_obat;
     if (!r || r.st !== 1) return null;
-    const alg = clean(r.ket), plan = clean(state.p + (area === 'v4' ? '\n' + state.v4.plan : ''));
+    const alg = clean(r.ket), plan = clean(state.p);
     const res = { text: alg, same: [], cls: [], bl: [], word: [] };
     if (!alg || !plan) return res;
     const aDrugs = scanDrugs(alg), aClass = {};
@@ -5869,11 +5820,11 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
   const WA_HEAD = { A: 'diagnosa kerja:', S: 'S:', O: 'O:', P: 'P:' };
   function buildWA() {
     const L = [];
-    let k = null, f = null;   // f = blok CPPT v4 asal baris ini
-    const add = (t, c) => L.push({ t: t, c: c == null ? t : c, k: k, f: f });
-    const addP = (parts, bold) => L.push({ t: bold ? waBold(parts) : waPlain(parts), c: cPlain(parts), p: parts, b: !!bold, k: k, f: f });
+    let k = null;
+    const add = (t, c) => L.push({ t: t, c: c == null ? t : c, k: k });
+    const addP = (parts, bold) => L.push({ t: bold ? waBold(parts) : waPlain(parts), c: cPlain(parts), p: parts, b: !!bold, k: k });
     const head = key => { k = key; L.push({ t: WA_HEAD[key], c: WA_HEAD[key], h: key, k: key }); };
-    const blank = () => L.push({ t: '', c: '', k: k, f: f });
+    const blank = () => L.push({ t: '', c: '', k: k });
     // subjudul (hd = teks WA, plain = teks polos bila beda) lalu isinya; isi berupa teks atau potongan
     const sec = (hd, plain, lines, bold) => {
       if (!lines.length) return;
@@ -5901,19 +5852,14 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
     // S (kolom S mode ringkas lebih dulu, bila ada)
     head('S');
     const bebas = splitLines(s.bebas);
-    f = 'S:ku';
     if (bebas.length) { bebas.forEach(x => add(x)); blank(); }
     if (state.kind === 'awal') {
-      f = 'S:src';
       const src = srcLine(); if (src) add(src);
-      f = null;
       const ku = kuText();
-      if (ku) { add('*Keluhan utama*', 'Keluhan utama'); f = 'S:ku'; add(ku); f = null; blank(); }
+      if (ku) { add('*Keluhan utama*', 'Keluhan utama'); add(ku); blank(); }
       const rps = rpsPara(), bb = bbPara();
-      if (rps || bb) { add('*RPS*', 'RPS'); f = 'S:rps'; if (rps) addP(rps); f = 'S:bb'; if (bb) addP(bb); f = null; blank(); }
-      f = 'S:ample';
+      if (rps || bb) { add('*RPS*', 'RPS'); if (rps) addP(rps); if (bb) addP(bb); blank(); }
       if (state.ps.on) { const am = ampleParts(); if (am) { addP(am); blank(); } }
-      f = 'S:rpd';
       const own = { imun: 1, tumbang: 1, lahir: 1, keluarga: 1 };
       const rpd = [];
       rwOrder().forEach(id => { if (own[id]) return; const p = rwParts(RW[id], rwGet(id)); if (p) rpd.push(p); });
@@ -5928,23 +5874,18 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
       if (og) sec('Riw. Obstetris dan ginekologi', null, (og.ob.length ? [joinBits(og.ob)] : []).concat(og.mn.length ? [joinBits(og.mn, 'Menstruasi: ')] : []));
       sec('Riw. Penyakit keluarga', null, one('keluarga'));
       // Riwayat poli paling bawah, satu blok per kunjungan
-      f = 'S:poli';
       state.rwPoli.forEach(e => { const ls = poliLines(e); if (ls.length) { ls.forEach(x => add(x)); blank(); } });
     } else {
       if (clean(s.hari)) add('Perawatan hari ke-' + clean(s.hari));
       splitLines(s.fu).forEach(x => add(x));
-      f = 'S:rps';
       const gx = gxParts(); if (gx) addP(capParts(gx));
-      f = 'S:bb';
       bbParts().forEach(p => addP(p));
       blank();
     }
     // O: temuan tidak normal ditebalkan
-    f = null;
     blank();
     if (full) {
       head('O');
-      f = 'O:ku';
       const pat = patParts(); if (pat) { addP(pat, true); blank(); }
       const ps = psLines(); if (ps.length) { ps.forEach(l => addP(l, true)); blank(); }
       tvSetsOut().forEach(x => {
@@ -5955,25 +5896,19 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
         if (it.length) { if (o.ku != null || kb.length) blank(); it.forEach(x2 => addP([{ t: x2.w }, { t: x2.v, abn: x2.abn }], true)); }
         blank();
       });
-      f = 'O:pf';
       const an = antroItems(); if (an.length) { an.forEach(x => add(x.k + ': ' + x.v)); blank(); }
       pfGeneral().forEach(Lx => { const p = pfParts(Lx); if (p) addP(p, true); });
-      f = 'O:lok';
       const lok = lokLines();
       if (lok.length) { blank(); lok.forEach(l => addP(l, true)); }
       blank();
-      f = 'O:neuro';
       nlGroups().forEach(g => { if (g.head) add(g.head); g.lines.forEach(l => addP(l, true)); blank(); });
       const kh = pfKhusus().map(pfParts).filter(Boolean); if (kh.length) { kh.forEach(p => addP(p, true)); blank(); }
-      f = 'O:skor';
       const sc = scoreLines(); if (sc.length) { sc.forEach(l => addP(l, true)); blank(); }
       const gz = gzLines(); if (gz.length) { gz.forEach(l => addP(l, true)); blank(); }
-      f = 'O:lab';
       sec('Radiologi:', null, splitLines(state.penRad));
       sec('Laboratorium:', null, labLinesOf(), true);
       sec(penLabel() + ':', null, splitLines(state.pen));
       // P
-      f = null;
       head('P');
       splitLines(state.p).forEach(x => add(x));
       blank();
@@ -6240,7 +6175,6 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
     body._secs = { rep: { lines: lines } };
   }
   function renderSheet() {
-    if (isV4()) { v4Sync(); return; }
     const body = $('#sheetBody'), mode = sheetMode();
     if (body._mode !== mode) sheetSkeleton(body, mode);
     syncSheetHead(mode);
@@ -6487,17 +6421,16 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
   // Salin WA: seluruh pesan WhatsApp (dengan *tebal*); lapor bayi: seluruh laporan
   function copyAll() {
     if (area === 'v2') { v2CopyAll(); return; }
-    if (isV4()) v4Sync();
+    if (area === 'v4') { const o = v4Pane.filter(x => x.id === v4Aktif)[0] || v4Pane[0]; if (o) v4Salin(o, false); return; }
     if (area === 'tpl') return;
     if (!state) return;
     const mode = sheetMode();
     if (mode === 'emr' && !emrParse(state.emr.raw).ada) { toast(clean(state.emr.raw) ? 'Tempelan belum terbaca: perlu judul Subjective, Objective, Assessment, Planning' : 'Tempel CPPT dari EMR dulu', true); return; }
-    copyText(isV4() ? v4Wa() : mode === 'emr' ? emrCopyText() : mode === 'bbl' ? bblLines().join('\n') : mode === 'lab' ? waText(buildLabSheet().filter(x => !x.hint)) : mode === 'poli' ? waText(buildPoliSheet().filter(x => !x.hint)) : waText(buildWA()), mode === 'bbl' ? 'Laporan' : mode === 'lab' ? 'Hasil lab' : mode === 'poli' ? 'Riwayat poli' : 'Konsul WA').then(ok => {
+    copyText(mode === 'emr' ? emrCopyText() : mode === 'bbl' ? bblLines().join('\n') : mode === 'lab' ? waText(buildLabSheet().filter(x => !x.hint)) : mode === 'poli' ? waText(buildPoliSheet().filter(x => !x.hint)) : waText(buildWA()), mode === 'bbl' ? 'Laporan' : mode === 'lab' ? 'Hasil lab' : mode === 'poli' ? 'Riwayat poli' : 'Konsul WA').then(ok => {
       if (!ok) return;
-      $$('.js-copyall .lbl, .js-v4copy .lbl').forEach(l => { l.textContent = 'Tersalin'; });
+      $$('.js-copyall .lbl').forEach(l => { l.textContent = 'Tersalin'; });
       clearTimeout(flashT);
-      flashT = setTimeout(() => $$('.js-copyall .lbl, .js-v4copy .lbl').forEach(l => { l.textContent = copyLbl(); }), 1500);
-      v4Ingat(ok);
+      flashT = setTimeout(() => $$('.js-copyall .lbl').forEach(l => { l.textContent = copyLbl(); }), 1500);
     });
   }
   // Salin per bagian dan Salin SOAP: teks polos untuk CPPT di EMR (tanpa tanda bintang)
@@ -6507,7 +6440,7 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
   /* ================= Modal: atur default & sumber ================= */
   let modalView = null, modalReturn = null, modalPopSkip = false;
   // Selama modal terbuka, isi di belakangnya tidak bisa difokus/diklik (Tab tetap di dalam modal)
-  const setBackInert = on => $$('#app > .bar, #app > .desk, #app > .dock, #app > .v4-bar').forEach(el => { if (on) el.setAttribute('inert', ''); else el.removeAttribute('inert'); });
+  const setBackInert = on => $$('#app > .bar, #app > .desk, #app > .dock, #app > .v4').forEach(el => { if (on) el.setAttribute('inert', ''); else el.removeAttribute('inert'); });
   function openModal(title, bodyEl, view) {
     if (!modalView) {
       modalReturn = document.activeElement;
@@ -6815,19 +6748,19 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
     area = a;
     $('#home').hidden = true; $('#lock').hidden = true; $('#app').hidden = false;
     document.documentElement.setAttribute('data-area', a);
-    const edu = a === 'edu', v2 = a === 'v2', tpl = a === 'tpl', sendiri = edu || v2 || tpl;
-    $('#edu').hidden = !edu; $('#v2').hidden = !v2; $('#tpl').hidden = !tpl;
-    v4Susunan(a === 'v4');
-    $('.desk').hidden = sendiri; $('.dock').hidden = sendiri || a === 'v4'; $('.bar-pt').hidden = edu || tpl;
+    const edu = a === 'edu', v2 = a === 'v2', tpl = a === 'tpl', v4 = a === 'v4', sendiri = edu || v2 || tpl || v4;
+    $('#edu').hidden = !edu; $('#v2').hidden = !v2; $('#tpl').hidden = !tpl; $('#v4Papan').hidden = !v4;
+    if (!v4) v4Hapus();
+    $('.desk').hidden = sendiri; $('.dock').hidden = sendiri; $('.bar-pt').hidden = edu || tpl || v4;
     $('.modes').hidden = sendiri || a === 'lab' || a === 'poli' || a === 'emr'; $('#btnNew').hidden = sendiri;
     $('#segWho').hidden = a === 'bbl';
     $('#segKind').classList.toggle('alat-off', a === 'alat');
     if (edu) { renderEdu(); measureBar(); window.scrollTo(0, 0); bumpIdle(); return; }
-    if (a === 'v4') setSheet(false);
+    if (v4) { setSheet(false); window.scrollTo(0, 0); v4Masuk(); bumpIdle(); return; }
     if (v2 || tpl) { setSheet(false); if (v2) renderV2(); else renderTpl(); measureBar(); window.scrollTo(0, 0); bumpIdle(); return; }
     if (db) {
       if (!db.lastCur) db.lastCur = { cppt: null, bbl: null };
-      const lk = a === 'bbl' ? 'bbl' : 'cppt';   // Alat, Hasil lab, Riwayat poli, CPPT v3, dan CPPT v4 memakai pasien CPPT yang sama
+      const lk = a === 'bbl' ? 'bbl' : 'cppt';   // Alat, Hasil lab, Riwayat poli, dan CPPT v3 memakai pasien CPPT yang sama
       const list = db.list.filter(p => inArea(p, lk));
       let id = db.lastCur[lk];
       if (!list.some(p => p.id === id)) id = list.some(p => p.id === db.cur) ? db.cur : (list[0] && list[0].id);
@@ -6844,11 +6777,12 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
   const TPL_KAT = { chat: 'Chat / konsul', pf: 'PF', cppt: 'CPPT', lain: 'Lainnya' };
   const TPL_MAX = 80;
   const TPL_KONSUL = "Assalamu'alaikum warahmatullah dokter, selamat {waktu}, ini dengan {nama}\nsaya izin konsul pasien dari ruang **, atas nama:\n\n...\n...\n\ndengan:\n...\n\nS:\npasien datang ke IGD dengan keluhan awal berupa ..., sejak ... hari yang lalu. \n\nriw. operasi\nriw. alergi obat\nriw. alergi makanan\n\nriw. Penyakit dahulu:\nDM disangkal\nHT disangkal\nAsma disangkal\n\nriw. kebidanan:\nh.1 \nh.2 \nh.3 \n\nO:\nK/U: tampak sakit // menangis kuat, bergerak aktif\nkes: CM, GCS E4M6V5\n\nTTV awal .. WIB\nBP:  mmHg\nHR:  x/menit\nRR:  x/menit\nTemp:  °C\nSpO2: %\n\nTTV .. WIB\nBP:  mmHg\nHR:  x/menit\nRR:  x/menit\nTemp:  °C\nSpO2: %\n\nBB:  Kg\nTB:  cm\n\nmata: ca (-/-), si (-/-)\nhidung: darah (-), nafas cuping hidung (-)\nmulut: mukosa lembab\nleher: KGB (-), kaku kuduk (-)\nthoraks: simetris saat dinamis dan statis\nparu: vesikuler (+/+), rh (-/-), wh (-/-)\nabd: supel, datar, NT (-), BU (+)n\neks: nadi kuat angkat, hangat, crt <2s\n\nstatus lokalis:\npada regio ..., terdapat ..., ROM tidak terbatas.\n\nmotorik:\n5555/5555\n5555/5555\n//\nlateralisasi dextra\n\nP:\nIVFD \nFluid challenge\ninj.\ninj.\ndrip \n.. PO\n\nplan:\nro thoraks, EKG, H2TL, hitung jenis, GDS\n\nterima kasih dokter, mohon advis lebih lanjut";
+  const TPL_V4 = "Assalamu'alaikum warahmatullah dokter, selamat {waktu}, ini dengan {nama}\nsaya izin konsul pasien dari ruang **, atas nama:\n\n...\n...\n\ndengan:\n...\n\nS:\npasien datang ke IGD dengan keluhan awal berupa ..., sejak ... hari yang lalu. \n\nriw. operasi\nriw. alergi obat\nriw. alergi makanan\n\nriw. Penyakit dahulu:\nDM disangkal\nHT disangkal\nAsma disangkal\n\nriw. kebidanan:\nh.1 \nh.2 \nh.3 \n\nO:\nK/U: tampak sakit sedang\nkes: CM, GCS E4M6V5\n\nTTV awal .. WIB\nBP:  mmHg\nHR:  x/menit\nRR:  x/menit\nTemp:  °C\nSpO2: %\n\nTTV .. WIB\nBP:  mmHg\nHR:  x/menit\nRR:  x/menit\nTemp:  °C\nSpO2: %\n\nBB:  Kg\nTB:  cm\n\nmata: ca (-/-), si (-/-)\nhidung: darah (-), nafas cuping hidung (-)\nmulut: mukosa lembab\nleher: KGB (-), kaku kuduk (-)\nthoraks: simetris saat dinamis dan statis\nparu: vesikuler (+/+), rh (-/-), wh (-/-)\njantung: BJ I-II reguler\nabd: supel, datar, NT (-), BU (+)n\neks: nadi kuat angkat, hangat, crt <2s\n\nstatus lokalis:\npada regio ..., terdapat ..., ROM tidak terbatas.\n\nmotorik:\n5555/5555\n5555/5555\n//\nlateralisasi dextra\n\nP:\nIVFD \nFluid challenge\ninj.\ninj.\ndrip \n.. PO\n\nplan:\nro thoraks, EKG, H2TL, hitung jenis, GDS\n\nterima kasih dokter, mohon advis lebih lanjut";
   const TPL_PF = "mata: ca (-/-), si (-/-)\nhidung: darah (-), nafas cuping hidung (-)\nmulut: mukosa lembab\nleher: KGB (-), kaku kuduk (-)\nthoraks: simetris saat dinamis dan statis\nparu: vesikuler (+/+), rh (-/-), wh (-/-)\nabd: supel, datar, NT (-), BU (+)n\neks: nadi kuat angkat, hangat, crt <2s";
-  const tplBawaan = () => [{ id: 't-konsul', nama: 'Konsul WA', kat: 'chat', isi: TPL_KONSUL }, { id: 't-pf', nama: 'PF standar', kat: 'pf', isi: TPL_PF }];
+  const tplBawaan = () => [{ id: 't-v4', nama: 'Konsul IGD', kat: 'chat', isi: TPL_V4 }, { id: 't-konsul', nama: 'Konsul WA', kat: 'chat', isi: TPL_KONSUL }, { id: 't-pf', nama: 'PF standar', kat: 'pf', isi: TPL_PF }];
   const tplNewId = () => 't-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   function tplSan(x) {
-    if (!x || typeof x !== 'object' || !Array.isArray(x.list)) return { v: 1, def: 't-konsul', list: tplBawaan() };
+    if (!x || typeof x !== 'object' || !Array.isArray(x.list)) return { v: 2, def: 't-konsul', list: tplBawaan() };
     const seen = {};
     const list = x.list.filter(t => t && typeof t.isi === 'string').slice(0, TPL_MAX).map(t => {
       let id = /^t-[a-z0-9-]{1,40}$/.test(t.id || '') ? t.id : tplNewId();
@@ -6858,7 +6792,8 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
       if (id === 't-konsul') isi = isi.replace(/^Temp: {2}C$/gm, 'Temp:  °C');   // template bawaan versi awal lupa lambang derajat
       return { id: id, nama: clean(t.nama).slice(0, 60) || 'Tanpa nama', kat: TPL_KAT[t.kat] ? t.kat : 'lain', isi: isi };
     });
-    return { v: 1, def: list.some(t => t.id === x.def) ? x.def : (list[0] ? list[0].id : null), list: list };
+    if (!(x.v >= 2) && !seen['t-v4']) list.unshift(tplBawaan()[0]);   // template bawaan v4 ditambahkan sekali
+    return { v: 2, def: list.some(t => t.id === x.def) ? x.def : (list[0] ? list[0].id : null), list: list };
   }
   let tpls = tplSan(store.get('localStorage', K_TPL));
   const saveTpl = () => store.set('localStorage', K_TPL, tpls);
@@ -7058,640 +6993,471 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
     copyText(t, 'SOAP');
   }
 
-  /* ================= CPPT v4: teks dan klik di tempat yang sama, urutan layar S, O, A, P ================= */
-  // S dan O dibagi jadi blok kecil (RPS, KU + TTV, PF, ...). Tiap blok = teks yang bisa diketik langsung + tombol Klik yang membuka
-  // pilihan v1 persis di bawah teks itu. Isian klik, A, P, dan identitas sama dengan v1/v3 di tab pasien yang sama.
-  // Yang disimpan hanya blok yang diedit manual: t = teks, b = teks klik terakhir yang sudah digabung, p = klik yang bentrok dengan editan.
-  // Ikut pasien: terenkripsi dan terhapus 12 jam setelah edit terakhir. Teks yang disalin tetap berurutan seperti konsul v3.
-  function freshV4() { const k = () => ({ m: false, t: '', b: '', p: [] }); return { buka: k(), tutup: k(), plan: '', b: {} }; }
-  function v4San(d) {
-    const s = freshV4(), pt = v => (typeof v === 'string' ? v.slice(0, 2000) : '');
+  /* ================= CPPT v4: notepad ================= */
+  // Satu teks biasa per pasien, maksimal 3 pasien per halaman dan semuanya tampil sekaligus. Yang disimpan hanya teksnya (st.v4.t) bila sudah
+  // diedit; sebelum itu tampil template bawaan. Ikut pasien CPPT: terenkripsi dan terhapus 12 jam setelah edit terakhir.
+  // Judul (S:, O:, riw. ...:, TTV ...) disorot dan ditebalkan otomatis: di layar tampak tebal, saat Salin WA diberi *…*.
+  // Tempelan dari EMR: tab dan spasi berlebih dibuang. Bagian (dipisah enter 2x) yang bisa dirapikan diberi tombol "!" di atasnya.
+  function freshV4() { return { ed: false, t: '', raw: [] }; }
+  function v4San(d, st) {
+    const s = freshV4();
     if (!d || typeof d !== 'object') return s;
-    const satu = x => (!x || typeof x !== 'object' || typeof x.t !== 'string' ? null : { m: true, t: x.t.slice(0, 40000), b: typeof x.b === 'string' ? x.b.slice(0, 40000) : '',
-      p: (Array.isArray(x.p) ? x.p : []).filter(z => z && ['add', 'ubah', 'del'].indexOf(z.k) >= 0).slice(0, 60).map(z => (z.k === 'add' ? { k: 'add', t: pt(z.t) } : z.k === 'del' ? { k: 'del', o: pt(z.o) } : { k: 'ubah', t: pt(z.t), o: pt(z.o) })) });
-    ['buka', 'tutup'].forEach(k => { if (d[k] && d[k].m === true) s[k] = satu(d[k]) || s[k]; });
-    if (typeof d.plan === 'string') s.plan = d.plan.slice(0, 20000);
-    if (d.b && typeof d.b === 'object') Object.keys(d.b).forEach(f => { const x = V4_BNAMA[f] ? satu(d.b[f]) : null; if (x) s.b[f] = x; });
-    // v4 versi pertama menyimpan satu teks untuk seluruh S/O: dipecah ke blok saat pertama dibuka (lihat v4Sync)
-    const l = {};
-    ['S', 'O'].forEach(k => { const x = d.lama && typeof d.lama[k] === 'string' ? { t: d.lama[k] } : d[k] && d[k].m === true ? satu(d[k]) : null; if (x) l[k] = x.t.slice(0, 40000); });
-    if (Object.keys(l).length) s.lama = l;
+    if (d.ed === true && typeof d.t === 'string') {
+      s.ed = true; s.t = d.t.replace(/\r\n?/g, '\n').slice(0, 60000);
+      if (Array.isArray(d.raw)) s.raw = d.raw.filter(x => Array.isArray(x) && typeof x[0] === 'string' && typeof x[1] === 'string').slice(-V4_RAW).map(x => [x[0].slice(0, 400), x[1].slice(0, 400)]);
+      return s;
+    }
+    // v4 sebelum jadi notepad: teks yang pernah diketik disatukan ke satu catatan
+    const b = d.b && typeof d.b === 'object' ? d.b : {}, tx = x => (x && x.m !== false && typeof x.t === 'string' ? clean(x.t) : '');
+    const sek = k => [tx(d[k])].concat(Object.keys(b).filter(f => f.charAt(0) === k).map(f => tx(b[f]))).filter(Boolean).join('\n\n');
+    const S = sek('S'), O = sek('O'), pl = typeof d.plan === 'string' ? clean(d.plan) : '';
+    if (S || O || pl) {
+      s.ed = true;
+      s.t = [['dengan:', st && st.a], ['S:', S], ['O:', O], ['P:', st && st.p], ['plan:', pl]].filter(x => clean(x[1])).map(x => x[0] + '\n' + clean(x[1])).join('\n\n');
+    }
     return s;
   }
-  /* ---------- Gabung tiga arah: teks klik lama (b) -> teks yang diedit (o) dan teks klik baru (t) ----------
-     Baris yang diedit manual menang; perubahan klik di baris lain tetap masuk. Klik yang bertabrakan dengan editan
-     tidak pernah masuk atau hilang diam-diam: dilaporkan di p supaya bisa dipilih.
-     p: {k:'add', t} klik belum masuk · {k:'ubah', t, o} klik t, teks masih o · {k:'del', o} di klik dibatalkan, di teks masih ada */
-  const v4Kunci = s => { const m = /^\s*([^:]{1,30}):/.exec(String(s).replace(/\*/g, '')); return m ? m[1].trim().toLowerCase() : null; };
-  const v4Kosong = s => /^[^:]{1,30}:\s*(?:mm\s*hg|x\s*\/\s*menit|°?\s*c|%|kg|cm|mg\/dl)?\s*$/i.test(String(s).replace(/\*/g, ''));   // "BP:  mmHg" = isian template yang masih kosong
-  function v4Pasang(a, b, eq, w) {
-    const n = a.length, m = b.length, W = m + 1, T = new Int32Array((n + 1) * W), out = [];
-    for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) {
-      let v = Math.max(T[(i + 1) * W + j], T[i * W + j + 1]);
-      if (eq(a[i], b[j])) v = Math.max(v, T[(i + 1) * W + j + 1] + w(a[i]));
-      T[i * W + j] = v;
+  const V4_HAL = 3, V4_RAW = 200;
+  let v4Pane = [], v4Aktif = null, v4Hal = 0, v4Penuh = null, v4Ren = null, v4Arm = null, v4ArmT = 0;
+  const v4Pasien = () => (db ? db.list.filter(p => inArea(p, 'cppt')) : []);
+  const v4Bawaan = () => tplIsi((tplById('t-v4') || tplById(tpls.def) || { isi: TPL_V4 }).isi);
+  const v4Teks = p => (p.st.v4.ed ? p.st.v4.t : v4Bawaan());
+  const v4Dari = id => v4Pasien().filter(p => p.id === id)[0] || null;
+
+  /* ---------- Judul, bagian, dan yang ditebalkan ---------- */
+  const V4_UTAMA = /^\s*(dengan|diagnosa kerja|s|o|a|p|plan|subje[ck]ti(?:f|ve)|obje[ck]ti(?:f|ve)|ass?ess?ment|planning)\s*:\s*$/i;
+  const V4_KODE = { d: 'A', a: 'A', s: 'S', o: 'O' };
+  // 'u' = judul utama, 'k' = judul kecil, '' = isi
+  function v4Judul(l) {
+    const x = l.trim();
+    if (!x) return '';
+    if (V4_UTAMA.test(x)) return 'u';
+    if (/^[^:]{1,40}:$/.test(x) && !/atas nama\s*:$/i.test(x)) return 'k';
+    if (/^ttv\b/i.test(x) && x.length <= 40 && !emrVitals(x)) return 'k';
+    if (/^riw\.?\s*poli\b/i.test(x) && x.length <= 110) return 'k';
+    return '';
+  }
+  // Bagian tiap baris: '' (pembuka), A, S, O, P, plan, tutup
+  function v4Baris(t) {
+    let sek = '';
+    return t.split('\n').map(l => {
+      const j = v4Judul(l);
+      if (j === 'u') { const k = l.trim().toLowerCase(); sek = /^plan\s*:/.test(k) ? 'plan' : V4_KODE[k.charAt(0)] || 'P'; }
+      else if (sek && /^\s*terima kasih\b/i.test(l)) sek = 'tutup';
+      return { l: l, j: j, s: sek };
+    });
+  }
+  // Usia dari baris identitas (antara "atas nama:" dan judul pertama), untuk batas TTV normal; tanpa usia = batas dewasa
+  function v4Konteks(t, fn) {
+    const asli = state, L = t.split('\n'), z = L.findIndex(l => V4_UTAMA.test(l)), kepala = (z < 0 ? '' : L.slice(0, z).join('\n')).split(/atas nama\s*:/i).pop();
+    state = Object.assign({}, asli || fresh('dewasa'), { who: 'dewasa', ant: { usia: '', usiaU: 0, umur: (kepala.match(/\d+(?:[.,]\d+)?\s*(?:th|thn|tahun|y|yo|bl|bln|bulan|mo|hr|hari)(?![a-z])/gi) || []).join(' '), sex: null } });
+    try { return fn(); } finally { state = asli; }
+  }
+  const V4_TITIK = /^[.\s]*$/;   // isian template yang belum diisi
+  const V4_TTV = /^(\s*(BP|TD|HR|N|Nadi|RR|Temp|S|Suhu|SpO2)\s*:\s*)(\d{1,3}(?:[.,]\d{1,2})?(?:\s*\/\s*\d{2,3})?)(\s*(?:mmHg|x\s*\/\s*menit|°\s*C|%))?/i;
+  const V4_TK = { bp: 'bp', td: 'bp', hr: 'hr', n: 'hr', nadi: 'hr', rr: 'rr', temp: 'temp', s: 'temp', suhu: 'temp', spo2: 'spo2' };
+  // Potongan baris {t, b}: b = tebal. Gabungan t selalu sama persis dengan barisnya (dipakai lapisan sorot dan Salin WA)
+  function v4Potong(x) {
+    const l = x.l;
+    if (!l.trim()) return [{ t: l }];
+    if (x.j) return [{ t: l, b: true }];
+    if (/\*\S(?:[^*]*\S)?\*/.test(l)) return [{ t: l, lit: true }];   // sudah diberi bintang sendiri
+    if (/\((?:low|hi)\)/.test(l) && /^[^:]{1,40}:/.test(l)) return [{ t: l, b: true }];   // hasil lab tidak normal
+    if (x.s !== 'O') return [{ t: l }];
+    const m = V4_TTV.exec(l);
+    if (m) {
+      const isi = m[3] + (m[4] || '');
+      return emrFlagV(V4_TK[m[2].toLowerCase()], m[3]) ? [{ t: m[1] }, { t: isi, b: true }, { t: l.slice(m[1].length + isi.length) }] : [{ t: l }];
     }
-    for (let i = 0, j = 0; i < n && j < m;) {
-      if (eq(a[i], b[j]) && T[i * W + j] === T[(i + 1) * W + j + 1] + w(a[i])) { out.push([i, j]); i++; j++; }
-      else if (T[(i + 1) * W + j] >= T[i * W + j + 1]) i++; else j++;
-    }
-    return out;
+    return emrMark(l).map(p => ({ t: p.t, b: !!p.abn }));
   }
-  // Potongan yang berubah: b[a0,a1) diganti x[b0,b1). mirip = cara memasangkan baris yang "sama tapi berubah" di dalam potongan
-  function v4Beda(b, x, eq, w, mirip) {
-    const ps = v4Pasang(b, x, eq, w), hs = [];
-    const isi = (a0, a1, b0, b1) => {
-      if (a0 === a1 && b0 === b1) return;
-      if (mirip && a1 > a0 && b1 > b0) {
-        const A = b.slice(a0, a1), B = x.slice(b0, b1);
-        let q = v4Pasang(A, B, (s, r) => { const k = mirip(s); return k != null && k === mirip(r); }, () => 1);
-        if (!q.length && A.length === B.length) q = A.map((s, i) => [i, i]).filter(p => mirip(A[p[0]]) === mirip(B[p[1]]));   // label beda (BP vs HR) tidak pernah dipasangkan
-        if (q.length) {
-          let i = 0, j = 0;
-          q.forEach(p => { if (p[0] > i || p[1] > j) hs.push({ a0: a0 + i, a1: a0 + p[0], b0: b0 + j, b1: b0 + p[1] }); hs.push({ a0: a0 + p[0], a1: a0 + p[0] + 1, b0: b0 + p[1], b1: b0 + p[1] + 1 }); i = p[0] + 1; j = p[1] + 1; });
-          if (i < A.length || j < B.length) hs.push({ a0: a0 + i, a1: a1, b0: b0 + j, b1: b1 });
-          return;
-        }
-      }
-      hs.push({ a0: a0, a1: a1, b0: b0, b1: b1 });
-    };
-    let i = 0, j = 0;
-    ps.forEach(p => { isi(i, p[0], j, p[1]); i = p[0] + 1; j = p[1] + 1; });
-    isi(i, b.length, j, x.length);
-    return { hs: hs, ps: ps };
-  }
-  function v4Tiga(b, o, t, c) {
-    const dO = v4Beda(b, o, c.eq, c.w, c.mirip), dT = v4Beda(b, t, c.eq, c.w, c.mirip);
-    const all = dO.hs.map(h => Object.assign({ s: 0 }, h)).concat(dT.hs.map(h => Object.assign({ s: 1 }, h))).sort((x, y) => x.a0 - y.a0 || x.a1 - y.a1 || x.s - y.s);
-    const keO = {}, keT = {}, out = [], p = [];
-    dO.ps.forEach(x => { keO[x[0]] = x[1]; }); dT.ps.forEach(x => { keT[x[0]] = x[1]; });
-    // baris dasar yang tidak berubah di kedua sisi: pakai tulisan editan bila beda huruf, kalau tidak tulisan klik baru
-    const dasar = i => (c.sama(o[keO[i]], b[i]) && i in keT ? t[keT[i]] : i in keO ? o[keO[i]] : b[i]);
-    const terap = (hs, x, ke, lo, hi) => {
-      const r = []; let q = lo;
-      hs.forEach(h => { for (; q < h.a0; q++) r.push(x[ke[q]]); for (let j = h.b0; j < h.b1; j++) r.push(x[j]); q = h.a1; });
-      for (; q < hi; q++) r.push(x[ke[q]]);
-      return r;
-    };
-    let pos = 0;
-    for (let i = 0; i < all.length;) {
-      const g = [all[i]], lo = all[i].a0;
-      let hi = all[i].a1; i++;
-      const tempel = n => { const z = g[g.length - 1], e = z.s ? n : z, k = z.s ? z : n; return c.ketat && n.a0 === hi && z.s !== n.s && e.a0 === e.a1 && k.a1 > k.a0; };
-      while (i < all.length && (all[i].a0 < hi || tempel(all[i]))) { hi = Math.max(hi, all[i].a1); g.push(all[i]); i++; }
-      for (; pos < lo; pos++) out.push(dasar(pos));
-      pos = hi;
-      const gO = g.filter(h => !h.s), gT = g.filter(h => h.s);
-      if (!gT.length) { terap(gO, o, keO, lo, hi).forEach(x => out.push(x)); continue; }
-      const T = terap(gT, t, keT, lo, hi);
-      if (!gO.length) {
-        // sisipan klik yang sama persis dengan yang baru diketik di tempat itu tidak ditulis dua kali
-        const dekat = dO.hs.filter(h => h.a1 === lo || h.a0 === hi).reduce((r, h) => r.concat(o.slice(h.b0, h.b1)), []);
-        const sisa = T.filter(x => !(c.isi(x) && dekat.some(y => c.eq(x, y))));
-        if (T.length && dekat.length && !sisa.some(c.isi)) continue;
-        sisa.forEach(x => out.push(x));
-        continue;
-      }
-      const O = terap(gO, o, keO, lo, hi);
-      if (O.length === T.length && O.every((x, j) => c.eq(x, T[j]))) { T.forEach(x => out.push(x)); continue; }
-      const r = c.tabrak(b.slice(lo, hi), O, T);
-      r.out.forEach(x => out.push(x)); r.p.forEach(x => p.push(x));
-    }
-    for (; pos < b.length; pos++) out.push(dasar(pos));
-    return { out: out, p: p };
-  }
-  // Satu baris yang diedit DAN berubah di klik: coba gabung per potongan kalimat (dipisah koma/titik)
-  // para = paragraf bebas (RPS): tanpa aturan label, kosong boleh, sisipan editan tidak dianggap bertabrakan dengan potongan sebelahnya
-  function v4Kalimat(b, o, t, para) {
-    const pot = s => { const r = [], re = /([\s\S]*?)([,.;]+(?=\s|$)\s*|$)/g; let m; while ((m = re.exec(s))) { if (!m[0]) break; r.push({ x: m[1], d: m[2] }); } r.forEach((k, i) => { k.akhir = i === r.length - 1; k.awal = !i || /^[.]/.test(r[i - 1].d); }); return r; };   // awal = awal kalimat
-    const B = pot(b), O = pot(o), T = pot(t), n = s => s.x.trim().toLowerCase();
-    const ada = (L, k) => L.some(z => n(z) === n(k));
-    const lab = v4Kunci(b), utuh = { s: o, p: [{ k: 'ubah', t: t, o: o }] };
-    // baris berlabel harus berlabel sama di ketiganya; tanpa label harus masih punya potongan yang sama. Selain itu jangan dicampur
-    if (!para && (lab !== v4Kunci(t) || lab !== v4Kunci(o) || (lab == null && !B.some(k => k.x.trim() && ada(T, k)) && b !== ''))) return utuh;
-    const r = v4Tiga(B, O, T, {
-      eq: (x, y) => n(x) === n(y), sama: (x, y) => x.x === y.x && (x.akhir || y.akhir || x.d === y.d), w: () => 1, isi: x => !!x.x.trim(), mirip: null, ketat: !para,
-      tabrak: (b0, o0, t0) => {
-        if (b0.length === 1 && o0.length === 1 && t0.length === 1) return { out: o0, p: [{ k: 'ubah', t: t0[0].x.trim(), o: o0[0].x.trim() }] };
-        if (!t0.length) {
-          // hanya potongan yang masih memuat temuan yang dibatalkan ("Batuk (+) kuning"), bukan kalimat lain di sebelahnya
-          const isi = o0.filter(k => k.x.trim()), mirip = isi.filter(k => b0.some(z => z.x.trim() && n(k).indexOf(n(z)) >= 0));
-          return { out: o0, p: (mirip.length ? mirip : !para || isi.length <= b0.length ? isi : []).map(k => ({ k: 'del', o: k.x.trim() })) };
-        }
-        const lama = o0.filter(k => k.x.trim() && ada(b0, k) && !ada(t0, k))[0];
-        return { out: o0, p: t0.filter(k => k.x.trim() && !ada(b0, k) && !ada(o0, k)).map((k, i) => (lama && !i ? { k: 'ubah', t: k.x.trim(), o: lama.x.trim() } : { k: 'add', t: k.x.trim() })) };
-      }
-    });
-    let s = '';
-    r.out.forEach((k, i) => {
-      const lanjut = r.out[i + 1];
-      // dulu awal kalimat, sekarang di belakang koma: "Batuk" jadi "batuk" (singkatan seperti DM dibiarkan)
-      const x = i && k.awal && /,\s*$/.test(s) && /^[A-Z][a-z]/.test(k.x) ? k.x.charAt(0).toLowerCase() + k.x.slice(1) : k.x;
-      if (!lanjut) { s += x + (T.length ? T[T.length - 1].d : k.d); return; }
-      s += x + (k.akhir || !k.d ? (/^\s*[A-Z]/.test(lanjut.x) && k.akhir && k.x.trim() ? '. ' : ', ') : k.d);
-    });
-    if (!para && lab != null && r.p.length) return utuh;   // baris berlabel yang bertabrakan dilaporkan utuh ("BP: 140/90 mmHg"), bukan angkanya saja
-    return { s: s.replace(/\s+$/, ''), p: r.p };
-  }
-  // isiKosong = baris template yang masih kosong ("BP:  mmHg") boleh langsung diisi dari klik
-  function v4Gabung(b, o, t, isiKosong) {
-    if (o === t) return { t: o, p: [] };
-    const L = s => (s === '' ? [] : String(s).split('\n')), B = L(b), T = L(t), nb = s => s.trim() !== '';
-    let O = L(o);
-    const terisi = [];
-    if (isiKosong) T.forEach(x => {
-      const k = v4Kunci(x);
-      if (!k || v4Kosong(x) || B.indexOf(x) >= 0 || T.filter(y => v4Kunci(y) === k).length !== 1) return;
-      const i = O.findIndex(y => v4Kunci(y) === k && v4Kosong(y) && B.indexOf(y) < 0);
-      if (i >= 0) { O = O.slice(); O[i] = x; terisi.push(x); }
-    });
-    const r = v4Tiga(B, O, T, {
-      eq: (x, y) => x === y, sama: () => true, w: x => (nb(x) ? 20 : 1), isi: nb, mirip: v4Kunci,
-      tabrak: (b0, o0, t0) => {
-        if (b0.length === 1 && o0.length === 1 && t0.length === 1 && nb(b0[0]) && v4Kunci(b0[0]) === v4Kunci(t0[0])) {
-          const k = v4Kalimat(b0[0], o0[0], t0[0]);
-          if ((k.s.match(/\*/g) || []).length % 2 === 0) return { out: [k.s], p: k.p };
-          return { out: o0, p: [{ k: 'ubah', t: t0[0], o: o0[0] }] };
-        }
-        const baru = t0.filter(x => nb(x) && b0.indexOf(x) < 0 && o0.indexOf(x) < 0);
-        if (!baru.length) {
-          const hilang = b0.filter(x => nb(x) && t0.indexOf(x) < 0);
-          return { out: o0, p: hilang.length ? o0.filter(x => nb(x) && t0.indexOf(x) < 0 && (b0.indexOf(x) < 0 || hilang.indexOf(x) >= 0)).map(x => ({ k: 'del', o: x })) : [] };
-        }
-        // baris berlabel yang hilang dari klik tetapi sudah diedit di teks ikut dilaporkan
-        const sisa = o0.filter(x => { const k = v4Kunci(x); return k && b0.indexOf(x) < 0 && b0.some(z => v4Kunci(z) === k) && !t0.some(z => v4Kunci(z) === k); });
-        return { out: o0, p: baru.map(x => {
-          const k = v4Kunci(x), y = k && b0.some(z => v4Kunci(z) === k) ? o0.filter(z => v4Kunci(z) === k && t0.indexOf(z) < 0)[0] : null;
-          return y ? { k: 'ubah', t: x, o: y } : { k: 'add', t: x };
-        }).concat(sisa.map(x => ({ k: 'del', o: x }))) };
-      }
-    });
-    // klik yang sudah mengisi baris kosong template jangan ditulis dua kali
-    terisi.forEach(x => { const a = []; r.out.forEach((y, i) => { if (y === x) a.push(i); }); while (a.length > 1) r.out.splice(a.pop(), 1); });
-    let teks = r.out.join('\n');
-    if (!/\n\s*$/.test(o)) teks = teks.replace(/\s+$/, '');   // jangan menambah baris kosong di ujung
-    return { t: teks, p: r.p.filter(x => !(x.k === 'add' && terisi.indexOf(x.t) >= 0)) };
-  }
-  // RPS: gejala yang diklik masuk ke paragraf yang sama dengan kalimat yang diketik ("Sesak sejak 2 hari. Demam (+), batuk (+).")
-  function v4Paragraf(b, o, t) {
-    if (o === t || !o.trim()) return { t: o === t ? o : t, p: [] };
-    const L = o.split('\n'), pot = s => s.toLowerCase().split(/[,.;](?:\s+|$)/).map(x => x.trim()).filter(Boolean), B = pot(b);
-    let i = -1, mx = 0;
-    L.forEach((l, j) => { const T = pot(l), n = B.filter(x => T.indexOf(x) >= 0).length; if (n > mx) { mx = n; i = j; } });
-    if (i < 0) { i = L.length - 1; while (i > 0 && !L[i].trim()) i--; }
-    const r = v4Kalimat(b, L[i], t, true);
-    L[i] = r.s;
-    return { t: L.join('\n'), p: r.p };
-  }
-  const V4_BNAMA = { 'S:ku': 'Keluhan utama', 'S:rps': 'RPS', 'S:bb': 'BAB/BAK', 'S:ample': 'AMPLE', 'S:rpd': 'RPD, alergi, RPSos', 'S:poli': 'Riwayat poli',
-    'O:ku': 'KU + TTV', 'O:pf': 'PF', 'O:lok': 'Status lokalis', 'O:neuro': 'Neuro & khusus', 'O:skor': 'Skor & gizi', 'O:lab': 'Lab & penunjang' };
-  const V4_FOLD = { 'S:rps': ['S:rps'], 'S:bb': ['S:bb'], 'S:rpd': ['S:rpd', 'S:rpsos'], 'S:poli': ['S:poli'], 'O:ku': ['O:ku'], 'O:pf': ['O:pf'], 'O:lok': ['O:lok'], 'O:neuro': ['O:neuro'], 'O:lab': ['O:lab'] };
-  const V4_SELALU = { 'S:ku': 1, 'S:rps': 1, 'O:ku': 1, 'O:pf': 1 };   // blok lain muncul bila berisi; kalau kosong cukup jadi tombol "+"
-  const V4_PH = { 'S:ku': 'mis. sesak sejak 2 hari', 'S:rps': 'Ketik kronologi di sini, gejala tinggal klik' }, V4_PH0 = 'Klik di bawah atau ketik di sini';
-  const V4_NAMA = { S: 'Subjektif', O: 'Objektif', A: 'Asesmen', P: 'Plan', buka: 'Pembuka', tutup: 'Penutup', plan: 'Plan' };
-  let v4Op = null, v4PtBuka = false, v4Tpl = null;   // blok yang pilihannya terbuka; kartu data pasien; daftar template terbuka
-  let v4El = null, v4B = {}, v4D = null, v4Pos = {}, v4Fok = {};
-  const isV4 = () => area === 'v4' && !!state && state.who !== 'bbl';
-  const v4Rk = () => appMode === 'ringkas';
-  const v4Nm = f => (f === 'S:ku' && state.kind !== 'awal' ? 'Keluhan hari ini' : f === 'S:rps' && state.kind !== 'awal' ? 'Gejala' : V4_BNAMA[f] || V4_NAMA[f]);
-  const v4Daftar = k => (k === 'O' ? (v4Rk() ? [] : ['O:ku', 'O:pf', 'O:lok', 'O:neuro', 'O:skor', 'O:lab']) : state.kind === 'awal' ? ['S:ku', 'S:rps', 'S:bb', 'S:ample', 'S:rpd', 'S:poli'] : ['S:ku', 'S:rps', 'S:bb']);
-  const v4Semua = () => v4Daftar('S').concat(v4Daftar('O'));
-  // Tanda tebal WA dibuang untuk EMR; bintang penanda lab ("10.0*") tetap
+  const v4Wa = t => v4Konteks(t, () => v4Baris(t).map(x => v4Potong(x).map(p => (p.b ? boldT(p.t) : p.t)).join('')).join('\n')).replace(/\s+$/, '');
   const v4Polos = t => String(t).replace(/(^|[^\w*])\*(?=\S)([^*\n]*?\S)\*(?![\w*])/g, '$1$2');
-  const v4Ekor = t => String(t || '').replace(/\r/g, '').replace(/\s+$/, '').replace(/^(?:[ \t]*\n)+/, '');
-  // Kesadaran dan TTV ditulis seperti format konsul v2/v3: "kes: CM, GCS E4M6V5", BP, Temp (v1 tetap "Kes", TD, Sh)
-  const v4Format = t => t.replace(/^TD: /, 'BP: ').replace(/^Sh: /, 'Temp: ').replace(/^Kes: /, 'kes: ').replace(/^(kes: .*?)E(\d)V(\w)M(\d)/, '$1E$2M$4V$3');
-  const V4_RPD = 'RPD dan RPSos';
-  // Teks klik per blok (penanda blok = f di buildWA); peta = baris WA -> baris polos untuk EMR (mis. lab: "(low)" jadi tanda *)
-  function v4Susun() {
-    const e = state.emr, one = s => clean(s).replace(/\s+/g, ' '), idl = identLines(), T = {}, D = {};
-    buildWA().forEach(x => { if (x.f && !x.h && !x.hint) (T[x.f] || (T[x.f] = [])).push(x); });
-    Object.keys(T).forEach(f => {
-      let ls = T[f]; const peta = new Map(), fm = f.charAt(0) === 'O' ? v4Format : t => t;
-      while (ls.length && !clean(ls[0].t)) ls.shift();
-      while (ls.length && !clean(ls[ls.length - 1].t)) ls.pop();
-      let hd = false;
-      if (f === 'S:rpd' && ls.length && v4Polos(ls[0].t) === V4_RPD) { hd = true; ls = ls.slice(1); }
-      D[f] = { t: ls.map(x => { const t = fm(x.t).replace(/\r/g, ''); peta.set(t, fm(x.c)); return t; }).join('\n'), peta: peta, hd: hd };
-    });
-    const bk = [salamLine(konsSet('salam'), settings.kons.kenal, konsSet('nama')),
-      'saya izin konsul dari ruang ' + (one(e.ruang) ? boldT(one(e.ruang)) : '...') + ', atas nama:', '', idl[0] ? boldT(idl[0]) : '...', idl[1] || '...'];
-    if (one(e.dpjp)) bk.push('DPJP: ' + boldT(one(e.dpjp)));
-    if (one(e.raber)) bk.push('raber: ' + one(e.raber));
-    D.buka = { t: bk.join('\n') };
-    D.tutup = { t: clean(settings.kons.penutup) || EMR_TUTUP };
-    return D;
+  // Untuk EMR: tanpa pembuka, penutup, dan tanda bintang; urutan S, O, A, P, plan
+  function v4Soap(t) {
+    const sek = {};
+    v4Baris(t).forEach(x => { if (!x.s || x.s === 'tutup' || x.j === 'u') return; (sek[x.s] || (sek[x.s] = [])).push(v4Polos(x.l).replace(/\s+$/, '')); });
+    return ['S', 'O', 'A', 'P', 'plan'].filter(k => sek[k] && !V4_TITIK.test(sek[k].join(''))).map(k => k + ':\n' + sek[k].join('\n').replace(/^\n+|\s+$/g, '')).join('\n\n');
   }
-  const v4Klik = f => (v4D && v4D[f] ? v4D[f].t : '');
-  const v4Man = f => (f === 'buka' || f === 'tutup' ? (state.v4[f].m ? state.v4[f] : null) : state.v4.b[f] || null);
-  const v4Gizi = () => (v4Rk() ? '' : gzConcl());   // kesimpulan status gizi, otomatis di bawah A (sama seperti v1)
-  function v4Isi(f) {
-    if (f === 'A') return [v4Ekor(state.a), v4Gizi()].filter(Boolean).join('\n');
-    if (f === 'P') return v4Ekor(state.p);
-    if (f === 'plan') return v4Ekor(state.v4.plan);
-    const x = v4Man(f);
-    return v4Ekor(x ? x.t : v4Klik(f));
-  }
-  function v4Baca(f, polos) {
-    const t = v4Isi(f);
-    if (!polos || !t) return t;
-    const peta = v4D[f] && v4D[f].peta;
-    return t.split('\n').map(l => (peta && peta.has(l) ? peta.get(l) : v4Polos(l))).join('\n');
-  }
-  // Satu bagian utuh dari blok-bloknya, dengan judul kecil yang sama seperti v1
-  function v4Sek(k, polos) {
-    const T = f => v4Baca(f, polos), J = (a, s) => a.filter(Boolean).join(s), H = (t, isi) => (isi ? (polos ? t : boldT(t)) + '\n' + isi : '');
-    if (k === 'O') return J(v4Daftar('O').map(T), '\n\n');
-    if (state.kind !== 'awal') return J(v4Daftar('S').map(T), '\n');
-    const ku = H('Keluhan utama', T('S:ku')), rps = H('RPS', J([T('S:rps'), T('S:bb')], '\n')), src = T('S:src'), rpd = T('S:rpd');
-    const hd = (v4D['S:rpd'] && v4D['S:rpd'].hd) || !v4Klik('S:rpd');
-    return J((ku ? [J([src, ku], '\n'), rps] : [J([src, rps], '\n')]).concat(T('S:ample'), hd ? H(V4_RPD, rpd) : rpd, T('S:poli')), '\n\n');
-  }
-  // Salin WA: pembuka, dengan (A), Plan, S, O, P, penutup (urutan konsul v3); bagian kosong tidak ditulis
-  function v4Wa() {
-    const B = (t, isi) => (isi ? boldT(t) + '\n' + isi : '');
-    return [v4Isi('buka')].concat(v4Rk() ? [B('S:', v4Sek('S'))] : [B('dengan:', v4Isi('A')), B('Plan:', v4Isi('plan')), B('S:', v4Sek('S')), B('O:', v4Sek('O')), B('P:', v4Isi('P'))], v4Isi('tutup')).filter(Boolean).join('\n\n');
-  }
-  // P untuk EMR: Plan di bawah terapi sebagai blok "Plan:" (terbaca lagi oleh v3)
-  function v4PPolos() { const pl = v4Baca('plan', true).split('\n').filter(clean).join('\n'); return [v4Baca('P', true), pl ? 'Plan:\n' + pl : ''].filter(Boolean).join('\n\n'); }
-  const v4SekPolos = k => (k === 'P' ? v4PPolos() : k === 'A' ? v4Baca('A', true) : v4Sek(k, true));
-  const v4Soap = () => (v4Rk() ? ['S'] : ['S', 'O', 'A', 'P']).map(k => { const t = v4SekPolos(k); return k + ':' + (t ? '\n' + t : ''); }).join('\n\n');
-  // Laporan bentrok yang masih berlaku: klik yang sudah ada di teks, atau teks yang sudah dihapus, tidak dilaporkan lagi
-  function v4Saring(p, teks, klik) {
-    const out = [], kn = {};
-    p.forEach(x => {
-      if (x.k === 'ubah' && teks.indexOf(x.o) < 0) x = { k: 'add', t: x.t };
-      if (x.k === 'del' ? (teks.indexOf(x.o) < 0 || klik.indexOf(x.o) >= 0) : (klik.indexOf(x.t) < 0 || teks.indexOf(x.t) >= 0)) return;
-      const id = x.k === 'del' ? 'd' + x.o : 't' + x.t;
-      if (kn[id]) return;
-      kn[id] = 1; out.push(x);
-    });
-    return out;
-  }
-  // Gabungkan klik terbaru ke teks yang diedit manual; blok yang sama persis dengan klik kembali otomatis
-  function v4Satukan(f, x) {
-    const d = v4Klik(f);
-    if (d !== x.b) {
-      const r = f === 'S:rps' ? v4Paragraf(x.b, x.t, d) : v4Gabung(x.b, x.t, d, f === 'O:ku' && !state.tv.length);
-      x.t = r.t; x.b = d;
-      x.p = x.p.concat(f === 'buka' ? r.p.filter(z => !/^selamat (pagi|siang|sore|malam)$/.test(z.t || z.o)) : r.p);
-    }
-    if (x.p.length) x.p = v4Saring(x.p, x.t, d);
-    return x.t === d;
-  }
-  function v4Sync() {
-    if (!isV4() || !v4El) return;
-    v4D = v4Susun();
-    if (state.v4.lama) v4Pindah();
-    ['buka', 'tutup'].forEach(f => { if (state.v4[f].m && v4Satukan(f, state.v4[f])) state.v4[f] = freshV4()[f]; });
-    Object.keys(state.v4.b).forEach(f => { if (v4Satukan(f, state.v4.b[f])) delete state.v4.b[f]; });
-    // Pilihan yang sedang diklik tidak boleh bergeser walau teks di atasnya bertambah baris
-    const op = v4Op && v4B[v4Op], y0 = op ? op.isi.getBoundingClientRect().top : 0;
-    v4Semua().forEach(f => {
-      const el = v4B[f];
-      if (!el) return;
-      const t = (v4Man(f) || { t: v4Klik(f) }).t, ada = !!clean(t) || !!V4_SELALU[f] || v4Op === f || document.activeElement === el.ta;
-      v4Tulis(el.ta, t, v4Op === f);
-      el.el.hidden = !ada;
-      if (el.plus) el.plus.hidden = ada;
-      v4Status(f, el);
-    });
-    ['S', 'O'].forEach(k => { const s = v4El[k].sisa; if (s) s.hidden = !Array.prototype.some.call(s.children, c => !c.hidden); });
-    if (op && document.activeElement !== op.ta) { const y1 = op.isi.getBoundingClientRect().top; if (Math.abs(y1 - y0) > .5) window.scrollBy(0, y1 - y0); }
-    ['buka', 'tutup'].forEach(f => { v4Tulis(v4El[f].ta, (v4Man(f) || { t: v4Klik(f) }).t); v4Status(f, v4El[f]); });
-    v4Tulis(v4El.plan.ta, state.v4.plan);
-    const gz = v4Gizi();
-    v4El.auto.hidden = !gz;
-    v4El.auto.textContent = gz ? 'Ikut tersalin otomatis (status gizi): ' + gz : '';
-    const e = state.emr, rk = [e.ruang, state.ant.idn, state.ant.umur, e.dpjp].map(clean).filter(Boolean).join(' · ');
-    v4El.pts.textContent = rk || 'Nama, usia, ruang, DPJP belum diisi';
-    const bt = v4Bentrok(), aw = $('#v4Awas');
-    aw.hidden = !bt.length;
-    aw.textContent = bt.length ? 'Ada klik yang bentrok dengan editanmu di ' + bt.map(v4Nm).join(', ') + '. Lihat ›' : '';
-  }
-  const v4Bentrok = () => v4Semua().concat('buka', 'tutup').filter(f => { const x = v4Man(f); return x && x.p.length; });
-  // Isi kotak diganti hanya bila beda; posisi kursor dan gulir halaman dijaga
-  function v4Tulis(ta, t, tampak) {
-    const lama = ta.value;
-    if (lama === t) return;
-    const fok = document.activeElement === ta, a = ta.selectionStart, b = ta.selectionEnd;
-    ta.value = t;
-    if (fok) { try { ta.setSelectionRange(Math.min(a, t.length), Math.min(b, t.length)); } catch (e) { /* abaikan */ } }
-    v4Grow(ta);
-    if (tampak && ta.scrollHeight > ta.clientHeight + 2) v4Tampak(ta, lama, t);
-  }
-  const V4_FS = !!(window.CSS && CSS.supports && CSS.supports('field-sizing', 'content'));
-  function v4Grow(ta) {
-    if (V4_FS || !ta.offsetParent) return;
-    const y = window.scrollY;
-    ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 2 + 'px';
-    if (window.scrollY !== y) window.scrollTo(0, y);
-  }
-  // Teks panjang di blok yang terbuka: digulir ke baris yang baru berubah
-  function v4Tampak(ta, lama, baru) {
-    let e = 0;
-    while (e < lama.length && e < baru.length && lama[lama.length - 1 - e] === baru[baru.length - 1 - e]) e++;
-    const cs = getComputedStyle(ta), m = h('div', { 'aria-hidden': 'true' }, baru.slice(0, baru.length - e) || ' ');
-    m.style.cssText = 'position:absolute;visibility:hidden;left:-9999px;top:0;white-space:pre-wrap;overflow-wrap:break-word;box-sizing:border-box;width:' + ta.clientWidth + 'px;padding:' + cs.padding + ';font:' + cs.font + ';line-height:' + cs.lineHeight;
-    document.body.appendChild(m);
-    const tinggi = m.offsetHeight;
-    m.remove();
-    ta.scrollTop = Math.max(0, tinggi - ta.clientHeight * .75);
-  }
-  function v4Status(f, el) {
-    const x = v4Man(f), p = x ? x.p : [], st = el.st, sig = JSON.stringify(p);
-    el.ulang.hidden = !x || !v4Klik(f);
-    if (st._sig === sig) return;
-    st._sig = sig;
-    st.textContent = '';
-    st.hidden = !p.length;
-    if (!p.length) return;
-    // y = isian terkini saat tombol diklik (pasien bisa sudah diurungkan atau diganti)
-    const aksi = (lab, fn, i, pesan) => h('button', { type: 'button', class: 'btn btn--sm', 'data-fk': 'v4:p:' + f + ':' + i + ':' + lab, onclick: () => undoable(pesan, () => { const y = v4Man(f); fn(y); y.p = y.p.filter((z, j) => j !== i); refresh(); }) }, lab);
-    const M = 6;
-    put(st, [h('b', null, 'Bentrok dengan editanmu, pilih:'),
-      h('ul', null, p.slice(0, M).map((z, i) => h('li', null,
-        z.k === 'del' ? h('span', null, 'Di klik sudah dibatalkan, di teks masih ada: ', h('q', null, z.o)) : z.k === 'ubah' ? h('span', null, 'Klik: ', h('q', null, z.t), h('br'), 'Teks: ', h('q', null, z.o)) : h('span', null, 'Belum masuk: ', h('q', null, z.t)),
-        h('span', { class: 'v4-pil' },
-          z.k === 'del' ? aksi('Hapus dari teks', y => { y.t = v4Buang(y.t, z.o); }, i, 'Dihapus dari teks') : z.k === 'ubah' ? aksi('Pakai yang klik', y => { y.t = y.t.replace(z.o, () => z.t); }, i, 'Diganti dengan isi klik') : aksi('Sisipkan', y => { y.t = v4Sisip(f, y.t, z.t); }, i, 'Disisipkan ke teks'),
-          aksi(z.k === 'add' ? 'Abaikan' : 'Biarkan teksnya', () => { /* hanya menutup laporan */ }, i, 'Teks dibiarkan'))))),
-      p.length > M ? h('div', { class: 'hint' }, 'dan ' + (p.length - M) + ' lagi') : null]);
-  }
-  // Hapus satu potongan: sebaris penuh, atau sepotong kalimat beserta koma di depannya/belakangnya
-  function v4Buang(t, o) {
-    const L = t.split('\n'), i = L.indexOf(o);
-    if (i >= 0) { L.splice(i, 1); return L.join('\n'); }
-    const j = t.indexOf(o);
-    if (j < 0) return t;
-    let a = t.slice(0, j), b = t.slice(j + o.length);
-    if (/[,;]\s*$/.test(a)) a = a.replace(/[,;]\s*$/, ''); else b = b.replace(/^[,;.]?[ \t]*/, '');
-    return (a + b).replace(/[ \t]+$/, '');
-  }
-  // Di baris sesudah kursor terakhir kotak itu, atau di ujung bila belum pernah diketuk
-  function v4Sisip(f, t, isi) {
-    const ps = v4Pos[f];
-    if (!ps || ps.id !== db.cur || ps.n > t.length || !clean(t)) return clean(t) ? t.replace(/\s+$/, '') + '\n' + isi : isi;
-    let i = t.indexOf('\n', ps.n);
-    if (i < 0) i = t.length;
-    const pre = t.slice(0, i), kosong = /(^|\n)[ \t]*$/.test(pre);
-    return pre + (kosong ? '' : '\n') + isi + t.slice(i);
-  }
-  function v4Set(f, t) {
-    if (f === 'P') { state.p = t; syncAP(); return; }
-    if (f === 'plan') { state.v4.plan = t; return; }
-    const x = v4Man(f);
-    if (x) { x.t = t; return; }
-    const nu = { m: true, t: t, b: v4Klik(f), p: [] };
-    if (f === 'buka' || f === 'tutup') state.v4[f] = nu; else state.v4.b[f] = nu;
-  }
-  /* ---------- Teks utuh (template, v4 versi pertama) dipecah ke blok ---------- */
-  function v4Pecah(k, teks) {
-    const o = {}, isi = f => o[f] || (o[f] = []);
-    let cur = k === 'S' ? 'S:rps' : 'O:ku';
-    String(teks || '').split('\n').forEach(l => {
-      const x = v4Polos(l).trim().toLowerCase();
-      if (k === 'S') {
-        if (/^keluhan utama:?$/.test(x)) { cur = 'S:ku'; return; }
-        if (/^rps:?$/.test(x)) { cur = 'S:rps'; return; }
-        if (/^rpd( dan rpsos)?:?$/.test(x)) { cur = 'S:rpd'; return; }
-        if (cur === 'S:ku' && !x) { cur = 'S:rps'; return; }
-        if (cur === 'S:rps' && /^bab\b/.test(x)) { isi('S:bb').push(l); return; }
-        if (cur === 'S:rps' && /^(riw\b|riwayat (penyakit|alergi|operasi|obat|keluarga|kebidanan)|r\.\s|rpd\b|rpsos\b|dm\b|ht\b|asma\b|alergi\b)/.test(x)) cur = 'S:rpd';
-      } else if (x) {
-        const q = v4Kunci(l);
-        if (/^(status lokalis|pada regio|regio\b)/.test(x)) cur = 'O:lok';
-        else if (/^(motorik|sensorik|refleks|rangsang|trm\b|nervus|n\.\s|pupil|kekuatan|lateralisasi|babinski|\d{4}\s*\/\s*\d{4})/.test(x)) cur = 'O:neuro';
-        else if (/^(lab\b|laboratorium|radiologi|ro\b|ekg\b|penunjang|usg\b|ct\b)/.test(x)) cur = 'O:lab';
-        else if (/^(bb|tb|imt|lk|lla)\b/.test(x)) cur = 'O:pf';
-        else if (cur === 'O:ku' && q && q.length > 1 && !/^(k\s*\/?\s*u|keadaan umum|kes|kesadaran|ttv|bp|td|hr|n|nadi|rr|temp|suhu|sh|s|spo2|sat|gds|map|nyeri|nrs|gcs|pat|airway|breathing|circulation|disability|exposure)\b/.test(q)) cur = 'O:pf';
-      }
-      isi(cur).push(l);
-    });
-    Object.keys(o).forEach(f => { o[f] = v4Ekor(o[f].join('\n')); if (!o[f]) delete o[f]; });
-    return o;
-  }
-  function v4Pindah() {
-    const l = state.v4.lama;
-    delete state.v4.lama;
-    ['S', 'O'].forEach(k => {
-      if (typeof l[k] !== 'string') return;
-      let t = l[k]; const src = v4Klik('S:src');
-      if (k === 'S' && src && t.indexOf(src + '\n') === 0) t = t.slice(src.length + 1);
-      const o = v4Pecah(k, t);
-      v4Daftar(k).forEach(f => { if ((o[f] || '') !== v4Klik(f)) v4Set(f, o[f] || ''); });
-    });
-  }
-  /* ---------- Template per bagian ---------- */
-  // Template berjudul (S:, O:, P:, plan:) -> hanya bagian itu, langsung dibagi ke bloknya. Di O menggantikan isi (O selalu terisi bawaan);
-  // di bagian lain ditambahkan ke yang sudah ada. Template tanpa judul -> disisipkan di kotak yang terakhir diketuk; template PF -> blok PF.
-  function v4DaftarTpl(k) {
+
+  /* ---------- Tempelan dari EMR: tab dan spasi berlebih dibuang ---------- */
+  const v4Rapat = l => l.replace(/[\t   -​  　﻿]+/g, ' ').replace(/ {2,}/g, ' ').trim();
+  function v4Bersih(raw, p) {
+    let L = String(raw || '').replace(/\r\n?/g, '\n').split('\n');
+    const lab = L.filter(l => v4LabBaris(l)).length >= 2;
     const out = [];
-    tpls.list.forEach(t => {
-      const secs = v2Parse(tplIsi(t.isi)), amb = q => secs.filter(s => s.k === q && clean(s.t)).map(s => v4Ekor(s.t)).join('\n\n');
-      if (secs.some(s => s.h)) { const o = { t: t, jd: true, isi: amb(k), plan: k === 'P' ? amb('plan') : '' }; if (o.isi || o.plan) out.push(o); }
-      else if (clean(t.isi) && (t.kat !== 'pf' || k === 'O')) out.push({ t: t, jd: false, isi: v4Ekor(tplIsi(t.isi)), pf: t.kat === 'pf' });
+    L.forEach(l => {
+      const c = v4Rapat(l);
+      if (!c) { if (!lab && out.length && out[out.length - 1]) out.push(''); return; }
+      // tabel lab: susunan kolom aslinya diingat supaya bisa dirapikan walau tabnya sudah dibuang
+      if (p && lab && c !== l) p.st.v4.raw = p.st.v4.raw.filter(x => x[0] !== c).concat([[c, l.slice(0, 400)]]).slice(-V4_RAW);
+      out.push(c);
     });
-    return out;
+    while (out.length && !out[out.length - 1]) out.pop();
+    return out.join('\n');
   }
-  // Klik yang sudah diisi sebelum blok O diganti template: TTV/BB/TB masuk ke baris kosong template, temuan abnormal dilaporkan supaya tidak hilang
-  function v4Isikan(f, t) {
-    const T = t.split('\n'), D = v4Klik(f).split('\n'), p = [];
-    D.forEach(l => {
-      const q = v4Kunci(l), tebal = /\*/.test(l);
-      if (!q || v4Kosong(l) || T.indexOf(l) >= 0) return;
-      const i = !state.tv.length && D.filter(z => v4Kunci(z) === q).length === 1 ? T.findIndex(z => v4Kunci(z) === q && v4Kosong(z)) : -1;
-      if (i >= 0) { T[i] = l; return; }
-      if (!tebal) return;
-      const y = T.filter(z => v4Kunci(z) === q && clean(z.replace(/^[^:]*:/, '')))[0];
-      p.push(y ? { k: 'ubah', t: l, o: y } : { k: 'add', t: l });
-    });
-    return { m: true, t: T.join('\n'), b: v4Klik(f), p: p };
+
+  /* ---------- Tombol "!": merapikan satu bagian (dipisah enter 2x) ---------- */
+  const v4Norm = v => /^[<>]?-?[\d.,]+\*{0,2}$/.test(v) || /^(?:non|negati[fv]e?|positi[fv]e?|reacti[fv]e?|reaktif|jernih|kuning|normal)/i.test(v);
+  const V4_LABN = Array.from(LAB_K.keys()).concat(LAB_HJ).sort((a, b) => b.length - a.length);
+  // Baris lab -> bentuk bertab "nama, nilai, rujukan, satuan" (dari tempelan asli, atau ditebak dari nama pemeriksaan yang dikenal)
+  function v4LabBaris(l, asli) {
+    const src = asli || l;
+    if (/\t/.test(src)) { const c = src.split('\t').map(x => x.trim()).filter((x, i) => i || x); return c.length >= 2 && c[0] && /[a-z]/i.test(c[0]) && v4Norm(c[1] || '') ? src : null; }
+    const x = v4Rapat(l), k = x.toLowerCase(), n = V4_LABN.filter(z => k.indexOf(z + ' ') === 0)[0];
+    if (!n) return null;
+    const m = /^(\S+)\s*(?:(-?[\d.]+\s*-\s*-?[\d.]+|[<>]\s*[\d.]+)\s*)?(.*)$/.exec(x.slice(n.length).trim());
+    return m && v4Norm(m[1]) && m[3].length <= 14 ? [x.slice(0, n.length), m[1], m[2] || '', m[3]].join('\t') : null;
   }
-  // PF template menggantikan baris PF yang ada; temuan klik yang tidak normal (tebal) tidak boleh kalah oleh kalimat normal di template
-  function v4PfTpl(isi) {
-    const lb = l => (v4Kunci(l) || '').replace(/s$/, ''), lab = {}, L = v4Isi('O:pf').split('\n');
-    pfGeneral().forEach(z => { const p = pfParts(z); if (p) lab[lb(waBold(p))] = 1; });
-    isi.split('\n').forEach(l => { lab[lb(l)] = 1; });
-    delete lab[''];
-    const i = L.findIndex(l => lab[lb(l)]), kuat = L.filter(l => lab[lb(l)] && /\*/.test(l)), sudah = {};
-    const nu = isi.split('\n').map(l => { const z = lb(l) && kuat.filter(q => lb(q) === lb(l))[0]; if (z) { sudah[z] = 1; return z; } return l; }).concat(kuat.filter(l => !sudah[l]));
-    return i < 0 ? (clean(L.join('')) ? L.concat(nu) : nu).join('\n') : L.slice(0, i).concat(nu, L.slice(i).filter(l => !lab[lb(l)])).join('\n');
+  const V4_LABKOP = /^(?:nama\s+)?(?:jenis\s+)?(?:pemeriksaan|test|tes|parameter)\b.*\b(?:hasil|nilai|result)\b/i;
+  const V4_LABKEL = /^(?:hematologi|darah (?:lengkap|rutin)|kimia(?: klinik| darah)?|imuno(?:logi)?(?: serologi)?|serologi|elektrolit|analisa gas darah|agd|faal (?:hati|ginjal|lemak|hemostasis)|fungsi (?:hati|ginjal)|hemostasis|koagulasi|diabetes|gula darah|lemak|profil lipid|hitung jenis|urin(?:alisa|alisis)?(?: lengkap)?|test narkoba|tes narkoba|mikrobiologi|parasitologi)$/i;
+  function v4RapLab(L, raw, adaJudul) {
+    L = L.filter(l => !V4_LABKOP.test(v4Rapat(l)));
+    const peta = new Map(raw), tab = L.map(l => v4LabBaris(l, peta.get(l))), n = tab.filter(Boolean).length;
+    if (!n || (n < 2 && !tab.some((x, i) => x && peta.has(L[i])) && L.length > 1)) return null;
+    // baris tanpa nilai di dalam tabel (nama kelompok seperti "URIN LENGKAP") ikut; teks sebelum/sesudah tabel dibiarkan
+    let a = tab.findIndex(Boolean), z = L.length - 1;
+    while (!tab[z]) z--;
+    while (a > 0 && (peta.has(L[a - 1]) || V4_LABKEL.test(v4Rapat(L[a - 1])))) a--;
+    const src = L.slice(a, z + 1).map((l, i) => tab[a + i] || peta.get(l) || l).join('\n');
+    const out = labSerialLines([{ raw: src, tgl: '', jam: '' }]).map(b => b.map(p => p.t).join('').replace(/\s+$/, ''));
+    if (!out.length) return null;
+    const tebal = labSerialLines([{ raw: src, tgl: '', jam: '' }]);
+    // tidak normal tanpa (low)/(hi), mis. "HBsAg: reaktif", diberi bintang supaya tetap tebal
+    const isi = out.map((t, i) => (tebal[i].some(p => p.abn) && !/\((?:low|hi)\)/.test(t) ? boldT(t) : t));
+    const atas = L.slice(0, a);
+    if (!(a ? v4Judul(atas[a - 1]) : adaJudul)) { if (a) atas.push(''); atas.push('Laboratorium:'); }
+    return atas.concat(isi, L.slice(z + 1));
   }
-  function v4Pakai(k, o) {
-    undoable(o.t.nama + ' dipakai di ' + V4_NAMA[k], () => {
-      const tambah = (f, t) => { if (t) { const l = v4Isi(f); v4Set(f, clean(l) ? l + '\n' + t : t); } };
-      if (o.jd && k === 'P') { tambah('P', o.isi); tambah('plan', o.plan); }
-      else if (o.jd) { const q = v4Pecah(k, o.isi); Object.keys(q).forEach(f => { if (k === 'O') state.v4.b[f] = v4Isikan(f, q[f]); else tambah(f, q[f]); }); }
-      else if (o.pf) v4Set('O:pf', v4PfTpl(o.isi));
-      else { const f = v4Fok[k] || { S: 'S:rps', O: 'O:pf', P: 'P' }[k]; v4Set(f, v4Sisip(f, v4Isi(f), o.isi)); }
-      v4Tpl = null;
-      refresh();
-    });
+  // Resep: "AMLODIPINE 5 MG (30.00 TAB) SIGNA : 1DD1" -> "amlodipine 5 mg 1dd1"
+  const V4_OBAT = /\bsigna\b|\(\s*\d+(?:[.,]\d+)?\s*(?:tab|tb|kap|caps?|cap|btl|botol|fls|flc|amp|vial|tube|pcs|strip|sach|pen|supp?|syr|bks|ml|gr?)[a-z]*\.?\s*\)/i;
+  // Huruf besar semua jadi huruf kecil, singkatan tetap (HHD, CKD, NSTEMI, NYHA III)
+  const V4_SINGKAT = new Set('STEMI NSTEMI NSTEACS HFREF HFPEF HFMREF HBSAG COVID SIRSS CHADS ACEI PTSD ARDSS LBBBB'.split(' '));
+  const V4_KATA = new Set('POLI HARI JAM KALI OBAT DADA PERUT ULU HATI PARU OTAK USUS KULIT LAMA BARU ADA BELUM SUDAH RAWAT JALAN WITH AND OR OF TO THE DUE NOT TYPE TIPE HEART LEFT RIGHT SIDE OLD NEW POST PRO KIRI ACID UREA MILD BACK PAIN LOW HIGH SKIN EYE EAR KNEE FOOT HAND NECK DAN PADA YANG DARI ATAU TANPA LUKA SUSP NYERI DEMAM BATUK BURN WITHOUT OTHER FROM FOR BY IN ON AT AS IS DI KE GAGAL GULA BATU SAKIT MATA GIGI KAKI RUAM GOUT CYST ULCER ACNE SCAR FREE NON STAGE GRADE DERAJAT RASH MASS'.split(' '));
+  const v4KataKecil = w => {
+    if (!/^[A-Z][A-Z'’-]*$/.test(w)) return w;
+    if (V4_SINGKAT.has(w) || /^[IVX]+$/.test(w)) return w;
+    return V4_KATA.has(w) || w.replace(/[^A-Z]/g, '').length >= 5 ? w.toLowerCase() : w;
+  };
+  const v4Kecil = l => l.replace(/[A-Z][A-Z'’-]*(?![a-z0-9])/g, (w, i, s) => (i && /[A-Za-z0-9]/.test(s.charAt(i - 1)) ? w : v4KataKecil(w)));
+  const v4Teriak = l => { const a = l.replace(/[^A-Za-z]/g, ''); return a.length >= 5 && a.replace(/[^A-Z]/g, '').length / a.length > .6 && v4Kecil(l) !== l; };
+  // KU dan TTV gaya EMR ("TD 150/90 N 110 RR 28") -> format konsul satu per baris
+  function v4RapTtv(L) {
+    const rapi = l => /^(?:BP|HR|RR|Temp|SpO2): /.test(l) || /^K\/U: /.test(l) || /^kes: /.test(l), vit = l => !v4Judul(l) && !v4Kosong(l) && (EMR_KU.test(l) || EMR_KES.test(l) || EMR_GCS.test(l) || !!emrVitals(l));
+    if (!L.some(l => vit(l) && !rapi(l))) return null;
+    const a = L.findIndex(vit);
+    let z = L.length - 1;
+    while (!vit(L[z])) z--;
+    const out = emrO(L.slice(a, z + 1)).map(p => (p === '' ? '' : p.map(q => q.t).join('')));
+    while (out.length && !out[out.length - 1]) out.pop();
+    const R = out.filter((l, i) => l || out[i - 1]), lab = l => (/^\s*(BP|HR|RR|Temp|SpO2)\s*:/i.exec(l) || ['', ''])[1].toLowerCase(), isi = {};
+    R.forEach(l => { if (lab(l) && !v4Kosong(l)) isi[lab(l)] = 1; });
+    const sisa = l => !(lab(l) && v4Kosong(l) && isi[lab(l)]);
+    return L.slice(0, a).filter(sisa).concat(R.filter(sisa), L.slice(z + 1).filter(sisa)).filter((l, i, A) => l || (i && A[i - 1] && i < A.length - 1));
   }
-  function v4GambarTpl() {
-    ['S', 'O', 'P'].forEach(k => {
-      const el = v4El[k], buka = v4Tpl === k;
-      el.tplb.setAttribute('aria-expanded', buka ? 'true' : 'false');
-      el.tpls.hidden = !buka;
-      el.tpls.textContent = '';
-      if (!buka) return;
-      const L = v4DaftarTpl(k);
-      el.tpls.appendChild(L.length ? h('div', { class: 'chips' }, L.map(o => h('button', { type: 'button', class: 'chip chip--sm', 'data-fk': 'v4:tpl:' + k + ':' + o.t.id, onclick: () => v4Pakai(k, o) }, o.t.nama)))
-        : h('span', { class: 'hint' }, 'Belum ada template untuk bagian ini.'));
-      el.tpls.appendChild(h('button', { type: 'button', class: 'lnk', onclick: () => enterArea('tpl') }, 'Atur template'));
-    });
+  const v4Kosong = s => /^[^:]{1,30}:\s*(?:mm\s*hg|x\s*\/\s*menit|°?\s*c|%|kg|cm|mg\/dl)?\s*$/i.test(s);   // "BP:  mmHg" = belum diisi
+  // Anamnesis: hanya singkatan umum, tanda +/-, dan baris yang terpotong. Isi dan susunan kalimatnya tidak diubah
+  const V4_SINGKATAN = [['dgn|dg', 'dengan'], ['yg', 'yang'], ['krn|karna', 'karena'], ['utk|u\\/', 'untuk'], ['sdh|udh|udah', 'sudah'], ['blm|blum', 'belum'], ['tdk|gak|ga|nggak|ngga|enggak', 'tidak'], ['sblm', 'sebelum'], ['stlh|stelah', 'setelah'], ['sjk', 'sejak'],
+    ['skrg|skrng', 'sekarang'], ['kmrn|kmarin', 'kemarin'], ['spt|sprti', 'seperti'], ['bbrp|bbrapa', 'beberapa'], ['dtg', 'datang'], ['msh', 'masih'], ['tsb', 'tersebut'], ['mkn', 'makan'], ['mnm', 'minum'], ['jg', 'juga'], ['lgsg', 'langsung'], ['trs|trus', 'terus'], ['yll', 'yang lalu'], ['dlm', 'dalam'], ['slm', 'selama'], ['hny', 'hanya'], ['bs', 'bisa'], ['px|pasen', 'pasien'], ['dbawa', 'dibawa'], ['brp', 'berapa'], ['kdg|kadang2', 'kadang-kadang'], ['tiba2', 'tiba-tiba']]
+    .map(x => [new RegExp('(^|[^A-Za-z0-9/])(?:' + x[0] + ')(?![A-Za-z0-9/])', 'gi'), x[1]]);
+  function v4Singkat(s) {
+    V4_SINGKATAN.forEach(x => { s = s.replace(x[0], (m, a) => a + x[1]); });
+    if (!/\bOD\b|\bODS\b|visus/i.test(s)) s = s.replace(/(^|[^A-Za-z0-9])os(?![A-Za-z0-9])/gi, '$1pasien');   // OS = mata kiri bila ada OD/visus
+    return s.replace(/\bdengan\s+kel\b\.?/gi, 'dengan keluhan').replace(/(\d)\s*(hr|mgg|bln|bl|thn|th|mnt)(?![A-Za-z0-9])\.?/gi, (m, n, u) => n + ' ' + { hr: 'hari', mgg: 'minggu', bln: 'bulan', bl: 'bulan', thn: 'tahun', th: 'tahun', mnt: 'menit' }[u.toLowerCase()])
+      .replace(/(^|[^A-Za-z])(smrs|bab|bak)(?![A-Za-z])/gi, (m, a, w) => a + w.toUpperCase())
+      .replace(/([A-Za-z]{3,})\s*(?:\(\s*\+\s*\)|\+)(?=\s*(?:[,.;]|$|\s[A-Za-z]))/g, '$1 (+)').replace(/([A-Za-z]{3,})\s*(?:\(\s*-\s*\)|\s-)(?=\s*(?:[,.;]|$))/g, '$1 (-)')
+      .replace(/\s+([,;]|\.(?!\.))/g, '$1').replace(/,(?=[A-Za-z])/g, ', ').replace(/ {2,}/g, ' ');
   }
-  /* ---------- Tampilan ---------- */
-  const v4Atas = () => (window.matchMedia && matchMedia('(max-width:760px)').matches ? 6 : $('.bar').offsetHeight + 10);
-  // Satu blok terbuka pada satu waktu; blok yang dibuka dinaikkan ke atas layar, yang ditutup tetap di tempatnya
-  function v4Buka(f) {
-    const tuju = f === 'S:ample' ? 'S:rps' : f, sblm = v4Op && v4B[v4Op] ? v4B[v4Op].el.getBoundingClientRect().top : 0, dulu = v4Op;
-    v4Op = v4Op === tuju ? null : tuju;
-    v4Tpl = null;
-    refresh();
-    const el = v4B[v4Op || dulu]; if (!el) return;
-    const y = el.el.hidden ? null : el.el.getBoundingClientRect().top, at = v4Atas();
-    if (y != null) {
-      if (v4Op) { if (y < at || y > window.innerHeight * .3) window.scrollBy(0, y - at); }
-      else { const mau = Math.max(sblm, at); if (Math.abs(y - mau) > 1) window.scrollBy(0, y - mau); }
+  function v4RapKalimat(L) {
+    const daftar = l => /^\s*(?:[-•*·]|\d+[.)]|riw\b|r\.|h\.\d|g\d)/i.test(l) || /:/.test(l) || /\bdisangkal\b/i.test(l) || /\d\s*(?:mg|mcg|ml|gr?|iu|ui|unit)\b|\d\s*(?:dd|x)\s*\d/i.test(l) || /^poli\b/i.test(l);
+    let X = L.map(l => v4Singkat(v4Teriak(l) ? v4Kecil(l) : l));
+    // kalimat yang terpotong enter disambung jadi satu paragraf
+    if (X.length > 1 && !X.some(daftar) && X.slice(0, -1).every(l => l.length > 30)) X = [X.map(l => l.trim()).reduce((a, l) => a + (/[.,;:]$/.test(a) ? ' ' : /^[A-Z][a-z]/.test(l) ? '. ' : /\([+-]\)$/.test(a) ? ', ' : ' ') + l)];
+    const rp = A => A.map(l => v4Rapat(l)).join('\n');
+    return rp(X) === rp(L) ? null : X;   // beda spasi saja tidak perlu ditawarkan
+  }
+  // {jenis, L} bila bagian ini bisa dirapikan, null bila sudah rapi
+  function v4Rapikan(L, sek, raw, adaJudul) {
+    const jenis = [], asal = L.join('\n');
+    if (!sek || sek === 'tutup') return null;
+    const coba = (nama, r) => { if (r && r.join('\n') !== L.join('\n')) { L = r; jenis.push(nama); } };
+    coba('lab', v4RapLab(L, raw, adaJudul));
+    if (!jenis.length) {
+      coba('obat', L.some(l => V4_OBAT.test(l)) ? L.map(l => (V4_OBAT.test(l) ? poliTxLine(l) || l : l)) : null);
+      if (sek === 'O') coba('TTV', v4RapTtv(L));
+      coba('huruf kecil', L.some(l => !v4Judul(l) && v4Teriak(l)) ? L.map(l => (!v4Judul(l) && v4Teriak(l) && !/\b(?:dr|drg|dpjp)\b/i.test(l) ? v4Kecil(l) : l)) : null);
+      if (sek === 'S' && !jenis.length) coba('kalimat', v4RapKalimat(L));
     }
-    try { (el.el.hidden ? el.plus : el.klik).focus({ preventScroll: true }); } catch (e) { /* abaikan */ }
+    return jenis.length && L.join('\n') !== asal ? { jenis: jenis.join(' + '), L: L } : null;
   }
-  function v4Kotak(f, ph, rows) {
-    const ta = h('textarea', { class: 'v4-ta', id: 'v4Ta-' + f.replace(':', '-'), rows: rows || '1', placeholder: ph || '', spellcheck: 'false', autocapitalize: 'off', autocomplete: 'off', 'data-fk': 'v4:' + f });
-    if (!V4_BNAMA[f]) ta.setAttribute('aria-label', V4_NAMA[f]);
-    v4Ingatan(ta, f);
-    ta.addEventListener('input', () => { if (!isV4()) return; v4Set(f, ta.value); v4Pos[f] = { id: db.cur, n: ta.selectionStart }; v4Grow(ta); changed(); });
-    const st = h('div', { class: 'v4-miss', role: 'status', hidden: true });
-    const ulang = h('button', { type: 'button', class: 'lnk', 'data-fk': 'v4:ulang:' + f, title: 'Buang editan manual, pakai lagi teks dari klik', hidden: true, onclick: () => undoable('Teks diambil ulang dari klik', () => { if (f === 'buka' || f === 'tutup') state.v4[f] = freshV4()[f]; else delete state.v4.b[f]; refresh(); }) }, 'Buang editan');
-    return { ta: ta, st: st, ulang: ulang };
+  // Semua bagian yang bisa dirapikan: a..z = nomor baris isinya (judul di atasnya tidak ikut)
+  function v4Saran(p, t) {
+    return v4Konteks(t, () => {
+      const B = v4Baris(t), out = [];
+      for (let i = 0; i < B.length;) {
+        if (!B[i].l.trim()) { i++; continue; }
+        let j = i;
+        while (j < B.length && B[j].l.trim()) j++;
+        let a = i;
+        while (a < j && B[a].j) a++;
+        if (a < j) { const r = v4Rapikan(B.slice(a, j).map(x => x.l), B[a].s, p.st.v4.raw, a > 0 && B[a - 1].j === 'k'); if (r) out.push({ a: a, z: j, jenis: r.jenis, L: r.L }); }
+        i = j;
+      }
+      return out;
+    });
   }
-  // Ingat kotak dan posisi kursor terakhir (untuk Sisipkan dan template)
-  function v4Ingatan(ta, f) {
-    const k = f === 'plan' ? 'P' : f.charAt(0);
-    ['blur', 'keyup', 'pointerup'].forEach(ev => ta.addEventListener(ev, () => { if (!db) return; v4Pos[f] = { id: db.cur, n: ta.selectionStart }; v4Fok[k] = f; }));
+
+  /* ---------- Papan catatan ---------- */
+  // Lapisan sorot di bawah textarea tembus pandang: hurufnya sama persis, jadi judul bisa disorot dan tampak tebal tanpa mengubah teks
+  function v4Lukis(o) {
+    const t = o.ta.value, f = document.createDocumentFragment();
+    v4Konteks(t, () => v4Baris(t).forEach(x => {
+      const d = h('div', { class: x.j === 'u' ? 'v4-u' : x.j ? 'v4-k' : null });
+      v4Potong(x).forEach(p => { if (p.b) d.appendChild(h('b', null, p.t)); else if (p.lit) p.t.split(/(\*\S(?:[^*]*\S)?\*)/).forEach((q, i) => { if (q) d.appendChild(i % 2 ? h('b', null, q) : document.createTextNode(q)); }); else if (p.t) d.appendChild(document.createTextNode(p.t)); });
+      if (!x.l) d.appendChild(h('br'));
+      f.appendChild(d);
+    }));
+    o.sorot.textContent = '';
+    o.sorot.appendChild(f);
   }
-  function v4BlokEl(f) {
-    const o = v4Kotak(f, V4_PH[f] || V4_PH0, f === 'S:rps' ? '2' : '1'), buka = v4Op === f, id = 'v4Isi-' + f.replace(':', '-');
-    let kanan = null, bawah = null;
-    if (f === 'S:ku') {
-      const s = state.s;
-      if (state.kind === 'awal') {
-        kanan = blk('V4:src', () => h('div', { class: 'chips' }, chip({ l: 'Auto' }, s.auto, () => { s.auto = !s.auto; refresh(['V4:src', 'V4:allo']); }, 's:auto'), chip({ l: 'Allo' }, s.allo, () => { s.allo = !s.allo; refresh(['V4:src', 'V4:allo']); }, 's:allo')));
-        bawah = blk('V4:allo', () => (s.allo ? txt(s.alloW, 'alloanamnesis dengan siapa, mis. ibu pasien', v => { s.alloW = v; }, 's:alloW', { class: 'in in--sm v4-allo', 'aria-label': 'Alloanamnesis dengan' }) : null));
-      } else kanan = h('label', { class: 'v4-hari' }, 'hari ke-', txt(s.hari, '', v => { s.hari = v; }, 's:hari', { class: 'in in--sm in--num', inputmode: 'numeric', 'aria-label': 'Perawatan hari ke-', style: 'width:5ch' }));
-      o.klik = o.ta;
-    } else if (f === 'O:skor') kanan = o.klik = h('button', { type: 'button', class: 'btn btn--sm', 'data-fk': 'v4:klik:' + f, onclick: () => enterArea('alat') }, 'Alat ›');
-    else kanan = o.klik = h('button', { type: 'button', class: 'btn btn--sm v4-klik', 'aria-expanded': buka ? 'true' : 'false', 'aria-controls': id, 'data-fk': 'v4:klik:' + f, onclick: () => v4Buka(f) }, buka ? 'Tutup' : 'Klik', h('span', { class: 'chev', 'aria-hidden': 'true' }));
-    o.isi = h('div', { class: 'v4-isi', id: id, hidden: !buka });
-    o.el = h('div', { class: 'v4-blok' + (buka ? ' buka' : ''), 'data-blok': f },
-      h('div', { class: 'v4-atas' }, h('div', { class: 'v4-bh' }, h('label', { class: 'v4-bt', for: o.ta.id }, v4Nm(f)), o.ulang, kanan), bawah, o.ta, o.st), o.isi);
-    if (!V4_SELALU[f] && f !== 'S:ample') o.plus = h('button', { type: 'button', class: 'chip v4-plus', 'data-fk': 'v4:plus:' + f, onclick: () => (f === 'O:skor' ? enterArea('alat') : v4Buka(f)) }, '+ ' + v4Nm(f));
+  function v4Tanda(o) {
+    clearTimeout(o.tT);
+    o.tanda.textContent = '';
+    if (!db || !document.contains(o.ta)) return;
+    const p = v4Dari(o.id);
+    if (!p) return;
+    v4Saran(p, o.ta.value).forEach(s => {
+      const d = o.sorot.children[Math.max(0, s.a - 1)];
+      if (!d) return;
+      const b = h('button', { type: 'button', class: 'v4-seru', title: 'Rapikan bagian ini (' + s.jenis + ')', 'aria-label': 'Rapikan ' + s.jenis, onclick: () => v4Terap(o, s) }, h('b', { 'aria-hidden': 'true' }, '!'), h('span', null, s.jenis));
+      b.style.top = d.offsetTop + d.offsetHeight + 'px';
+      o.tanda.appendChild(b);
+    });
+  }
+  function v4Terap(o, s) {
+    const p = v4Dari(o.id);
+    if (!p) return;
+    v4Pilih(p);
+    const y = o.gulir.scrollTop;
+    undoable(s.jenis.charAt(0).toUpperCase() + s.jenis.slice(1) + ' dirapikan', () => {
+      const L = o.ta.value.split('\n');
+      L.splice.apply(L, [s.a, s.z - s.a].concat(s.L));
+      v4Simpan(p, L.join('\n'));
+      editSeq++; saveSoon();
+      v4Isi(o);
+    });
+    o.gulir.scrollTop = y;
+  }
+  function v4Simpan(p, t) {
+    const v = p.st.v4;
+    if (t === v4Bawaan()) { v.ed = false; v.t = ''; } else { v.ed = true; v.t = t; }
+    if (v.raw.length) { const ada = new Set(t.split('\n')); v.raw = v.raw.filter(x => ada.has(x[0])); }
+  }
+  function v4Isi(o) { const p = v4Dari(o.id); if (!p) return; const t = v4Teks(p); if (o.ta.value !== t) o.ta.value = t; o.lama = t; v4Lukis(o); v4Tanda(o); }
+  // Pasien yang sedang dipegang = pasien aktif, supaya v1 dan v3 membuka pasien yang sama
+  function v4Pilih(p) { v4Aktif = p.id; db.cur = p.id; db.lastCur.cppt = p.id; state = p.st; }
+  function v4Ubah(o, e) {
+    const p = v4Dari(o.id);
+    if (!p) return;
+    const ta = o.ta, lama = o.lama;
+    let t = ta.value;
+    // Papan ketik HP kadang menempel tanpa peristiwa "paste": tempelan dikenali dari selisihnya, lalu dibersihkan
+    if (e && !e.isComposing && t.length > lama.length + 3) {
+      let a = 0, z = 0;
+      while (a < lama.length && lama[a] === t[a]) a++;
+      while (z < lama.length - a && lama[lama.length - 1 - z] === t[t.length - 1 - z]) z++;
+      const ins = t.slice(a, t.length - z);
+      if (/[\t ]/.test(ins) || (ins.length > 12 && /\S {2,}\S|\n[ \t]+\S|[ \t]\n/.test(ins))) {
+        const c = v4Bersih(ins, p);
+        if (c !== ins) { ta.setRangeText(c, a, t.length - z, 'end'); t = ta.value; }
+        setTimeout(() => v4Tawar(o), 420);
+      }
+    }
+    o.lama = t;
+    v4Simpan(p, t);
+    editSeq++;
+    if (undoSnap) hideToast();
+    v4Lukis(o);
+    o.tanda.textContent = '';
+    clearTimeout(o.tT); o.tT = setTimeout(() => v4Tanda(o), 350);
+    saveSoon();
+  }
+  function v4Tempel(o, e) {
+    const raw = e.clipboardData && e.clipboardData.getData('text/plain'), p = v4Dari(o.id);
+    if (!raw || !p) return;
+    const ta = o.ta, c = v4Bersih(raw, p);
+    // di tengah kalimat: satu spasi pembatas tetap ada
+    const kiri = ta.value.charAt(ta.selectionStart - 1), kanan = ta.value.charAt(ta.selectionEnd), satu = c.indexOf('\n') < 0;
+    const isi = (satu && /^\s/.test(raw) && /\S/.test(kiri) ? ' ' : '') + c + (satu && /\s$/.test(raw) && /\w/.test(kanan) ? ' ' : '');
+    if (isi === raw) { setTimeout(() => { v4Tanda(o); v4Tawar(o); }, 60); return; }
+    e.preventDefault();
+    let ok = false;
+    try { ok = document.execCommand('insertText', false, isi); } catch (err) { ok = false; }
+    if (!ok) { ta.setRangeText(isi, ta.selectionStart, ta.selectionEnd, 'end'); ta.dispatchEvent(new Event('input')); }
+    clearTimeout(o.tT); o.tT = setTimeout(() => { v4Tanda(o); v4Tawar(o); }, 60);
+  }
+  function v4Tawar(o) {
+    const p = v4Dari(o.id);
+    if (!p || !document.contains(o.ta)) return;
+    const i = o.ta.value.slice(0, o.ta.selectionStart).split('\n').length - 1, s = v4Saran(p, o.ta.value).filter(x => i >= x.a && i <= x.z)[0];
+    if (s) toast('Tempelan bisa dirapikan (' + s.jenis + ')', false, { label: 'Rapikan', fn: () => { hideToast(); const k = v4Saran(p, o.ta.value).filter(x => x.a === s.a)[0]; if (k) v4Terap(o, k); } });
+  }
+  // Sekali ketuk di isian template: "..." terpilih semua, "**" kursor di tengahnya, "BP:  mmHg" kursor di tempat angkanya
+  function v4Ketuk(o) {
+    const ta = o.ta, n = ta.selectionStart;
+    if (n !== ta.selectionEnd) return;
+    const t = ta.value, a = t.lastIndexOf('\n', n - 1) + 1, z = t.indexOf('\n', n) < 0 ? t.length : t.indexOf('\n', n), l = t.slice(a, z);
+    const re = /\.{2,}/g; let m;
+    while ((m = re.exec(l))) if (n - a >= m.index && n - a <= m.index + m[0].length) { if (m[0].length > 2 || /^ttv\b/i.test(l.trim())) ta.setSelectionRange(a + m.index, a + m.index + m[0].length); return; }
+    const b = l.indexOf('**');
+    if (b >= 0 && n - a >= b && n - a <= b + 2) { ta.setSelectionRange(a + b + 1, a + b + 1); return; }
+    if (v4Kosong(l) && !v4Judul(l)) { const k = a + l.indexOf(':') + 1; ta.setSelectionRange(k + (t.charAt(k) === ' ' ? 1 : 0), k + (t.charAt(k) === ' ' ? 1 : 0)); }
+  }
+  function v4Salin(o, soap) {
+    const t = o.ta.value, out = soap ? v4Soap(t) : v4Wa(t);
+    if (!clean(out)) { toast('Belum ada isi'); return; }
+    const p = v4Dari(o.id);
+    copyText(out, (soap ? 'SOAP ' : 'Konsul WA ') + (p ? p.label : ''));
+  }
+  function v4PaneEl(p) {
+    const o = { id: p.id, tT: 0, lama: '' };
+    o.ta = h('textarea', { class: 'v4-ta', spellcheck: 'false', autocapitalize: 'off', autocomplete: 'off', 'aria-label': 'Catatan ' + p.label, 'data-fk': 'v4:' + p.id });
+    o.sorot = h('div', { class: 'v4-sorot', 'aria-hidden': 'true' });
+    o.tanda = h('div', { class: 'v4-tanda' });
+    o.gulir = h('div', { class: 'v4-gulir' }, h('div', { class: 'v4-kertas' }, o.sorot, o.ta, o.tanda));
+    o.kop = h('div', { class: 'v4-kop' });
+    o.el = h('section', { class: 'v4-pane', 'data-pid': p.id, 'aria-label': p.label }, o.kop, o.gulir);
+    o.ta.addEventListener('input', e => v4Ubah(o, e));
+    o.ta.addEventListener('compositionend', () => v4Ubah(o, { isComposing: false }));
+    o.ta.addEventListener('paste', e => v4Tempel(o, e));
+    o.ta.addEventListener('click', () => v4Ketuk(o));
+    o.ta.addEventListener('focus', () => { const q = v4Dari(o.id); if (q) v4Pilih(q); v4Pane.forEach(x => x.el.classList.toggle('aktif', x === o)); v4Ukur(); });
+    o.ta.addEventListener('blur', () => setTimeout(v4Ukur, 80));
+    v4Kop(o);
     return o;
   }
-  // Pilihan klik v1 untuk blok yang terbuka saja: form S/O digambar, isi lipatan yang dipakai dipindah ke bawah teksnya
-  function v4Pilihan() {
-    const f = v4Op, el = f && v4B[f];
-    if (!el || !V4_FOLD[f]) { v4Op = null; return; }
-    const b = $(f.charAt(0) === 'S' ? '#sBody' : '#oBody');
-    if (f.charAt(0) === 'S') renderS(); else renderO();
-    V4_FOLD[f].forEach(k => { const z = $$('.fold', b).filter(x => x.getAttribute('data-fold') === k)[0]; if (z) while (z._body.firstChild) el.isi.appendChild(z._body.firstChild); });
-    b.textContent = '';
-    // kolom ketik bebas v1 tidak perlu lagi: teksnya diketik langsung di blok (tetap tampil bila sudah pernah diisi di v1)
-    ['#sRps', '#sRps2', '#sRwK', '#oLok'].forEach(s => { const x = $(s, el.isi), r = x && x.closest('.row'); if (r && !clean(x.value)) r.remove(); });
-    const urut = v4Semua().filter(x => V4_FOLD[x]), nx = urut[urut.indexOf(f) + 1];
-    el.isi.appendChild(h('div', { class: 'v4-lanjut' }, h('button', { type: 'button', class: 'btn', 'data-fk': 'v4:selesai', onclick: () => v4Buka(f) }, 'Tutup'),
-      nx ? h('button', { type: 'button', class: 'btn btn--hl', 'data-fk': 'v4:lanjut', onclick: () => v4Buka(nx) }, 'Lanjut: ' + v4Nm(nx) + ' ›') : null));
+  // Satu baris di atas tiap catatan: nama bed, salin, tutup
+  function v4Kop(o) {
+    const p = v4Dari(o.id), k = o.kop;
+    k.textContent = '';
+    if (!p) return;
+    if (v4Ren === p.id) {
+      const inp = h('input', { class: 'v4-nama-in', type: 'text', value: /^Pasien \d+$/.test(p.label) ? '' : p.label, maxlength: '24', placeholder: 'Bed …', 'aria-label': 'Nama tab pasien (pakai nomor bed, bukan nama pasien)' });
+      const done = simpan => { if (v4Ren !== p.id) return; v4Ren = null; if (simpan) { p.label = clean(inp.value).slice(0, 24) || p.label; saveSoon(); } v4Kop(o); };
+      inp.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); done(e.key === 'Enter'); } });
+      inp.addEventListener('blur', () => done(true));
+      k.appendChild(inp);
+      setTimeout(() => { if (document.contains(inp)) inp.focus(); }, 0);
+    } else k.appendChild(h('button', { type: 'button', class: 'v4-nama', title: 'Ganti nama (pakai nomor bed)', onclick: () => { v4Ren = p.id; v4Kop(o); } }, p.label));
+    const n = v4Pasien().slice(v4Hal * V4_HAL, v4Hal * V4_HAL + V4_HAL).length, btn = (t, fn, cls, title) => h('button', { type: 'button', class: 'v4-kb' + (cls ? ' ' + cls : ''), title: title, 'aria-label': title, onclick: fn }, t);
+    k.appendChild(btn('WA', () => v4Salin(o, false), 'v4-kb--hl', 'Salin konsul WA ' + p.label));
+    k.appendChild(btn('SOAP', () => v4Salin(o, true), '', 'Salin SOAP polos untuk EMR ' + p.label));
+    if (n > 1) k.appendChild(btn(v4Penuh === p.id ? 'Semua' : '⤢', () => { v4Penuh = v4Penuh === p.id ? null : p.id; v4Susun(); }, 'v4-kb--penuh', v4Penuh === p.id ? 'Tampilkan semua pasien' : 'Perbesar ' + p.label));
+    const armed = v4Arm === p.id;
+    k.appendChild(btn(armed ? 'hapus?' : '×', () => {
+      if (!armed) { v4Arm = p.id; clearTimeout(v4ArmT); v4ArmT = setTimeout(() => { v4Arm = null; v4Pane.forEach(v4Kop); }, 3000); v4Kop(o); return; }
+      v4Arm = null; clearTimeout(v4ArmT);
+      v4Tutup(p);
+    }, armed ? 'armed' : 'v4-kb--x', armed ? 'Klik lagi: ' + p.label + ' dan isiannya di semua versi CPPT dihapus' : 'Tutup ' + p.label));
   }
-  // Dipanggil dari renderForm
-  function v4Render() {
-    v4B = {};
-    ['S', 'O'].forEach(k => {
-      const c = v4El[k].wadah, L = v4Daftar(k);
-      c.textContent = '';
-      L.forEach(f => { v4B[f] = v4BlokEl(f); c.appendChild(v4B[f].el); });
-      v4El[k].sisa = h('div', { class: 'chips v4-sisa' }, L.map(f => v4B[f].plus));
-      c.appendChild(v4El[k].sisa);
-    });
-    $('#sBody').textContent = ''; $('#oBody').textContent = '';
-    v4Pilihan();
-    $('#ptBody').hidden = !v4PtBuka; v4El.ptx.hidden = !v4PtBuka;
-    v4El.ptb.setAttribute('aria-expanded', v4PtBuka ? 'true' : 'false');
-    v4GambarTpl();
-    v4Sync();
-    $$('.v4-ta').forEach(v4Grow);
+  function v4Tutup(p) {
+    db.list = db.list.filter(x => x !== p);
+    let L = v4Pasien();
+    if (!L.length) { newAreaPatient('cppt'); L = v4Pasien(); }
+    if (v4Penuh === p.id) v4Penuh = null;
+    if (!L.some(x => x.id === db.cur) || db.cur === p.id) v4Pilih(L[Math.min(v4Hal * V4_HAL, L.length - 1)]);
+    saveSoon(); v4Gambar(); toast(p.label + ' ditutup');
   }
-  // Dibuat sekali: tombol di judul kartu, daftar template, Plan, pembuka/penutup, bilah bawah
-  function v4Bangun() {
-    v4El = {};
-    const judul = { S: '#secS', O: '#secO', A: '#secA', P: '#secP' };
-    Object.keys(judul).forEach(k => {
-      const el = v4El[k] = {}, kids = [];
-      if (k !== 'A') {
-        el.tplb = h('button', { type: 'button', class: 'btn btn--sm', 'aria-expanded': 'false', 'aria-controls': 'v4Tpl' + k, 'data-fk': 'v4:tplb:' + k, onclick: () => { v4Tpl = v4Tpl === k ? null : k; v4GambarTpl(); } }, 'Template');
-        el.tpls = h('div', { class: 'v4-tpls', id: 'v4Tpl' + k, hidden: true });
-        kids.push(el.tplb);
-      }
-      kids.push(h('button', { type: 'button', class: 'btn btn--sm v4-cp', 'aria-label': 'Salin ' + V4_NAMA[k], title: 'Salin ' + V4_NAMA[k] + ' saja: polos, tanpa tanda bintang, untuk CPPT di EMR', onclick: () => { v4Sync(); const t = v4SekPolos(k); if (t) copyText(t, V4_NAMA[k]); else toast(V4_NAMA[k] + ' masih kosong'); } }, ico(SVG_COPY.replace('width="13" height="13"', 'width="17" height="17"'))));
-      $('.sec-h', $(judul[k])).insertAdjacentElement('afterend', h('div', { class: 'v4-hd v4-only' }, kids));
-    });
-    ['S', 'O'].forEach(k => { const b = $('#' + k.toLowerCase() + 'Body'); v4El[k].wadah = h('div', { class: 'v4-wadah', id: 'v4' + k }); b.parentNode.insertBefore(h('div', { class: 'v4-only' }, v4El[k].tpls, v4El[k].wadah), b); });
-    v4El.auto = h('div', { class: 'v4-auto v4-only hint', hidden: true });
-    $('#aIn').insertAdjacentElement('afterend', v4El.auto);
-    const pIn = $('#pIn'), pw = $('#pWrap');
-    v4Ingatan(pIn, 'P');
-    pw.insertBefore(h('div', { class: 'v4-only' }, v4El.P.tpls, h('label', { class: 'v4-bt', for: 'pIn' }, 'Terapi')), pIn);
-    const pl = v4El.plan = v4Kotak('plan', 'mis. Ro thoraks, EKG, cek DL', '2');
-    pw.appendChild(h('div', { class: 'v4-only v4-plan' }, h('label', { class: 'v4-bt', for: pl.ta.id }, 'Plan (rencana)'), pl.ta));
-    // Data pasien: satu baris ringkas, dibuka bila perlu
-    v4El.pts = h('span', { class: 'v4-pts' });
-    v4El.ptb = h('button', { type: 'button', class: 'v4-ptb v4-only', 'aria-controls': 'ptBody', 'aria-expanded': 'false', 'data-fk': 'v4:pt', onclick: () => { v4PtBuka = !v4PtBuka; refresh(); } }, h('span', { class: 'v4-ptt' }, 'Data pasien', h('span', { class: 'chev', 'aria-hidden': 'true' })), v4El.pts);
-    const hd = $('#secPt .pt-head'); hd.insertBefore(v4El.ptb, hd.firstChild);
-    const bk = v4El.buka = v4Kotak('buka', '', '3'), tt = v4El.tutup = v4Kotak('tutup', '', '1');
-    v4El.ptx = h('div', { class: 'v4-only' }, fold('V4:buka', 'Teks pembuka & penutup', [h('div', { class: 'v4-bh' }, h('label', { class: 'v4-bt', for: bk.ta.id }, 'Pembuka'), bk.ulang), bk.ta, bk.st, h('div', { class: 'v4-bh' }, h('label', { class: 'v4-bt', for: tt.ta.id }, 'Penutup'), tt.ulang), tt.ta, tt.st]));
-    $('#secPt').appendChild(v4El.ptx);
-    $('#v4Salin').addEventListener('click', copyAll);
-    $('#v4Soap').addEventListener('click', () => { if (!isV4()) return; v4Sync(); copyText(v4Soap(), 'SOAP').then(v4Ingat); });
-    $$('[data-lompat]').forEach(b => b.addEventListener('click', () => v4Lompat($('#sec' + b.getAttribute('data-lompat')))));
-    $('#v4Awas').addEventListener('click', () => { const f = v4Bentrok()[0]; if (!f) return; if (!v4B[f] && !v4PtBuka) { v4PtBuka = true; refresh(); } v4Lompat(v4B[f] ? v4B[f].el : v4El.ptx); });
+  function v4Tambah() {
+    if (db.list.length >= MAX_PAT) { toast('Maksimal ' + MAX_PAT + ' pasien'); return; }
+    const p = newAreaPatient('cppt');
+    v4Pilih(p); v4Penuh = null; v4Ren = p.id;
+    v4Hal = Math.floor((v4Pasien().length - 1) / V4_HAL);
+    saveSoon(); v4Gambar();
   }
-  function v4Lompat(el) { window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - v4Atas()), behavior: reduceMotion() ? 'auto' : 'smooth' }); }
-  // Sesudah menyalin: ingatkan bila ada klik yang belum masuk ke teks
-  function v4Ingat(ok) {
-    if (!ok || !isV4()) return;
-    const bt = v4Bentrok();
-    if (bt.length) toast('Tersalin, tapi ada klik yang belum masuk di ' + bt.map(v4Nm).join(', '), true);
+  // Gambar ulang halaman pasien ini (maksimal 3 catatan)
+  function v4Gambar() {
+    if (!db) return;
+    const L = v4Pasien(), n = Math.max(1, Math.ceil(L.length / V4_HAL));
+    v4Hal = Math.min(Math.max(0, v4Hal), n - 1);
+    const hal = L.slice(v4Hal * V4_HAL, v4Hal * V4_HAL + V4_HAL), box = $('#v4Papan'), gulir = {};
+    v4Pane.forEach(o => { clearTimeout(o.tT); gulir[o.id] = o.gulir.scrollTop; });
+    if (v4Penuh && !hal.some(p => p.id === v4Penuh)) v4Penuh = null;
+    box.textContent = '';
+    v4Pane = hal.map(v4PaneEl);
+    v4Pane.forEach(o => box.appendChild(o.el));
+    v4Susun();
+    v4Pane.forEach(o => { v4Isi(o); if (gulir[o.id]) o.gulir.scrollTop = gulir[o.id]; });
+    const nav = $('#v4Nav');
+    nav.textContent = '';
+    nav.hidden = n < 2;
+    if (n > 1) for (let i = 0; i < n; i++) nav.appendChild(h('button', { type: 'button', class: 'bbtn', 'aria-pressed': i === v4Hal ? 'true' : 'false', title: L.slice(i * V4_HAL, i * V4_HAL + V4_HAL).map(p => p.label).join(', '), 'aria-label': 'Halaman ' + (i + 1), onclick: () => { v4Hal = i; v4Penuh = null; v4Gambar(); } }, String(i + 1)));
   }
-  // Ruang, DPJP, raber: isian yang sama dengan v3
-  function v4Konsul() {
-    const e = state.emr;
-    const f = (k, label, ph, cls) => {
-      const id = 'v4' + cap(k), inp = h('input', { id: id, type: 'text', value: e[k], placeholder: ph, maxlength: '120', autocomplete: 'off', spellcheck: 'false', 'data-fk': 'emr:' + k });
-      inp.addEventListener('input', () => { e[k] = inp.value; changed(); });
-      if (k === 'ruang') inp.addEventListener('change', () => { emrIngatRuang(e.ruang); refresh(['V4:ruang']); });
-      return h('div', { class: 'f ' + cls }, h('div', { class: 'f-top' }, h('label', { class: 'f-lab', for: id }, label)), h('div', { class: 'f-box' }, inp));
+  function v4Susun() {
+    const n = v4Pane.length;
+    $('#v4Papan').setAttribute('data-n', v4Penuh ? '1' : String(n));
+    v4Pane.forEach(o => { o.el.hidden = !!v4Penuh && o.id !== v4Penuh; v4Kop(o); });
+    v4Ukur();
+  }
+  // Tinggi papan mengikuti layar yang terlihat. Papan ketik HP terbuka: hanya catatan yang sedang diketik yang tampil
+  function v4Ukur() {
+    if (area !== 'v4' || !v4Pane.length) return;
+    const vv = window.visualViewport, H = vv ? vv.height : window.innerHeight, off = vv ? vv.offsetTop : 0, bar = $('.bar').offsetHeight, box = $('#v4Papan');
+    const fok = v4Pane.filter(o => document.activeElement === o.ta)[0], ketik = !!fok && H < window.innerHeight * .78;
+    const top = Math.max(bar, off);
+    box.style.top = top + 'px';
+    box.style.height = Math.max(120, off + H - top) + 'px';
+    if (!v4Penuh) v4Pane.forEach(o => { o.el.hidden = ketik && o !== fok; });
+    box.setAttribute('data-n', v4Penuh || ketik ? '1' : String(v4Pane.length));
+    const w = box.clientWidth + ':' + box.getAttribute('data-n');
+    if (box._w !== w) { box._w = w; v4Pane.forEach(v4Tanda); }
+    if (ketik) v4KeKursor(fok);
+  }
+  // Baris yang sedang diketik selalu terlihat
+  function v4KeKursor(o) {
+    const i = o.ta.value.slice(0, o.ta.selectionStart).split('\n').length - 1, d = o.sorot.children[i], g = o.gulir;
+    if (!d) return;
+    if (d.offsetTop < g.scrollTop || d.offsetTop + d.offsetHeight > g.scrollTop + g.clientHeight - 8) g.scrollTop = Math.max(0, d.offsetTop - g.clientHeight * .4);
+  }
+  function v4Masuk() {
+    if (!db) return;
+    if (!db.lastCur) db.lastCur = { cppt: null, bbl: null };
+    let L = v4Pasien();
+    if (!L.length) { newAreaPatient('cppt'); L = v4Pasien(); }
+    const id = L.some(p => p.id === db.lastCur.cppt) ? db.lastCur.cppt : L[0].id;
+    v4Pilih(v4Dari(id));
+    v4Hal = Math.floor(L.findIndex(p => p.id === id) / V4_HAL); v4Penuh = null; v4Ren = null;
+    measureBar(); v4Gambar();
+  }
+  function v4Hapus() { v4Pane.forEach(o => { clearTimeout(o.tT); o.ta.value = ''; o.lama = ''; }); v4Pane = []; v4Aktif = null; v4Ren = null; v4Arm = null; v4Penuh = null; const b = $('#v4Papan'); if (b) b.textContent = ''; const n = $('#v4Nav'); if (n) n.textContent = ''; }
+
+  /* ---------- Popup template ---------- */
+  function v4PopTpl() {
+    if (!db) return;
+    let id = v4Pane.some(o => o.id === v4Aktif) ? v4Aktif : v4Pane[0] && v4Pane[0].id;
+    const ps = v4Pane.map(o => v4Dari(o.id)).filter(Boolean), body = h('div', { class: 'v4-pop' });
+    if (ps.length > 1) {
+      const pil = h('div', { class: 'chips' });
+      const gb = () => { pil.textContent = ''; put(pil, [h('span', { class: 'hint' }, 'Untuk')].concat(ps.map(p => chip({ l: p.label }, p.id === id, () => { id = p.id; gb(); }, 'v4:pop:' + p.id)))); };
+      gb(); body.appendChild(pil);
+    }
+    const pakai = (t, ganti) => {
+      const o = v4Pane.filter(x => x.id === id)[0], p = v4Dari(id);
+      if (!o || !p) return;
+      const isi = tplIsi(t.isi), ta = o.ta, n = Math.min(ta.selectionStart, ta.value.length), v = ta.value;
+      closeModal();
+      v4Pilih(p);
+      undoable(t.nama + (ganti ? ' dipakai di ' : ' disisipkan di ') + p.label, () => {
+        let nu = isi;
+        if (!ganti) { let i = v.indexOf('\n', n); if (i < 0) i = v.length; const a = v.slice(0, i); nu = a + (/(^|\n)[ \t]*$/.test(a) ? '' : '\n') + isi.replace(/\s+$/, '') + v.slice(i); }
+        v4Simpan(p, nu); editSeq++; saveSoon(); v4Isi(o);
+      });
     };
-    const ruang = () => {
-      const L = (settings.emrRuang || []).slice();
-      [0, 4, 1, 5, 6, 7].forEach(i => { if (!L.some(r => r.toLowerCase() === KONS_ASAL[i].toLowerCase())) L.push(KONS_ASAL[i]); });
-      return h('div', { class: 'chips v4-ruang' }, L.map(r => chip({ l: r }, clean(e.ruang).toLowerCase() === r.toLowerCase(), () => { e.ruang = r; const i = $('#v4Ruang'); if (i) i.value = r; refresh(['V4:ruang']); }, 'v4:ruang:' + slug(r), 'chip--sm')));
-    };
-    return [h('div', { class: 'v4-kons' }, f('ruang', 'Konsul dari ruang', 'mis. Melati', 'v4-f1')), blk('V4:ruang', ruang),
-      h('div', { class: 'v4-kons' }, f('dpjp', 'DPJP', 'mis. dr. Mawar, Sp.PD', ''), f('raber', 'Raber', 'bila ada', ''))];
-  }
-  // Masuk/keluar v4
-  function v4Susunan(on) {
-    if (!on) { v4Op = null; v4Tpl = null; $('#ptBody').hidden = false; ['S', 'O'].forEach(k => { v4El[k].wadah.textContent = ''; }); v4B = {}; }
-    $$('.sec-tog').forEach(b => { if (on) b.setAttribute('tabindex', '-1'); else b.removeAttribute('tabindex'); });   // di v4 kartu tidak dilipat
-    $('#v4Bar').hidden = !on;
-  }
-  function v4Bersih() {
-    v4D = null; v4Op = null; v4Tpl = null; v4PtBuka = false; v4Pos = {}; v4Fok = {}; v4B = {};
-    if (!v4El) return;
-    ['S', 'O'].forEach(k => { v4El[k].wadah.textContent = ''; });
-    ['S', 'O', 'P'].forEach(k => { v4El[k].tpls.textContent = ''; v4El[k].tpls.hidden = true; });
-    ['buka', 'tutup', 'plan'].forEach(f => { const el = v4El[f]; el.ta.value = ''; el.st.textContent = ''; el.st._sig = null; el.st.hidden = true; });
-    v4El.auto.textContent = ''; v4El.pts.textContent = ''; $('#v4Awas').textContent = '';
+    if (!tpls.list.length) body.appendChild(h('p', { class: 'hint' }, 'Belum ada template.'));
+    tpls.list.forEach(t => body.appendChild(h('div', { class: 'v4-tp' }, h('div', { class: 'v4-tp-n' }, h('b', null, t.nama), h('span', { class: 'hint' }, clean(t.isi).split('\n').map(clean).filter(Boolean).slice(0, 3).join(' · ').slice(0, 110))),
+      h('div', { class: 'v4-tp-b' }, h('button', { type: 'button', class: 'btn btn--sm', title: 'Masukkan di bawah posisi kursor terakhir', onclick: () => pakai(t, false) }, 'Sisipkan'), h('button', { type: 'button', class: 'btn btn--sm btn--hl', title: 'Mulai ulang catatan pasien ini dari template', onclick: () => pakai(t, true) }, 'Ganti isi')))));
+    body.appendChild(h('button', { type: 'button', class: 'lnk v4-atur', onclick: () => { closeModal(); enterArea('tpl'); } }, 'Ubah atau tambah template'));
+    openModal('Template', body, 'v4tpl');
   }
 
   /* ================= Menu Template ================= */
@@ -7756,7 +7522,7 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
   function tplCard(t) {
     const def = t.id === tpls.def, open = !!tplOpen[t.id], panjang = t.isi.split('\n').length > 6;
     const card = h('div', { class: 'tpl-card' + (def ? ' def' : '') + (open ? ' open' : '') });
-    card.appendChild(h('div', { class: 'tpl-ch' }, h('span', { class: 'tpl-nm' }, t.nama), def ? h('span', { class: 'tpl-pill' }, 'Bawaan CPPT v2') : null));
+    card.appendChild(h('div', { class: 'tpl-ch' }, h('span', { class: 'tpl-nm' }, t.nama), t.id === 't-v4' ? h('span', { class: 'tpl-pill' }, 'Bawaan CPPT v4') : null, def ? h('span', { class: 'tpl-pill' }, 'Bawaan CPPT v2') : null));
     card.appendChild(h('pre', { class: 'tpl-pre' }, t.isi));
     const armed = tplArm === t.id;
     const del = h('button', { type: 'button', class: 'btn btn--sm' + (armed ? ' armed' : ''), onclick: () => {
@@ -7951,7 +7717,7 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
     body.textContent = ''; body._mode = null; body._secs = null; body._items = null;
     $('#waBar')._sig = null;
     $('#aIn').value = ''; $('#pIn').value = '';
-    v4Bersih();
+    v4Hapus();
     $$('.allergy').forEach(el => { el.hidden = true; el.textContent = ''; });
   }
   // dec = isi hasil dekripsi (mode terenkripsi); tiap buka kunci form digambar ulang dari data itu.
@@ -8053,7 +7819,11 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
   $$('[data-go]').forEach(b => b.addEventListener('click', () => goArea(b.getAttribute('data-go'))));
   // CPPT dan Lain-lain di menu depan: buka/tutup daftar pilihannya
   $$('[data-sub]').forEach(b => b.addEventListener('click', () => { const box = $('#' + b.getAttribute('data-sub')), buka = box.hidden; box.hidden = !buka; b.setAttribute('aria-expanded', buka ? 'true' : 'false'); }));
-  v4Bangun();
+  $('#v4Tpl').addEventListener('click', v4PopTpl);
+  $('#v4Plus').addEventListener('click', v4Tambah);
+  ['resize', 'scroll'].forEach(ev => { if (window.visualViewport) window.visualViewport.addEventListener(ev, v4Ukur); });
+  window.addEventListener('resize', v4Ukur);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => v4Pane.forEach(v4Tanda));
   $('#v2Salin').addEventListener('click', v2CopyAll);
   $('#v2Soap').addEventListener('click', v2CopySoap);
   // Template diubah di jendela lain: muat ulang daftarnya
