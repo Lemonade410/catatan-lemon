@@ -7198,7 +7198,7 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
     const rp = A => A.map(l => v4Rapat(l)).join('\n');
     return rp(X) === rp(L) ? null : X;   // beda spasi saja tidak perlu ditawarkan
   }
-  // Riwayat poli: isi di bawah "tx:" dan "dx:" dirapikan jadi satu paragraf dipisah koma ("Dbd" / "Dhf" -> "DBD, DHF")
+  // Riwayat poli: "dx:" jadi satu paragraf dipisah koma ("Dbd" / "Dhf" -> "DBD, DHF"), "tx:" satu obat per baris diawali "- "
   const V4_RIWPOLI = /^\s*riw\.?\s*poli\b/i, V4_TXDX = /^\s*(tx|dx)\s*:\s*$/i;
   const V4_DXKAP = new Set(('DM T1DM T2DM DMT1 DMT2 DM1 DM2 GDM HT HHD CHF ADHF CAD PJK SKA ACS UAP APS STEMI NSTEMI NSTEACS OMI AF SVT VT VF AVB TAVB LBBB RBBB PVC PAC VES SVES LVH RVH RHD PJB PJR ASD VSD PDA PFO TOF MR MS TR AR MVP PH PAH DVT PE PAD PAOD CVI '
     + 'CVA CVD TIA SNH ICH SAH SDH EDH SE GBS BPPV TTH HNP LBP CTS CKB CKR CKS COB CP ADHD GDD CKD PGK GGK AKI GGA ESRD GNA GNAPS SN ISK BSK BPH HD DHF DBD DF DSS DHD KDS KDK TB TBC MDR OAT HIV AIDS ODHA ARV B20 IMS HBV HCV COVID ISPA CAP HAP VAP PPOK COPD SOPT ARDS ILD BP '
@@ -7209,23 +7209,23 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
     return (v4Teriak(s) ? v4Kecil(s) : s).replace(/[A-Za-z][A-Za-z0-9]*/g, (w, i, x) => (!/[0-9]/.test(x.charAt(i - 1)) && V4_DXKAP.has(w.toUpperCase()) ? w.toUpperCase() : w))
       .replace(/\b(gr|grade|stage|st|tipe|type|nyha|killip|derajat)(\.?\s*)(i{1,3}|iv|v)\b/gi, (m, a, b, c) => (/^(?:nyha)$/i.test(a) ? a.toUpperCase() : a) + b + c.toUpperCase());
   }
-  // Obat: huruf kecil, tanpa "signa" dan jumlah obat "(30.00 TAB)". Isi kurung lain dan kurung sesudah aturan pakai tetap, mis. "(malam)"
+  // Obat: huruf kecil, tanpa "signa" dan jumlah obat "(30.00 TAB)". Isi kurung lain tetap, mis. "(malam)", juga "3 x sehari (1 tab)"
   function v4Tx(l) {
     const s = poliLow(l).replace(/^(?:[-•*·]+|\d+[.)](?!\d))\s*/, '')
-      .replace(/\(\s*\d+(?:[.,]\d+)?\s*(?:(?:(?:tab|tb|kap|cap|btl|botol|fls|flc|amp|vial|tube|pcs|strip|sach|pen|supp?|syr|bks|box|kolf|patch)[a-z]*|ml|gr?|gram)\.?\s*)?\)/g, (m, i, x) => (/\bsigna\b|\d\s*(?:dd|x)/.test(x.slice(0, i)) ? m : ' '))
+      .replace(/\(\s*\d+(?:[.,]\d+)?\s*(?:(?:(?:tab|tb|kap|cap|btl|botol|fls|flc|amp|vial|tube|pcs|strip|sach|pen|supp?|syr|bks|box|kolf|patch)[a-z]*|ml|gr?|gram)\.?\s*)?\)/g, (m, i, x) => (/(?:\bsigna\s*:?|\d\s*(?:dd|x)(?:\s*(?:se|per\s*|\/\s*)?hari)?)\s*$/.test(x.slice(0, i)) ? m : ' '))
       .replace(/\bsigna\b\s*:?/g, ' ').replace(/\s+([,;])/g, '$1').replace(/\s+/g, ' ').replace(/^[\s,;]+|[\s,;]+$/g, '');
     return /[a-z0-9]/.test(s) ? s.replace(POLI_UP, m => m.toUpperCase()) : '';
   }
+  const V4_PAKAI = /^\s*(?:signa\b|(?:s\.?\s*)?\d+\s*(?:dd|x)\s*(?:\d|(?:se)?hari\b))/i;   // aturan pakai di baris sendiri: ikut obat di atasnya
   function v4RapPoli(L, k) {
-    const X = [];
+    const X = [], rata = A => A.map(l => v4Rapat(l).replace(/[\s,;.]+$/, '')).filter(l => /[a-z0-9]/i.test(l)).join('\n');
     L.forEach(l => {
       const s = k === 'tx' ? v4Tx(l) : v4Dx(l);
       if (!s) return;
-      // aturan pakai di baris sendiri ikut obat di atasnya
-      if (k === 'tx' && X.length && /^\s*(?:signa\b|(?:s\.?\s*)?\d+\s*(?:dd|x)\s*\d)/i.test(l)) X[X.length - 1] += ' ' + s; else X.push(s);
+      if (k === 'tx' && X.length && V4_PAKAI.test(l)) X[X.length - 1] += ' ' + s; else X.push(k === 'tx' ? '- ' + s : s);
     });
-    const t = X.join(', ');
-    return t && !(L.length === 1 && v4Rapat(L[0]).replace(/[\s,;.]+$/, '') === t.replace(/\.+$/, '')) ? [t] : null;
+    const R = k === 'tx' ? X : X.length ? [X.join(', ')] : [];
+    return R.length && (rata(R) !== rata(L) || (k === 'tx' && L.some(l => !l.trim()))) ? R : null;
   }
   // Isi tx:/dx: di riwayat poli (n = nomor baris yang sudah diurus di sini, termasuk judulnya)
   function v4PoliBagian(B) {
@@ -7240,7 +7240,12 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
       let a = i + 1, z = a;
       while (z < B.length && !jdl(z)) z++;
       // sampai tx:/dx: berikutnya; tanpa itu hanya sampai baris kosong pertama
-      if (z >= B.length || !V4_TXDX.test(B[z].l)) { z = a; while (z < B.length && B[z].l.trim() && !jdl(z)) z++; }
+      if (z >= B.length || !V4_TXDX.test(B[z].l)) {
+        const ujung = q => { while (q < B.length && B[q].l.trim() && !jdl(q)) q++; return q; };
+        z = ujung(a);
+        // tempelan resep kadang berselang baris kosong: baris sesudahnya yang jelas resep tetap ikut
+        while (m[1].toLowerCase() === 'tx' && z > a && z + 1 < B.length && !B[z].l.trim() && V4_OBAT.test(B[z + 1].l)) z = ujung(z + 1);
+      }
       while (a < z && !B[a].l.trim()) a++;
       while (z > a && !B[z - 1].l.trim()) z--;
       if (a >= z) return;
@@ -7330,15 +7335,15 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
   function v4Isi(o) { const p = v4Dari(o.id); if (!p) return; const t = v4Teks(p); if (o.ta.value !== t) o.ta.value = t; o.lama = t; v4Lukis(o); v4Tanda(o); }
   // Pasien yang sedang dipegang = pasien aktif, supaya v1 dan v3 membuka pasien yang sama
   function v4Pilih(p) { v4Aktif = p.id; if (v4IsMaya(p)) return; db.cur = p.id; db.lastCur.cppt = p.id; state = p.st; }
-  // Ketik "riw. poli" lalu Enter: langsung jadi kerangka riwayat poli, kursor di bawah "tx:"
-  const V4_KPOLI = ['riw. poli dr. -\ntx:\n', '\ndx:\n'];
+  // Ketik "riw. poli" lalu Enter: langsung jadi kerangka riwayat poli, kursor di bawah "dx:"
+  const V4_KPOLI = ['riw. poli dr. -\ndx:\n', '\ntx:\n'];
   function v4Kerangka(o, e) {
     const ta = o.ta, t = ta.value, n = ta.selectionStart, jen = (e && e.inputType) || '';
     if (!e || e.isComposing || n !== ta.selectionEnd || t.charAt(n - 1) !== '\n' || /^history|^delete/.test(jen)) return false;
     if (!/^insert(?:LineBreak|Paragraph)$/.test(jen) && t.slice(0, n - 1) + t.slice(n) !== o.lama) return false;
     const a = t.lastIndexOf('\n', n - 2) + 1, sisa = t.slice(n);
     if (!/^\s*riw\.?\s*poli\s*$/i.test(t.slice(a, n - 1))) return false;
-    // baris sesudahnya tetap terpisah satu baris kosong, supaya tidak ikut dianggap dx
+    // baris sesudahnya tetap terpisah satu baris kosong, supaya tidak ikut dianggap tx
     const isi = V4_KPOLI.join('') + (/^[ \t]*(?:\n[ \t]*(?:\n|$)|$)/.test(sisa) ? '' : /^[ \t]*\n/.test(sisa) ? '\n' : '\n\n'), k = a + V4_KPOLI[0].length;
     o.lama = t.slice(0, a) + isi + sisa;
     ta.setSelectionRange(a, n);
