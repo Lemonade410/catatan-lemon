@@ -7155,7 +7155,7 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
   const V4_OBAT = /\bsigna\b|\(\s*\d+(?:[.,]\d+)?\s*(?:tab|tb|kap|caps?|cap|btl|botol|fls|flc|amp|vial|tube|pcs|strip|sach|pen|supp?|syr|bks|ml|gr?)[a-z]*\.?\s*\)/i;
   // Huruf besar semua jadi huruf kecil, singkatan tetap (HHD, CKD, NSTEMI, NYHA III)
   const V4_SINGKAT = new Set('STEMI NSTEMI NSTEACS HFREF HFPEF HFMREF HBSAG COVID SIRSS CHADS ACEI PTSD ARDSS LBBBB'.split(' '));
-  const V4_KATA = new Set('POLI HARI JAM KALI OBAT DADA PERUT ULU HATI PARU OTAK USUS KULIT LAMA BARU ADA BELUM SUDAH RAWAT JALAN WITH AND OR OF TO THE DUE NOT TYPE TIPE HEART LEFT RIGHT SIDE OLD NEW POST PRO KIRI ACID UREA MILD BACK PAIN LOW HIGH SKIN EYE EAR KNEE FOOT HAND NECK DAN PADA YANG DARI ATAU TANPA LUKA SUSP NYERI DEMAM BATUK BURN WITHOUT OTHER FROM FOR BY IN ON AT AS IS DI KE GAGAL GULA BATU SAKIT MATA GIGI KAKI RUAM GOUT CYST ULCER ACNE SCAR FREE NON STAGE GRADE DERAJAT RASH MASS'.split(' '));
+  const V4_KATA = new Set('POLI HARI JAM KALI OBAT DADA PERUT ULU HATI PARU OTAK USUS KULIT LAMA BARU ADA BELUM SUDAH RAWAT JALAN WITH AND OR OF TO THE DUE NOT TYPE TIPE HEART LEFT RIGHT SIDE OLD NEW POST PRO KIRI ACID UREA MILD BACK PAIN LOW HIGH SKIN EYE EAR KNEE FOOT HAND NECK DAN PADA YANG DARI ATAU TANPA LUKA SUSP NYERI DEMAM BATUK BURN WITHOUT OTHER FROM FOR BY IN ON AT AS IS DI KE GAGAL GULA BATU SAKIT MATA GIGI KAKI RUAM GOUT CYST ULCER ACNE SCAR FREE NON STAGE GRADE DERAJAT RASH MASS AKUT ASMA'.split(' '));
   const v4KataKecil = w => {
     if (!/^[A-Z][A-Z'’-]*$/.test(w)) return w;
     if (V4_SINGKAT.has(w) || /^[IVX]+$/.test(w)) return w;
@@ -7198,6 +7198,57 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
     const rp = A => A.map(l => v4Rapat(l)).join('\n');
     return rp(X) === rp(L) ? null : X;   // beda spasi saja tidak perlu ditawarkan
   }
+  // Riwayat poli: isi di bawah "tx:" dan "dx:" dirapikan jadi satu paragraf dipisah koma ("Dbd" / "Dhf" -> "DBD, DHF")
+  const V4_RIWPOLI = /^\s*riw\.?\s*poli\b/i, V4_TXDX = /^\s*(tx|dx)\s*:\s*$/i;
+  const V4_DXKAP = new Set(('DM T1DM T2DM DMT1 DMT2 DM1 DM2 GDM HT HHD CHF ADHF CAD PJK SKA ACS UAP APS STEMI NSTEMI NSTEACS OMI AF SVT VT VF AVB TAVB LBBB RBBB PVC PAC VES SVES LVH RVH RHD PJB PJR ASD VSD PDA PFO TOF MR MS TR AR MVP PH PAH DVT PE PAD PAOD CVI '
+    + 'CVA CVD TIA SNH ICH SAH SDH EDH SE GBS BPPV TTH HNP LBP CTS CKB CKR CKS COB CP ADHD GDD CKD PGK GGK AKI GGA ESRD GNA GNAPS SN ISK BSK BPH HD DHF DBD DF DSS DHD KDS KDK TB TBC MDR OAT HIV AIDS ODHA ARV B20 IMS HBV HCV COVID ISPA CAP HAP VAP PPOK COPD SOPT ARDS ILD BP '
+    + 'GE GEA GED GERD PUD DU SH HCC NAFLD NASH IBS IBD UC HIL HID KAD DKA HHS ITP DIC AIHA ADB IDA AML CML CLL NHL MDS SLE RA OA OMA OMSK OMSA HZ DKI LAD FAM KLL VL KEP BBLR BBLSR NKB SMK RDS TTN HMD NEC PEB KPD PPI IUFD IUGR HEG KET HPP BSC SC CPD PCOS MDD GAD PTSD CTEV DDH').split(' '));
+  // Diagnosis: singkatan jadi huruf besar, HURUF BESAR SEMUA yang bukan singkatan jadi huruf kecil, selain itu ditulis apa adanya
+  function v4Dx(l) {
+    const s = v4Rapat(l).replace(/^(?:[-•*·]+|\d+[.)](?!\d))\s*/, '').replace(/[\s,;.]+$/, '');
+    return (v4Teriak(s) ? v4Kecil(s) : s).replace(/[A-Za-z][A-Za-z0-9]*/g, (w, i, x) => (!/[0-9]/.test(x.charAt(i - 1)) && V4_DXKAP.has(w.toUpperCase()) ? w.toUpperCase() : w))
+      .replace(/\b(gr|grade|stage|st|tipe|type|nyha|killip|derajat)(\.?\s*)(i{1,3}|iv|v)\b/gi, (m, a, b, c) => (/^(?:nyha)$/i.test(a) ? a.toUpperCase() : a) + b + c.toUpperCase());
+  }
+  // Obat: huruf kecil, tanpa "signa" dan jumlah obat "(30.00 TAB)". Isi kurung lain dan kurung sesudah aturan pakai tetap, mis. "(malam)"
+  function v4Tx(l) {
+    const s = poliLow(l).replace(/^(?:[-•*·]+|\d+[.)](?!\d))\s*/, '')
+      .replace(/\(\s*\d+(?:[.,]\d+)?\s*(?:(?:(?:tab|tb|kap|cap|btl|botol|fls|flc|amp|vial|tube|pcs|strip|sach|pen|supp?|syr|bks|box|kolf|patch)[a-z]*|ml|gr?|gram)\.?\s*)?\)/g, (m, i, x) => (/\bsigna\b|\d\s*(?:dd|x)/.test(x.slice(0, i)) ? m : ' '))
+      .replace(/\bsigna\b\s*:?/g, ' ').replace(/\s+([,;])/g, '$1').replace(/\s+/g, ' ').replace(/^[\s,;]+|[\s,;]+$/g, '');
+    return /[a-z0-9]/.test(s) ? s.replace(POLI_UP, m => m.toUpperCase()) : '';
+  }
+  function v4RapPoli(L, k) {
+    const X = [];
+    L.forEach(l => {
+      const s = k === 'tx' ? v4Tx(l) : v4Dx(l);
+      if (!s) return;
+      // aturan pakai di baris sendiri ikut obat di atasnya
+      if (k === 'tx' && X.length && /^\s*(?:signa\b|(?:s\.?\s*)?\d+\s*(?:dd|x)\s*\d)/i.test(l)) X[X.length - 1] += ' ' + s; else X.push(s);
+    });
+    const t = X.join(', ');
+    return t && !(L.length === 1 && v4Rapat(L[0]).replace(/[\s,;.]+$/, '') === t.replace(/\.+$/, '')) ? [t] : null;
+  }
+  // Isi tx:/dx: di riwayat poli (n = nomor baris yang sudah diurus di sini, termasuk judulnya)
+  function v4PoliBagian(B) {
+    const n = new Set(), isi = [], jdl = i => !!B[i].j && !V4_OBAT.test(B[i].l);
+    let poli = false;
+    B.forEach((x, i) => {
+      if (!x.j || n.has(i)) return;
+      const m = V4_TXDX.exec(x.l);
+      if (!m) { poli = V4_RIWPOLI.test(x.l); if (poli) n.add(i); return; }
+      if (!poli) return;
+      n.add(i);
+      let a = i + 1, z = a;
+      while (z < B.length && !jdl(z)) z++;
+      // sampai tx:/dx: berikutnya; tanpa itu hanya sampai baris kosong pertama
+      if (z >= B.length || !V4_TXDX.test(B[z].l)) { z = a; while (z < B.length && B[z].l.trim() && !jdl(z)) z++; }
+      while (a < z && !B[a].l.trim()) a++;
+      while (z > a && !B[z - 1].l.trim()) z--;
+      if (a >= z) return;
+      for (let q = a; q < z; q++) n.add(q);
+      isi.push({ a: a, z: z, k: m[1].toLowerCase() });
+    });
+    return { n: n, isi: isi };
+  }
   // {jenis, L} bila bagian ini bisa dirapikan, null bila sudah rapi
   function v4Rapikan(L, sek, raw, adaJudul) {
     const jenis = [], asal = L.join('\n');
@@ -7215,11 +7266,12 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
   // Semua bagian yang bisa dirapikan: a..z = nomor baris isinya (judul di atasnya tidak ikut)
   function v4Saran(p, t) {
     return v4Konteks(t, () => {
-      const B = v4Baris(t), out = [];
+      const B = v4Baris(t), out = [], P = v4PoliBagian(B);
+      P.isi.forEach(x => { const r = v4RapPoli(B.slice(x.a, x.z).map(y => y.l), x.k); if (r) out.push({ a: x.a, z: x.z, jenis: x.k === 'tx' ? 'obat' : 'diagnosis', L: r }); });
       for (let i = 0; i < B.length;) {
-        if (!B[i].l.trim()) { i++; continue; }
+        if (!B[i].l.trim() || P.n.has(i)) { i++; continue; }
         let j = i;
-        while (j < B.length && B[j].l.trim()) j++;
+        while (j < B.length && B[j].l.trim() && !P.n.has(j)) j++;
         let a = i;
         while (a < j && B[a].j) a++;
         if (a < j) { const r = v4Rapikan(B.slice(a, j).map(x => x.l), B[a].s, p.st.v4.raw, a > 0 && B[a - 1].j === 'k'); if (r) out.push({ a: a, z: j, jenis: r.jenis, L: r.L }); }
@@ -7278,9 +7330,28 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
   function v4Isi(o) { const p = v4Dari(o.id); if (!p) return; const t = v4Teks(p); if (o.ta.value !== t) o.ta.value = t; o.lama = t; v4Lukis(o); v4Tanda(o); }
   // Pasien yang sedang dipegang = pasien aktif, supaya v1 dan v3 membuka pasien yang sama
   function v4Pilih(p) { v4Aktif = p.id; if (v4IsMaya(p)) return; db.cur = p.id; db.lastCur.cppt = p.id; state = p.st; }
+  // Ketik "riw. poli" lalu Enter: langsung jadi kerangka riwayat poli, kursor di bawah "tx:"
+  const V4_KPOLI = ['riw. poli dr. -\ntx:\n', '\ndx:\n'];
+  function v4Kerangka(o, e) {
+    const ta = o.ta, t = ta.value, n = ta.selectionStart, jen = (e && e.inputType) || '';
+    if (!e || e.isComposing || n !== ta.selectionEnd || t.charAt(n - 1) !== '\n' || /^history|^delete/.test(jen)) return false;
+    if (!/^insert(?:LineBreak|Paragraph)$/.test(jen) && t.slice(0, n - 1) + t.slice(n) !== o.lama) return false;
+    const a = t.lastIndexOf('\n', n - 2) + 1, sisa = t.slice(n);
+    if (!/^\s*riw\.?\s*poli\s*$/i.test(t.slice(a, n - 1))) return false;
+    // baris sesudahnya tetap terpisah satu baris kosong, supaya tidak ikut dianggap dx
+    const isi = V4_KPOLI.join('') + (/^[ \t]*(?:\n[ \t]*(?:\n|$)|$)/.test(sisa) ? '' : /^[ \t]*\n/.test(sisa) ? '\n' : '\n\n'), k = a + V4_KPOLI[0].length;
+    o.lama = t.slice(0, a) + isi + sisa;
+    ta.setSelectionRange(a, n);
+    let ok = false;
+    try { ok = document.execCommand('insertText', false, isi); } catch (err) { ok = false; }   // lewat sini supaya Ctrl+Z tetap jalan
+    if (!ok || ta.value !== o.lama) { ta.value = o.lama; v4Ubah(o, null); }
+    ta.setSelectionRange(k, k);
+    v4KeKursor(o);
+    return true;
+  }
   function v4Ubah(o, e) {
     const p = v4Dari(o.id);
-    if (!p) return;
+    if (!p || v4Kerangka(o, e)) return;
     const ta = o.ta, lama = o.lama;
     let t = ta.value;
     // Papan ketik HP kadang menempel tanpa peristiwa "paste": tempelan dikenali dari selisihnya, lalu dibersihkan
