@@ -939,6 +939,7 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
       <button type="button" class="home-btn home-btn--sub home-btn--v4" data-go="v4"><span class="hb-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12v17H6z"/><path d="M9 8h6M9 12h6M9 16h3.5"/></svg></span><span><span class="hb-t">CPPT notepad (v4)</span><span class="hb-s">Teks biasa; di komputer 3 pasien selayar</span></span><span class="hb-go" aria-hidden="true">›</span></button>
     </div>
     <button type="button" class="home-btn home-btn--bbl" data-go="bbl"><span class="hb-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M6 21v-2a6 6 0 0 1 12 0v2"/><path d="M10.5 8h.01M13.5 8h.01"/></svg></span><span><span class="hb-t">Lapor bayi</span><span class="hb-s">Bayi baru lahir untuk DPJP</span></span><span class="hb-go" aria-hidden="true">›</span></button>
+    <button type="button" class="home-btn home-btn--edu" data-go="edu"><span class="hb-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg></span><span><span class="hb-t">Edukasi</span><span class="hb-s">Pilih materi, tunjukkan QR ke pasien</span></span><span class="hb-go" aria-hidden="true">›</span></button>
     <button type="button" class="home-btn home-btn--lain" id="homeLain" data-sub="homeLainBox" aria-expanded="false" aria-controls="homeLainBox"><span class="hb-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/></svg></span><span><span class="hb-t">Lain-lain</span><span class="hb-s">Template, hasil lab, riwayat poli, alat (skor, eGFR, cairan, status gizi)</span></span><span class="hb-go hb-chev" aria-hidden="true">›</span></button>
     <div class="home-sub" id="homeLainBox" hidden>
       <button type="button" class="home-btn home-btn--sub home-btn--tpl" data-go="tpl"><span class="hb-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg></span><span><span class="hb-t">Template</span><span class="hb-s">Simpan template chat, PF, dan lainnya</span></span><span class="hb-go" aria-hidden="true">›</span></button>
@@ -2656,7 +2657,7 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
     const list = fav[kind];
     const head = h('div', { class: 'fav-head' }, h('span', { class: 'mini-lab' }, FAV_NAMA[kind]),
       h('button', { type: 'button', class: 'lnk', 'data-fk': 'fav:atur:' + kind, 'aria-expanded': favEdit[kind] ? 'true' : 'false', onclick: () => { favEdit[kind] = !favEdit[kind]; renderFav(kind); } }, favEdit[kind] ? 'Selesai' : 'Atur…'),
-      null);
+      kind === 'a' ? h('button', { type: 'button', class: 'btn btn--sm fav-edu', 'data-fk': 'go:edu', title: 'Buka Edukasi; materi dicentang dari diagnosis kerja', onclick: () => enterArea('edu') }, 'QR edukasi ›') : null);
     box.appendChild(head);
     if (favEdit[kind]) {
       const ta = h('textarea', { class: 'in fav-ta', rows: '5', placeholder: FAV_CONTOH[kind], 'aria-label': FAV_NAMA[kind] + ', satu per baris', 'data-fk': 'fav:ta:' + kind });
@@ -7743,13 +7744,50 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
     if (kurang.length) box.appendChild(h('button', { type: 'button', class: 'btn btn--sm', 'data-fk': 'edu:saran', onclick: () => { kurang.forEach(id => eduPilih.push(id)); eduSync(); eduSaranSync(); } }, 'Centang saran (' + kurang.length + ')'));
     else box.appendChild(h('span', { class: 'hint' }, 'Sudah tercentang. Tambah atau kurangi sesuai kebutuhan.'));
   }
+  // Materi dibaca dari Google Doc "Edukasi Pasien dan Keluarga" hanya saat Edukasi dibuka (edukasi/sumber.js),
+  // jadi pembukaan aplikasi dan CPPT tidak ikut menunggu.
+  let eduMuat = null, eduInfo = null;
+  const muatSkrip = src => new Promise((ok, no) => {
+    if (document.querySelector('script[data-edu-src="' + src + '"]')) { ok(); return; }
+    const s = document.createElement('script'); s.src = src; s.async = true; s.setAttribute('data-edu-src', src);
+    s.onload = () => ok(); s.onerror = () => { s.remove(); no(new Error('file ' + src + ' tidak terbaca')); };
+    document.head.appendChild(s);
+  });
+  function eduMuatMateri(paksa) {
+    if (eduMuat && !paksa) return eduMuat;
+    eduMuat = (async () => {
+      muatSkrip('edukasi/lib/qrcode.js').catch(() => { /* QR tidak wajib; link tetap bisa disalin */ });
+      await muatSkrip('edukasi/sumber.js');
+      const r = await window.EduSumber.muat(paksa);
+      window.MATERI = r.materi; eduTopik = null; eduInfo = r;
+      return r;
+    })();
+    eduMuat.catch(() => { eduMuat = null; });
+    return eduMuat;
+  }
+  function eduTglJam(t) {
+    try { return new Date(t).toLocaleString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; }
+  }
   function renderEdu() {
     const box = $('#eduList');
     if (box._done) { eduSaranSync(); eduSync(); return; }
+    if (!window.MATERI) {
+      box.textContent = '';
+      box.appendChild(h('p', { class: 'edu-empty', role: 'status' }, 'Memuat materi dari Google Doc…'));
+      eduMuatMateri().then(() => { if (area === 'edu') renderEdu(); }, err => {
+        if (area !== 'edu') return;
+        box.textContent = '';
+        box.appendChild(h('p', { class: 'edu-empty', role: 'alert' }, 'Materi edukasi belum bisa dimuat dari Google Doc (' + ((err && err.message) || 'tidak terbaca') + '). Periksa internet, lalu coba lagi.'));
+        box.appendChild(h('button', { type: 'button', class: 'btn btn--sm', 'data-fk': 'edu:ulang', onclick: () => { eduMuat = null; renderEdu(); } }, 'Coba lagi'));
+      });
+      return;
+    }
     const T = eduBaca();
-    if (!T.length) { box.textContent = ''; box.appendChild(h('p', { class: 'edu-empty' }, 'Materi belum terbaca. Pastikan folder edukasi ikut terunggah, lalu buka ulang aplikasi.')); return; }
+    if (!T.length) { box.textContent = ''; box.appendChild(h('p', { class: 'edu-empty' }, 'Doc edukasi terbaca, tapi belum ada topik yang lengkap (judul "Bidang: Judul" dan baris Kode topik).')); return; }
+    box.textContent = '';
     box._done = true;
-    const urut = ['penyakit', 'tindakan'];
+    if (eduInfo && eduInfo.dari === 'simpanan') box.appendChild(h('p', { class: 'edu-empty', role: 'note' }, 'Google Doc sedang tidak terbaca, jadi yang tampil salinan terakhir (' + eduTglJam(eduInfo.waktu) + ').'));
+    const urut = ['anak', 'penyakit', 'tindakan'];
     const kats = [...new Set([...urut, ...T.map(t => t.kat)])].filter(k => T.some(t => t.kat === k));
     kats.forEach(k => {
       const daftar = T.filter(t => t.kat === k).sort((a, b) => a.judul.localeCompare(b.judul, 'id'));
@@ -7757,7 +7795,7 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
       daftar.forEach(t => {
         const tags = [];
         if (t.untuk === 'keluarga') tags.push(h('span', null, 'Untuk keluarga'));
-        if (t.draf) tags.push(h('span', { class: 'draf' }, 'Draf'));
+        if (t.draf) tags.push(h('span', { class: 'draf' }, 'Belum dikurasi'));
         const b = h('button', { type: 'button', class: 'edu-opt', 'aria-pressed': 'false', 'data-edu': t.id },
           h('span', { class: 'edu-box' }, ico(SVG_CENTANG)), h('span', { class: 'edu-t' }, t.judul),
           t.ringkas ? h('span', { class: 'edu-r' }, t.ringkas) : null, tags.length ? h('span', { class: 'edu-tags' }, ...tags) : null);
