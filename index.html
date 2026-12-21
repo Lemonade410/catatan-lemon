@@ -150,33 +150,32 @@ h1,h2,h3,p{margin:0}
 /* ===== CPPT v2 (edit langsung di teks chat) & Template ===== */
 .v2,.tpl{max-width:980px;margin:0 auto;padding-block:16px 130px;padding-inline:var(--gutter)}
 .tpl{padding-bottom:60px}
-/* ===== Tugas jaga belum selesai ===== */
-.tugas{max-width:980px;margin:0 auto;padding-block:16px 60px;padding-inline:var(--gutter)}
-.tg-new{display:grid;gap:8px;margin-top:14px;padding:12px;border:1.5px solid var(--pk-edge);border-radius:12px;background:var(--pk-soft)}
-.tg-new h3{font-size:15px;font-weight:800}
-.tg-row{display:flex;flex-wrap:wrap;gap:8px}
-.tg-row .in{flex:1 1 200px}
-.tugas textarea.in{display:block;min-height:46px;resize:vertical;font:15px/1.45 var(--f-ui)}
-.tg-new .btn{justify-self:start}
-.tg-grup{margin-top:20px}
-.tg-grup h3{display:flex;align-items:center;gap:8px;margin-bottom:2px;font-size:12.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
-.tg-grup h3 span{padding:0 8px;border-radius:999px;background:var(--hl);color:var(--hl-ink);letter-spacing:0}
-.tg-grup--done h3 span{background:var(--pk-soft);color:var(--ink);box-shadow:inset 0 0 0 1px var(--pk-edge)}
-.tg-card{margin-top:8px;border:1.5px solid var(--hl-edge);border-radius:12px;background:var(--surface);overflow:hidden}
-.tg-card.done{border-color:var(--pk-edge)}
-.tg-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:6px 12px;background:var(--hl-tint)}
-.tg-card.done .tg-top{background:var(--pk-soft)}
-.tg-cek{display:inline-flex;align-items:center;gap:8px;min-height:40px;font-size:14px;font-weight:800;cursor:pointer;user-select:none}
-.tg-cek input{width:22px;height:22px;margin:0;accent-color:var(--ink);cursor:pointer}
-.tg-bed{flex:1 1 150px;font-weight:800;background:var(--surface)}
-.tg-jam{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--ink-2)}
-.tg-jam .in{width:auto;background:var(--surface)}
-.tg-body{display:grid;gap:8px;padding:10px 12px 12px}
-.tg-f{display:grid;gap:3px}
-.tg-f>span{font-size:12px;font-weight:700;color:var(--muted)}
-.tg-acts{display:flex;justify-content:flex-end}
-.tg-acts .armed{background:var(--hl);border-color:var(--hl-edge)}
-.tg-empty{margin-top:8px;color:var(--muted)}
+/* ===== Tugas jaga belum selesai (model chat) ===== */
+.tugas{max-width:760px;margin:0 auto;padding-block:12px 0;padding-inline:var(--gutter);min-height:calc(100dvh - var(--bar-h));display:flex;flex-direction:column}
+#tugasBody{flex:1;display:flex;flex-direction:column}
+.tg-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.tg-head h2{font-size:17px;font-weight:800}
+.tg-head p{font-size:12.5px;color:var(--muted)}
+.tg-list{flex:1;display:flex;flex-direction:column;gap:6px;padding-block:10px}
+.tg-empty{margin:auto 0;padding:24px 0;text-align:center;font-size:13px;color:var(--muted)}
+.tg-msg{display:flex;align-items:flex-start;gap:8px;max-width:92%;align-self:flex-end;padding:6px 8px 5px 6px;border:1px solid var(--hl-edge);border-radius:12px 12px 3px 12px;background:var(--hl-tint)}
+.tg-msg.done{border-color:var(--rule);background:var(--surface);opacity:.75}
+.tg-cek{flex:none;width:24px;height:24px;display:grid;place-items:center;margin-top:1px;padding:0;border:1.5px solid var(--ink-2);border-radius:50%;background:var(--surface);color:var(--pk-ink)}
+.tg-cek svg{visibility:hidden}
+.tg-msg.done .tg-cek{border-color:var(--pk-edge);background:var(--pk)}
+.tg-msg.done .tg-cek svg{visibility:visible}
+.tg-isi{min-width:0;flex:1;font-size:14px;line-height:1.4;white-space:pre-wrap;word-break:break-word;color:var(--ink);cursor:text}
+.tg-msg.done .tg-isi{text-decoration:line-through;text-decoration-color:var(--muted)}
+.tg-ed{width:100%;min-height:22px;padding:2px 4px;border:0;border-radius:6px;background:var(--surface);color:var(--ink);font:14px/1.4 var(--f-ui);resize:none;overflow:hidden}
+.tg-ed:focus{outline:2px solid var(--hl-edge)}
+.tg-meta{flex:none;align-self:flex-end;display:flex;align-items:center;gap:2px;font-size:11px;color:var(--muted);white-space:nowrap}
+.tg-x{width:24px;height:24px;display:grid;place-items:center;padding:0;border:0;border-radius:6px;background:transparent;color:var(--muted);font-size:15px;line-height:1}
+.tg-x:hover{color:var(--ink);background:var(--field)}
+.tg-x.armed{width:auto;padding:0 6px;background:var(--hl);color:var(--hl-ink);font-size:11.5px;font-weight:800}
+.tg-tulis{position:sticky;bottom:0;display:flex;align-items:flex-end;gap:8px;margin-inline:calc(var(--gutter) * -1);padding:8px var(--gutter) calc(8px + env(safe-area-inset-bottom,0px));background:var(--ground);border-top:1px solid var(--rule)}
+.tg-tulis textarea{flex:1;min-height:40px;max-height:140px;padding:9px 12px;border:1.5px solid var(--pk-edge);border-radius:20px;background:var(--surface);color:var(--ink);font:14px/1.4 var(--f-ui);resize:none}
+.tg-tulis textarea:focus{outline:none;border-color:var(--ink)}
+.tg-kirim{flex:none;width:40px;height:40px;display:grid;place-items:center;padding:0;border:1.5px solid var(--hl-edge);border-radius:50%;background:var(--hl);color:var(--hl-ink)}
 .v2-tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:10px 12px;border:1.5px dashed var(--rule);border-radius:12px}
 .v2-tools select{flex:1 1 200px;min-width:0}
 .v2-tools .hint{flex-basis:100%}
@@ -968,7 +967,7 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
       <button type="button" class="home-btn home-btn--sub home-btn--v3" data-go="emr"><span class="hb-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M9 10h6M9 13.5h6M9 17h3"/></svg></span><span><span class="hb-t">CPPT tempel (v3)</span><span class="hb-s">Tempel CPPT dari EMR, dirapikan jadi konsul WA</span></span><span class="hb-go" aria-hidden="true">›</span></button>
       <button type="button" class="home-btn home-btn--sub home-btn--v4" data-go="v4"><span class="hb-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12v17H6z"/><path d="M9 8h6M9 12h6M9 16h3.5"/></svg></span><span><span class="hb-t">CPPT notepad (v4)</span><span class="hb-s">Teks biasa; di komputer 3 pasien selayar</span></span><span class="hb-go" aria-hidden="true">›</span></button>
     </div>
-    <button type="button" class="home-btn home-btn--tugas" data-go="tugas"><span class="hb-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="17" rx="2"/><path d="M9 3h6v3H9z"/><path d="M8 11l1.5 1.5L12 10M8 16.5l1.5 1.5L12 15.5M14 11.5h3M14 17h3"/></svg></span><span><span class="hb-t">Tugas jaga</span><span class="hb-s">Yang belum selesai: pasien, konsul ke siapa, kebutuhan, jam selesai</span></span><span class="hb-go" aria-hidden="true">›</span></button>
+    <button type="button" class="home-btn home-btn--tugas" data-go="tugas"><span class="hb-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="17" rx="2"/><path d="M9 3h6v3H9z"/><path d="M8 11l1.5 1.5L12 10M8 16.5l1.5 1.5L12 15.5M14 11.5h3M14 17h3"/></svg></span><span><span class="hb-t">Tugas jaga</span><span class="hb-s">Catat tugas yang belum selesai seperti chat</span></span><span class="hb-go" aria-hidden="true">›</span></button>
     <button type="button" class="home-btn home-btn--bbl" data-go="bbl"><span class="hb-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M6 21v-2a6 6 0 0 1 12 0v2"/><path d="M10.5 8h.01M13.5 8h.01"/></svg></span><span><span class="hb-t">Lapor bayi</span><span class="hb-s">Bayi baru lahir untuk DPJP</span></span><span class="hb-go" aria-hidden="true">›</span></button>
     <button type="button" class="home-btn home-btn--edu" data-go="edu"><span class="hb-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg></span><span><span class="hb-t">Edukasi</span><span class="hb-s">Pilih materi, tunjukkan QR ke pasien</span></span><span class="hb-go" aria-hidden="true">›</span></button>
     <button type="button" class="home-btn home-btn--lain" id="homeLain" data-sub="homeLainBox" aria-expanded="false" aria-controls="homeLainBox"><span class="hb-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/></svg></span><span><span class="hb-t">Lain-lain</span><span class="hb-s">Template, hasil lab, riwayat poli, alat (skor, eGFR, cairan, status gizi)</span></span><span class="hb-go hb-chev" aria-hidden="true">›</span></button>
@@ -1154,7 +1153,7 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
   <section class="v4" id="v4Papan" aria-label="CPPT v4: notepad" hidden></section>
 
   <section class="tugas" id="tugas" aria-labelledby="tugasJudul" hidden>
-    <div class="tpl-head"><h2 id="tugasJudul">Tugas jaga belum selesai</h2><p>Catat pasien (pakai nomor bed), konsul ke siapa, dan kebutuhannya. Centang Selesai, jam selesai terisi otomatis dan bisa diubah. Tersimpan terenkripsi bersama isian pasien dan terhapus 12 jam setelah edit terakhir.</p></div>
+    <div class="tg-head"><h2 id="tugasJudul">Tugas jaga</h2><p id="tugasJml"></p></div>
     <div id="tugasBody"></div>
   </section>
 
@@ -6798,7 +6797,7 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
     $('#segKind').classList.toggle('alat-off', a === 'alat');
     if (edu) { renderEdu(); measureBar(); window.scrollTo(0, 0); bumpIdle(); return; }
     if (v4) { setSheet(false); window.scrollTo(0, 0); v4Masuk(); bumpIdle(); return; }
-    if (v2 || tpl || tugas) { setSheet(false); if (v2) renderV2(); else if (tpl) renderTpl(); else renderTugas(); measureBar(); window.scrollTo(0, 0); bumpIdle(); return; }
+    if (v2 || tpl || tugas) { setSheet(false); if (v2) renderV2(); else if (tpl) renderTpl(); else renderTugas(true); measureBar(); window.scrollTo(0, 0); bumpIdle(); return; }
     if (db) {
       if (!db.lastCur) db.lastCur = { cppt: null, bbl: null };
       const lk = a === 'bbl' ? 'bbl' : 'cppt';   // Alat, Hasil lab, Riwayat poli, dan CPPT v3 memakai pasien CPPT yang sama
@@ -7736,95 +7735,101 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
           h('button', { type: 'button', class: 'btn btn--sm', onclick: () => { tplEdit = null; drawTplList(); } }, 'Batal'))));
   }
 
-  /* ================= Tugas jaga belum selesai ================= */
+  /* ================= Tugas jaga belum selesai (model chat) ================= */
+  // Ditulis bebas seperti chat; tiap pesan = satu tugas, cuma ada selesai / belum selesai.
   // Ikut tersimpan terenkripsi bersama isian pasien (db.tugas) dan ikut terhapus 12 jam setelah edit terakhir.
-  // Pasien ditulis dengan nomor bed, bukan nama. Centang Selesai = jam selesai diisi jam sekarang (bisa diubah).
-  const TUGAS_MAX = 60;
+  const TUGAS_MAX = 80;
   const tugasJam = () => { const d = new Date(); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
   const tugasJamOk = v => (/^([01]\d|2[0-3]):[0-5]\d$/.test(v || '') ? v : '');
   function tugasLoad(r) {
-    const list = r && Array.isArray(r.list) ? r.list.filter(t => t && t.id).slice(0, TUGAS_MAX).map(t => ({
-      id: String(t.id).slice(0, 40), bed: String(t.bed || '').slice(0, 40), konsul: String(t.konsul || '').slice(0, 120),
-      butuh: String(t.butuh || '').slice(0, 2000), selesai: !!t.selesai, jam: t.selesai ? tugasJamOk(t.jam) : ''
-    })) : [];
+    const list = r && Array.isArray(r.list) ? r.list.filter(t => t && t.id).slice(0, TUGAS_MAX).map(t => {
+      // versi sebelumnya (kolom pasien/konsul/kebutuhan) digabung jadi satu teks
+      const isi = typeof t.isi === 'string' ? t.isi : [t.bed, t.konsul ? 'konsul ' + t.konsul : '', t.butuh].map(x => clean(x)).filter(Boolean).join(' · ');
+      return { id: String(t.id).slice(0, 40), isi: String(isi).slice(0, 2000), selesai: !!t.selesai, jam: t.selesai ? tugasJamOk(t.jam) : '', dibuat: tugasJamOk(t.dibuat) };
+    }).filter(t => clean(t.isi)) : [];
     return { list: list, seq: Math.max(r && typeof r.seq === 'number' ? r.seq : 0, list.length) };
   }
   function tugasDb() { if (!db.tugas) db.tugas = { list: [], seq: 0 }; return db.tugas; }
-  let tugasArm = null, tugasArmT = 0, tugasFokus = null;
-  function renderTugas() {
+  let tugasArm = null, tugasArmT = 0, tugasEdit = null, tugasDraf = '';
+  const tugasHP = () => !!(window.matchMedia && window.matchMedia('(pointer:coarse)').matches);
+  const tugasTinggi = ta => { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; };
+  function tugasHitung() {
+    const T = tugasDb(), belum = T.list.filter(t => !t.selesai).length;
+    $('#tugasJml').textContent = T.list.length ? belum + ' belum selesai · ' + (T.list.length - belum) + ' selesai' : '';
+  }
+  function renderTugas(gulir) {
     const box = $('#tugasBody');
     if (!box || !db) return;
     const T = tugasDb();
     box.textContent = '';
-    // Tambah tugas
-    const bed = h('input', { class: 'in', type: 'text', maxlength: '40', placeholder: 'Pasien: bed …', 'aria-label': 'Pasien (pakai nomor bed, bukan nama pasien)', autocomplete: 'off', spellcheck: 'false' });
-    const kons = h('input', { class: 'in', type: 'text', maxlength: '120', placeholder: 'Konsul ke: mis. dr. Mawar, Sp.A', 'aria-label': 'Konsul ke siapa', autocomplete: 'off', spellcheck: 'false' });
-    const butuh = h('textarea', { class: 'in', rows: '2', maxlength: '2000', placeholder: 'Kebutuhan: mis. acc rawat PICU, advis cairan, cek ulang GDS', 'aria-label': 'Kebutuhan', spellcheck: 'false' });
-    const tambah = () => {
-      if (!clean(bed.value) && !clean(butuh.value) && !clean(kons.value)) { bed.focus(); toast('Isi pasien atau kebutuhannya dulu'); return; }
+    const list = h('div', { class: 'tg-list', role: 'list', 'aria-label': 'Daftar tugas jaga' });
+    if (!T.list.length) list.appendChild(h('p', { class: 'tg-empty' }, 'Belum ada tugas. Tulis di bawah, misalnya: bed 12 konsul dr. Mawar Sp.A, acc PICU.'));
+    T.list.forEach(t => list.appendChild(tugasPesan(t)));
+    box.appendChild(list);
+    // Kotak tulis di bawah seperti chat. Komputer: Enter kirim, Shift+Enter baris baru. HP: Enter baris baru, kirim pakai tombol.
+    const ta = h('textarea', { rows: '1', maxlength: '2000', placeholder: 'Tulis tugas…', 'aria-label': 'Tulis tugas jaga', spellcheck: 'false', autocapitalize: 'off' });
+    ta.value = tugasDraf;
+    const kirim = () => {
+      const v = ta.value.replace(/\r\n?/g, '\n').replace(/^\s+|\s+$/g, '');
+      if (!v) { ta.focus(); return; }
       if (T.list.length >= TUGAS_MAX) { toast('Maksimal ' + TUGAS_MAX + ' tugas'); return; }
       T.seq += 1;
-      T.list.push({ id: 'g' + Date.now().toString(36) + T.seq, bed: clean(bed.value).slice(0, 40), konsul: clean(kons.value).slice(0, 120), butuh: butuh.value.replace(/\s+$/, '').slice(0, 2000), selesai: false, jam: '' });
+      T.list.push({ id: 'g' + Date.now().toString(36) + T.seq, isi: v.slice(0, 2000), selesai: false, jam: '', dibuat: tugasJam() });
+      tugasDraf = '';
       saveSoon(); bumpIdle();
-      tugasFokus = 'baru';
-      renderTugas();
-      toast('Tugas ditambahkan');
+      renderTugas(true);
+      const baru = $('#tugasBody .tg-tulis textarea'); if (baru) baru.focus();
     };
-    [bed, kons].forEach(i => i.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); tambah(); } }));
-    box.appendChild(h('form', { class: 'tg-new', onsubmit: e => { e.preventDefault(); tambah(); } },
-      h('h3', null, 'Tambah tugas'),
-      h('div', { class: 'tg-row' }, bed, kons),
-      butuh,
-      h('button', { type: 'submit', class: 'btn btn--hl' }, '+ Tambah')));
-    // Daftar: belum selesai dulu (urut dicatat), lalu yang selesai (urut selesainya)
-    const belum = T.list.filter(t => !t.selesai), sudah = T.list.filter(t => t.selesai);
-    const grup = (judul, arr, done, kosong) => {
-      const sec = h('section', { class: 'tg-grup' + (done ? ' tg-grup--done' : '') }, h('h3', null, judul, h('span', null, String(arr.length))));
-      if (!arr.length) sec.appendChild(h('p', { class: 'tg-empty' }, kosong));
-      arr.forEach(t => sec.appendChild(tugasKartu(t)));
-      return sec;
-    };
-    box.appendChild(grup('Belum selesai', belum, false, 'Tidak ada tugas yang tertunda.'));
-    if (sudah.length) box.appendChild(grup('Selesai', sudah, true, ''));
-    if (tugasFokus === 'baru') { tugasFokus = null; setTimeout(() => { if (document.contains(bed)) bed.focus(); }, 0); }
+    ta.addEventListener('input', () => { tugasDraf = ta.value; tugasTinggi(ta); bumpIdle(); });
+    ta.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && !tugasHP()) { e.preventDefault(); kirim(); } });
+    box.appendChild(h('div', { class: 'tg-tulis' }, ta,
+      h('button', { type: 'button', class: 'tg-kirim', 'aria-label': 'Kirim tugas', title: 'Kirim', onclick: kirim },
+        ico('<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>'))));
+    if (tugasDraf) tugasTinggi(ta);
+    tugasHitung();
+    if (gulir) setTimeout(() => window.scrollTo(0, document.documentElement.scrollHeight), 0);
   }
-  function tugasKartu(t) {
+  function tugasPesan(t) {
     const T = tugasDb();
-    const ubah = (k, el, maks) => el.addEventListener('input', () => { t[k] = el.value.slice(0, maks); saveSoon(); bumpIdle(); });
-    const cek = h('input', { type: 'checkbox', checked: t.selesai, 'aria-label': 'Selesai' + (t.bed ? ' (' + t.bed + ')' : '') });
-    cek.addEventListener('change', () => {
-      t.selesai = cek.checked;
-      t.jam = t.selesai ? tugasJam() : '';
-      // yang baru selesai pindah ke bawah, supaya daftar Selesai urut jam selesainya (juga lewat tengah malam)
-      if (t.selesai) { T.list = T.list.filter(z => z !== t); T.list.push(t); }
+    const msg = h('div', { class: 'tg-msg' + (t.selesai ? ' done' : ''), role: 'listitem' });
+    const cek = h('button', { type: 'button', class: 'tg-cek', 'aria-pressed': t.selesai ? 'true' : 'false', 'aria-label': t.selesai ? 'Tandai belum selesai' : 'Tandai selesai', title: t.selesai ? 'Selesai. Ketuk untuk belum selesai' : 'Belum selesai. Ketuk kalau sudah selesai', onclick: () => {
+      t.selesai = !t.selesai; t.jam = t.selesai ? tugasJam() : '';
       saveSoon(); bumpIdle(); renderTugas();
-      toast(t.selesai ? 'Selesai jam ' + t.jam : 'Ditandai belum selesai');
-    });
-    const bed = h('input', { class: 'in tg-bed', type: 'text', value: t.bed, maxlength: '40', placeholder: 'Pasien: bed …', 'aria-label': 'Pasien (pakai nomor bed, bukan nama pasien)', autocomplete: 'off', spellcheck: 'false' });
-    ubah('bed', bed, 40);
-    const top = h('div', { class: 'tg-top' }, h('label', { class: 'tg-cek' }, cek, h('span', null, 'Selesai')), bed);
-    if (t.selesai) {
-      const jam = h('input', { class: 'in', type: 'time', value: t.jam, 'aria-label': 'Jam selesai' });
-      jam.addEventListener('change', () => { t.jam = tugasJamOk(jam.value); saveSoon(); bumpIdle(); });
-      top.appendChild(h('label', { class: 'tg-jam' }, h('span', null, 'jam selesai'), jam));
+    } }, ico(SVG_CENTANG));
+    let isi;
+    if (tugasEdit === t.id) {
+      isi = h('textarea', { class: 'tg-ed', rows: '1', maxlength: '2000', 'aria-label': 'Ubah tugas', spellcheck: 'false', autocapitalize: 'off' });
+      isi.value = t.isi;
+      let beres = false;
+      const simpan = () => {
+        if (beres) return; beres = true;
+        const v = isi.value.replace(/\r\n?/g, '\n').replace(/^\s+|\s+$/g, '');
+        if (v) t.isi = v.slice(0, 2000);
+        tugasEdit = null; saveSoon(); bumpIdle(); renderTugas();
+      };
+      isi.addEventListener('input', () => tugasTinggi(isi));
+      isi.addEventListener('keydown', e => {
+        if (e.key === 'Escape') { beres = true; tugasEdit = null; renderTugas(); }
+        else if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && !tugasHP()) { e.preventDefault(); simpan(); }
+      });
+      isi.addEventListener('blur', simpan);
+      setTimeout(() => { if (document.contains(isi)) { tugasTinggi(isi); isi.focus(); isi.setSelectionRange(isi.value.length, isi.value.length); } }, 0);
+    } else {
+      isi = h('div', { class: 'tg-isi', tabindex: '0', title: 'Ketuk untuk mengubah' }, t.isi);
+      const buka = () => { tugasEdit = t.id; renderTugas(); };
+      isi.addEventListener('click', buka);
+      isi.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); buka(); } });
     }
-    const kons = h('input', { class: 'in', type: 'text', value: t.konsul, maxlength: '120', placeholder: 'mis. dr. Mawar, Sp.A', autocomplete: 'off', spellcheck: 'false' });
-    ubah('konsul', kons, 120);
-    const butuh = h('textarea', { class: 'in', rows: '2', maxlength: '2000', spellcheck: 'false', placeholder: 'Apa yang dibutuhkan' });
-    butuh.value = t.butuh;
-    ubah('butuh', butuh, 2000);
     const armed = tugasArm === t.id;
-    const del = h('button', { type: 'button', class: 'btn btn--sm' + (armed ? ' armed' : ''), onclick: () => {
-      if (!armed) { tugasArm = t.id; clearTimeout(tugasArmT); tugasArmT = setTimeout(() => { tugasArm = null; if (area === 'tugas' && db) renderTugas(); }, 3000); renderTugas(); return; }
+    const del = h('button', { type: 'button', class: 'tg-x' + (armed ? ' armed' : ''), 'aria-label': armed ? 'Yakin hapus tugas ini?' : 'Hapus tugas', title: 'Hapus', onclick: () => {
+      if (!armed) { tugasArm = t.id; clearTimeout(tugasArmT); tugasArmT = setTimeout(() => { tugasArm = null; if (area === 'tugas' && db && !tugasEdit) renderTugas(); }, 3000); renderTugas(); return; }
       tugasArm = null; clearTimeout(tugasArmT);
       T.list = T.list.filter(z => z !== t);
-      saveSoon(); bumpIdle(); renderTugas(); toast('Tugas dihapus');
-    } }, armed ? 'Yakin hapus?' : 'Hapus');
-    return h('div', { class: 'tg-card' + (t.selesai ? ' done' : '') }, top,
-      h('div', { class: 'tg-body' },
-        h('label', { class: 'tg-f' }, h('span', null, 'Konsul ke'), kons),
-        h('label', { class: 'tg-f' }, h('span', null, 'Kebutuhan'), butuh),
-        h('div', { class: 'tg-acts' }, del)));
+      saveSoon(); bumpIdle(); renderTugas();
+    } }, armed ? 'Hapus?' : '×');
+    msg.appendChild(cek); msg.appendChild(isi);
+    msg.appendChild(h('span', { class: 'tg-meta' }, h('span', null, t.selesai ? '✓ ' + (t.jam || '') : (t.dibuat || '')), del));
+    return msg;
   }
 
   /* ================= Edukasi: pilih materi + QR (mode dokter, di balik password) ================= */
@@ -8013,13 +8018,13 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
     encKey = null;
     db = null; state = null; BLK = {}; gzMemo = { k: null, r: null };
     undoSnap = null; renaming = null; renameNew = false; tabArm = null; focusSec = null;
-    v2Ren = null; v2RenNew = false; v2Arm = null; v2Fokus = null; tplEdit = null; tugasArm = null;
+    v2Ren = null; v2RenNew = false; v2Arm = null; v2Fokus = null; tplEdit = null; tugasArm = null; tugasEdit = null; tugasDraf = '';
     clearPage();
     if (key && !noSave && json !== lastJson) { lastJson = json; editTs = Date.now(); } else noSave = true;
     if (key && !noSave) saveChain = saveChain.then(() => encSave(key, json, filled)).then(() => true, () => false);
   }
   function clearPage() {
-    ['#ptTog', '#ptBody', '#sBody', '#oBody', '#bblBody', '#fluidBox', '#alatBody', '#labBody', '#poliBody', '#ptabs', '#waBar', '#modalBody', '#toast', '#sheetSub', '#v2Body', '#v2Tools', '#v2Info', '#tplBody', '#tugasBody'].forEach(s => { const el = $(s); if (el) el.textContent = ''; });
+    ['#ptTog', '#ptBody', '#sBody', '#oBody', '#bblBody', '#fluidBox', '#alatBody', '#labBody', '#poliBody', '#ptabs', '#waBar', '#modalBody', '#toast', '#sheetSub', '#v2Body', '#v2Tools', '#v2Info', '#tplBody', '#tugasBody', '#tugasJml'].forEach(s => { const el = $(s); if (el) el.textContent = ''; });
     const body = $('#sheetBody');
     body.textContent = ''; body._mode = null; body._secs = null; body._items = null;
     $('#waBar')._sig = null;
