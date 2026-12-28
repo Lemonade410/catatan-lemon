@@ -2324,8 +2324,17 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
     P: /^(planning|planing|perencanaan)$/i
   };
   const EMR_TUTUP = 'terima kasih dokter, mohon advis lebih lanjut';
+  // Pemisah judul tidak selalu Tab (tergantung browser/EMR): judul Inggris berhuruf besar boleh diikuti spasi saja,
+  // kata lain (mis. "Analisa gas darah") tetap harus Tab, titik dua, baris baru, atau minimal 2 spasi.
+  const EMR_SPASI = /^\s*(Subjective|Objective|Assess?ment|Planning|SUBJECTIVE|OBJECTIVE|ASSESS?MENT|PLANNING)( )(\S[\s\S]*)$/;
+  // Judul yang menempel di ujung baris sebelumnya ("... disangkal Objective<Tab>K/U") diturunkan ke baris sendiri
+  const EMR_NEMPEL = /(\S)[ \t]*(Subjective|Objective|Assess?ment|Planning)(?=[ ]*[\t:])/g;
+  function emrBersih(raw) {
+    return String(raw || '').replace(/\r\n?|[\u2028\u2029\u000b\u000c]/g, '\n').replace(/[\u200b-\u200f\u2060\ufeff\u00ad]/g, '')
+      .replace(/[\u00a0\u1680\u2000-\u200a\u202f\u205f\u3000]/g, ' ').replace(EMR_NEMPEL, '$1\n$2');
+  }
   function emrHead(ln, cur) {
-    const m = /^\s*([A-Za-z]+)[ ]*(\t|:|$)([\s\S]*)$/.exec(ln);
+    const m = /^\s*([A-Za-z]+)[ ]*(\t|:|$| {2})([\s\S]*)$/.exec(ln) || EMR_SPASI.exec(ln);
     if (!m) return null;
     const w = m[1], sep = m[2], rest = m[3];
     let k = null, full = false;
@@ -2353,7 +2362,7 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
     return out;
   }
   function emrParse(raw) {
-    const L = String(raw || '').replace(/\r\n?/g, '\n').replace(/[   ]/g, ' ').split('\n');
+    const L = emrBersih(raw).split('\n').map(emrSuhu);
     const sec = { S: null, O: null, A: null, P: null };
     let cur = -1, k = null, lagi = false;
     for (let j = 0; j < L.length; j++) {
@@ -2430,10 +2439,17 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
     { k: 'bp', w: 'BP', l: 'td|bp|tensi|tekanan\\s+darah', v: '\\d{2,3}\\s*\\/\\s*\\d{2,3}', u: /^\s*mm\s*hg(?![a-z])\.?/i, s: ' mmHg', ok: v => { const b = /(\d+)\s*\/\s*(\d+)/.exec(v); return +b[1] >= 40 && +b[1] <= 300 && +b[2] >= 10 && +b[2] <= 200; } },
     { k: 'hr', w: 'HR', l: 'hr|n|nadi|pr|pulse|heart\\s+rate', v: EMR_NUM, u: EMR_UX, s: ' x/menit', ok: v => toNum(v) >= 20 && toNum(v) <= 300 },
     { k: 'rr', w: 'RR', l: 'rr|r|p|pernapasan|pernafasan|respirasi|napas|nafas|frekuensi\\s+napas', v: EMR_NUM, u: EMR_UX, s: ' x/menit', ok: v => toNum(v) >= 3 && toNum(v) <= 150 },
-    { k: 'temp', w: 'Temp', l: 's|t|suhu|temp|temperatur|temperature', v: EMR_NUM, u: /^\s*(?:(?:°|º|o)?\s*c(?![a-z])\.?|derajat(?:\s+celc?ius)?|celc?ius)/i, s: ' °C', ok: v => toNum(v) >= 25 && toNum(v) <= 45 },
+    { k: 'temp', w: 'Temp', l: 's|t|suhu|temp|temperatur|temperature', v: EMR_NUM, u: /^(?:\s*(?:(?:[°º˚o'’‘`´′*"]\s*)*c(?![a-z])\.?|(?:derajat\s*)?cel[cs]ius|derajat(?:\s*c(?![a-z]))?|[°º˚'’‘`´′]+(?=\s|$|[,;)])))+/i, s: ' °C', ok: v => toNum(v) >= 25 && toNum(v) <= 45 },
     { k: 'spo2', w: 'SpO2', l: 'sp\\s*[o0]\\s*2|sat\\s*o2|sao2|sat|saturasi', v: EMR_NUM, u: /^\s*%/, s: '%', ok: v => toNum(v) >= 30 && toNum(v) <= 100 }
   ];
   EMR_V.forEach((d, i) => { d.r = i; d.re = new RegExp('(^|[^A-Za-z0-9])(' + d.l + ')(?![A-Za-z0-9])(?:\\s*[:=]\\s*|\\s+)(' + d.v + ')(?![\\d\\/])', 'gi'); });
+  // Satuan suhu dari ruangan ('C, `C, oC, "°C ` C") -> satu "°C". Tanpa label suhu, hanya bila ada lambangnya (demam 38.5'C)
+  const EMR_CX = "(?:[ \\t]*(?:[°º˚o'’‘`´′*\"][ \\t]*)*c(?![a-z]))+";
+  const EMR_SUHU = [
+    new RegExp("((?:^|[^A-Za-z0-9])(?:s|t|suhu|temp|temperatur|temperature)[ \\t]*[:=]?[ \\t]*)(\\d{2}(?:[.,]\\d{1,2})?)" + EMR_CX, 'gi'),
+    new RegExp("(^|[^\\d.,\\/])(\\d{2}(?:[.,]\\d{1,2})?)(?=[ \\t]*[°º˚'’‘`´′])" + EMR_CX, 'gi')
+  ];
+  const emrSuhu = l => EMR_SUHU.reduce((x, re) => x.replace(re, (m, a, v) => (toNum(v) >= 25 && toNum(v) <= 45 ? a + v + ' °C' : m)), l);
   const EMR_TTVW = /^(?:ttv|tanda[\s-]+tanda\s+vital|tanda\s+vital|vital\s+signs?|vs)(?![a-z])/i;
   const EMR_JAM = /^\(?\s*(?:jam|pukul|pkl)?\s*\d{1,2}(?:[.:]\d{2})?\s*(?:wib)?\s*\)?$/i;
   // Satu baris EMR -> null (bukan baris TTV) atau { head: baris judul/null, items: [{r, parts}] }
@@ -7147,7 +7163,7 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
     const lab = L.filter(l => v4LabBaris(l)).length >= 2;
     const out = [];
     L.forEach(l => {
-      const c = v4Rapat(l);
+      const c = emrSuhu(v4Rapat(l));
       if (!c) { if (!lab && out.length && out[out.length - 1]) out.push(''); return; }
       // tabel lab: susunan kolom aslinya diingat supaya bisa dirapikan walau tabnya sudah dibuang
       if (p && lab && c !== l) p.st.v4.raw = p.st.v4.raw.filter(x => x[0] !== c).concat([[c, l.slice(0, 400)]]).slice(-V4_RAW);
@@ -7203,7 +7219,7 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
   const v4Teriak = l => { const a = l.replace(/[^A-Za-z]/g, ''); return a.length >= 5 && a.replace(/[^A-Z]/g, '').length / a.length > .6 && v4Kecil(l) !== l; };
   // KU dan TTV gaya EMR ("TD 150/90 N 110 RR 28") -> format konsul satu per baris
   function v4RapTtv(L) {
-    const rapi = l => /^(?:BP|HR|RR|Temp|SpO2): /.test(l) || /^K\/U: /.test(l) || /^kes: /.test(l), vit = l => !v4Judul(l) && !v4Kosong(l) && (EMR_KU.test(l) || EMR_KES.test(l) || EMR_GCS.test(l) || !!emrVitals(l));
+    const rapi = l => (/^(?:BP|HR|RR|Temp|SpO2): /.test(l) && emrSuhu(l) === l) || /^K\/U: /.test(l) || /^kes: /.test(l), vit = l => !v4Judul(l) && !v4Kosong(l) && (EMR_KU.test(l) || EMR_KES.test(l) || EMR_GCS.test(l) || !!emrVitals(l));
     if (!L.some(l => vit(l) && !rapi(l))) return null;
     const a = L.findIndex(vit);
     let z = L.length - 1;
