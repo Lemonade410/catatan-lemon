@@ -7319,7 +7319,6 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
       if (sek === 'O') coba('TTV', v4RapTtv(L));
       coba('huruf kecil', L.some(l => !v4Judul(l) && v4Teriak(l)) ? L.map(l => (!v4Judul(l) && v4Teriak(l) && !/\b(?:dr|drg|dpjp)\b/i.test(l) ? v4Kecil(l) : l)) : null);
       if (sek === 'S' && !jenis.length) coba('kalimat', v4RapKalimat(L));
-      coba('suhu', L.map(emrSuhu));   // 'C -> °C, hanya lewat "!" (tempelan tidak diubah sendiri)
     }
     return jenis.length && L.join('\n') !== asal ? { jenis: jenis.join(' + '), L: L } : null;
   }
