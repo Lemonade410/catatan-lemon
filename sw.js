@@ -1,7 +1,7 @@
 /* Catatan Lemon: simpan file aplikasi di perangkat supaya tetap bisa dibuka tanpa sinyal.
    Hanya file aplikasi yang disimpan; isian pasien tidak pernah lewat sini.
    Isi materi edukasi diambil dari Google Doc (beda alamat, tidak lewat sini); salinan terakhirnya disimpan sumber.js. */
-const VERSI = 'cl-2026-12-28a';
+const VERSI = 'cl-2026-12-28b';
 const INTI = [
   './', './index.html', './manifest.webmanifest',
   './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-192.png', './icons/maskable-512.png', './icons/apple-touch-icon.png',
