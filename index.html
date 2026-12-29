@@ -906,6 +906,14 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
 .v4-pil{width:100%;background:var(--surface);color:var(--ink);text-align:left}
 .v4-pil--hl{background:var(--hl-tint);border-color:var(--hl-edge)}
 .v4-pil .hint{white-space:normal}
+.v4-lb{gap:8px}
+.v4-lb .v4-tp-n{flex:1 1 100%}
+.v4-lbw{display:flex;flex-wrap:wrap;align-items:center;gap:8px;flex:1 1 100%}
+.v4-lbw .chips{flex:0 0 auto}
+.v4-lbw .in{flex:1 1 104px;min-width:0;max-width:180px}
+.v4-lbw .in[type=date]{flex-basis:138px}
+@media (max-width:479px){.v4-lbw .chips{flex-basis:100%}}
+.v4-lbp{min-height:1.4em;font-size:14px;font-weight:700}
 .v4-atur{justify-self:start;margin-top:4px;font-size:13.5px}
 @media (min-width:761px){
   .v4{--fs:15.5px;--lh:22px}
@@ -2774,7 +2782,7 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
     return rows;
   }
   function labSerialLines(dari) {
-    const sets = labUrut(dari || state.labSets || []).map(x => ({ jam: labLabel(x), rows: x.luar ? luarRows(x) : labBaca(x.raw) })).filter(x => x.rows.length);
+    const sets = labUrut(dari || state.labSets || []).map(x => ({ jam: labLabel(x), rows: x.baris || (x.luar ? luarRows(x) : labBaca(x.raw)) })).filter(x => x.rows.length);
     if (!sets.length) return [];
     const n = sets.length, peta = new Map();
     let urut = 0;
@@ -7124,6 +7132,7 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
     if (/^[^:]{1,40}:$/.test(x) && !/atas nama\s*:$/i.test(x)) return 'k';
     if (/^ttv\b/i.test(x) && x.length <= 40 && !emrVitals(x)) return 'k';
     if (/^riw\.?\s*poli\b/i.test(x) && x.length <= 110) return 'k';
+    if (!v4Lama && /^lab serial\s*:/i.test(x) && x.length <= 160) return 'k';
     return '';
   }
   // Bagian tiap baris: '' (pembuka), A, S, O, P, plan, tutup. n = baris nama pasien (baris terisi pertama setelah "atas nama:")
@@ -7156,7 +7165,7 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
     if (!l.trim()) return [{ t: l }];
     if (x.j) return [{ t: l, b: true }];
     if (/\*\S(?:[^*]*\S)?\*/.test(l)) return [{ t: l, lit: true }];   // sudah diberi bintang sendiri
-    if (/\((?:low|hi)\)/.test(l) && /^[^:]{1,40}:/.test(l)) return [{ t: l, b: true }];   // hasil lab tidak normal
+    if (/^[^:]{1,40}:/.test(l) && v4LabAbn(l)) return [{ t: l, b: true }];   // hasil lab tidak normal
     if (x.n) return [{ t: l, b: true }];
     const dj = x.s || v4Lama ? null : V4_DPJP.exec(l);
     if (dj && !V4_TITIK.test(dj[2])) return [{ t: dj[1] }, { t: dj[2], b: true }];
@@ -7172,6 +7181,12 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
       return emrFlagV(V4_TK[m[2].toLowerCase()], m[3]) ? [{ t: m[1] }, { t: isi, b: true }, { t: l.slice(m[1].length + isi.length) }] : [{ t: l }];
     }
     return emrMark(l).map(p => ({ t: p.t, b: !!p.abn }));
+  }
+  // Serial ("12.4 -> 7.8 (low)"): dinilai dari nilai terakhir yang ada, sama dengan menu Hasil lab
+  function v4LabAbn(l) {
+    const a = v4Lama ? [l] : l.split(' -> ');
+    while (a.length > 1 && !/^\s*hitung jenis/i.test(l) && /^-(?!\d)/.test(a[a.length - 1].trim())) a.pop();
+    return /\((?:low|hi)\)/.test(a[a.length - 1]);
   }
   const v4Wa = t => v4Konteks(t, () => v4Baris(t).filter(x => x.s || v4Lama || !V4_IDKOSONG.test(x.l)).map(x => v4Potong(x).map(p => (p.b ? boldT(p.t) : p.t)).join('')).join('\n')).replace(/\s+$/, '');
   const v4Polos = t => String(t).replace(/(^|[^\w*])\*(?=\S)([^*\n]*?\S)\*(?![\w*])/g, '$1$2');
@@ -7319,13 +7334,15 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
   }
   const V4_LABKOP = /^(?:nama\s+)?(?:jenis\s+)?(?:pemeriksaan|test|tes|parameter)\b.*\b(?:hasil|nilai|result)\b/i;
   const V4_LABKEL = /^(?:hematologi|darah (?:lengkap|rutin)|kimia(?: klinik| darah)?|imuno(?:logi)?(?: serologi)?|serologi|elektrolit|analisa gas darah|agd|faal (?:hati|ginjal|lemak|hemostasis)|fungsi (?:hati|ginjal)|hemostasis|koagulasi|diabetes|gula darah|lemak|profil lipid|hitung jenis|urin(?:alisa|alisis)?(?: lengkap)?|test narkoba|tes narkoba|mikrobiologi|parasitologi)$/i;
+  // Baris tabel SIMRS asli yang kolom hasilnya terisi, apa pun isinya ("5-10", "Tidak ditemukan")
+  const v4LabKolom = asli => { const c = asli && /\t/.test(asli) ? asli.trim().split('\t').map(x => x.trim()) : []; return c.length > 1 && !!c[1]; };
   function v4RapLab(L, raw, adaJudul) {
     L = L.filter(l => !V4_LABKOP.test(v4Rapat(l)));
     const peta = new Map(raw), tab = L.map(l => v4LabBaris(l, peta.get(l))), n = tab.filter(Boolean).length;
     if (!n || (n < 2 && !tab.some((x, i) => x && peta.has(L[i])) && L.length > 1)) return null;
     // baris tanpa nilai di dalam tabel (nama kelompok seperti "URIN LENGKAP") ikut; teks sebelum/sesudah tabel dibiarkan
     let a = tab.findIndex(Boolean), z = L.length - 1;
-    while (!tab[z]) z--;
+    while (!tab[z] && !v4LabKolom(peta.get(L[z]))) z--;
     while (a > 0 && (peta.has(L[a - 1]) || V4_LABKEL.test(v4Rapat(L[a - 1])))) a--;
     const src = L.slice(a, z + 1).map((l, i) => tab[a + i] || peta.get(l) || l).join('\n');
     const out = labSerialLines([{ raw: src, tgl: '', jam: '' }]).map(b => b.map(p => p.t).join('').replace(/\s+$/, ''));
@@ -7337,6 +7354,184 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
     if (!(a ? v4Judul(atas[a - 1]) : adaJudul)) { if (a) atas.push(''); atas.push('Laboratorium:'); }
     return atas.concat(isi, L.slice(z + 1));
   }
+  /* ---------- Lab serial: hasil lab beberapa tanggal di satu bagian digabung jadi "Hb: 12.4 -> 7.8 (low) ..." ---------- */
+  // Yang dikenali: tabel SIMRS, dan hasil yang sudah dirapikan (di sini atau dari CPPT EMR), juga yang sudah serial.
+  // Tanggal dibaca dari baris di atas hasilnya ("Lab 27/12", "28/12/2026 06.10"); yang belum ada ditanyakan saat "!" diketuk, tidak pernah ditebak.
+  const LAB_BALIK = new Map();   // singkatan -> nama di SIMRS ("hb" -> "hemoglobin")
+  LAB_K.forEach((v, k) => { const x = v[0].toLowerCase(); if (!LAB_BALIK.has(x)) LAB_BALIK.set(x, k); });
+  const LAB_KATAN = new Set(['hbsag', 'anti hiv', 'protein urin']);   // hasilnya berupa kata
+  const LAB_URIN = /^(?:warna|kejernihan|kekeruhan|berat jenis|bj|ph|protein(?: urin)?|glukosa(?: urin)?|reduksi|keton|bilirubin|urobilinogen|nitrit|darah(?: samar)?|blood|eritrosit|leukosit(?: esterase)?|esterase leukosit|(?:sel )?epitel.*|silinder|kristal|bakteri|jamur|ragi|sedimen|lain.*)$/i;
+  const LAB_BLN = { jan: 1, feb: 2, mar: 3, apr: 4, mei: 5, may: 5, jun: 6, jul: 7, agu: 8, ags: 8, agt: 8, aug: 8, sep: 9, okt: 10, oct: 10, nov: 11, des: 12, dec: 12 };
+  const LAB_TGLT = '(?:\\d{4}-\\d{2}-\\d{2}|\\d{1,2}[\\/-]\\d{1,2}(?:[\\/-](?:\\d{4}|\\d{2}))?|\\d{1,2}\\.\\d{1,2}\\.(?:\\d{4}|\\d{2})|\\d{1,2}\\s+(?:' + Object.keys(LAB_BLN).join('|') + ')[a-z]*\\.?(?:\\s+\\d{4})?)';
+  const LAB_JDTGL = new RegExp('^(?:(?:hasil\\s+)?lab(?:oratorium)?\\.?\\s*)?(?:ulang\\s+|awal\\s+)?(?:tgl\\.?|tanggal)?\\s*:?\\s*' + LAB_TGLT + '(?:\\s*,?\\s*(?:jam|pkl\\.?|pukul)?\\s*\\d{1,2}[.:]\\d{2}(?:[.:]\\d{2})?)?\\s*(?:wib)?\\s*(?:\\(?luar\\)?)?\\s*:?$', 'i');
+  // Tanggal dan jam di teks judul; tanpa tanggal = {tgl: '', jam: ''}
+  function labTglTeks(s) {
+    let m, d = 0, b = 0, y = '';
+    if ((m = /(?:^|\D)(\d{4})-(\d{2})-(\d{2})(?!\d)/.exec(s))) { y = m[1]; b = +m[2]; d = +m[3]; }
+    else if ((m = /(?:^|[^\d.,])(\d{1,2})[\/-](\d{1,2})(?:[\/-](\d{4}|\d{2}))?(?![\d\/])/.exec(s)) || (m = /(?:^|\D)(\d{1,2})\.(\d{1,2})\.(\d{4}|\d{2})(?!\d)/.exec(s))) { d = +m[1]; b = +m[2]; y = m[3] || ''; }
+    else if ((m = /(?:^|\D)(\d{1,2})\s+([a-z]{3})[a-z]*\.?(?:\s+(\d{4}))?/i.exec(s)) && LAB_BLN[m[2].toLowerCase()]) { d = +m[1]; b = LAB_BLN[m[2].toLowerCase()]; y = m[3] || ''; }
+    if (!(d >= 1 && d <= 31 && b >= 1 && b <= 12)) return { tgl: '', jam: '' };
+    const j = /(?:^|\D)([01]?\d|2[0-3])[.:]([0-5]\d)(?!\d)/.exec(s.slice(m.index + m[0].length)) || /(?:jam|pkl\.?|pukul)\s*([01]?\d|2[0-3])[.:]([0-5]\d)/i.exec(s);
+    return labWaktu({ jam: d + '/' + b + (y ? '/' + y : '') + (j ? ' ' + j[1] + '.' + j[2] : '') });
+  }
+  // Baris judul lab -> daftar waktunya ("Lab serial: a -> b" = dua, "Lab 27/12:" = satu); null = bukan judul lab
+  function v4LabJudul(l) {
+    const x = l.trim().replace(/^\*|\*$/g, '').trim(), w = q => Object.assign(labTglTeks(q), /\bluar\b/i.test(q) ? { luar: true } : {}), m = /^lab serial\s*:\s*(.+)$/i.exec(x);
+    if (m) return m[1].split(/\s*->\s*/).map(w);
+    if (LAB_JDTGL.test(x) || (x.length <= 60 && /^(?:hasil\s+)?lab(?:oratorium)?\b[^:]*:?$/i.test(x) && (/:$/.test(x) || /^(?:hasil\s+)?lab(?:oratorium)?\.?$/i.test(x)))) return [w(x)];
+    return null;
+  }
+  const labKunci = r => { const ab = !r.grup && LAB_K.get(r.k); return ab ? '@' + ab[0] : r.kunci; };
+  const LAB_ANGKA = /^([<>]?-?\d[\d.,]*|-(?!\d))(?:\s*(\*{1,2})|\s*\((low|hi)\))?(?:\s*\(([^()]*\d[^()]*)\))?(?:\s+([^\s()][^()]*))?$/i;
+  const LAB_KATAV = /^([a-z][a-z0-9 +\/-]*|\+{1,4}|\d\+|\d+\s*-\s*\d+|[<>]?-?\d[\d.,]*|-(?!\d))(?:\s*(\*{1,2})|\s*\((low|hi)\))?(?:\s*\(([^()]*)\))?(?:\s+([^\s()][^()]*))?$/i;
+  const LAB_SATUAN = /^(?:%|.*[\/^].*|mmhg|mmol.*|meq.*|fl|pg|detik|sec|menit|mm|iu|ng.*)$/i;
+  // Baris yang sudah dirapikan -> {pasti, kolom: [[baris hasil], ...]}, satu kolom per tanggal; null = bukan hasil lab.
+  // pasti = nama pemeriksaannya dikenal atau ada nilai rujukan/(low)/(hi); selain itu hanya diterima di dalam blok lab
+  function labBacaRapi(l, grup, diBlok) {
+    const tebal = /^\s*\*[^*]+\*\s*$/.test(l), m = /^([^:*]{1,40}?)\s*:\s*(\S.*)$/.exec(tebal ? l.trim().slice(1, -1).trim() : l.trim());
+    if (!m || emrVitals(l) || /^(?:bb|tb|in|inf|out|iwl|bc|balans|diuresis|gcs|k\/u|kes|vas|nrs)\b/i.test(m[1])) return null;
+    const kk = m[1].trim().toLowerCase(), bag = m[2].split(/\s*->\s*/);
+    if (kk === 'hitung jenis') {
+      const kol = bag.map((q, i) => (i === bag.length - 1 ? q.replace(/\s*%\s*$/, '') : q).trim()).map(q => {
+        if (q === '-') return [];
+        const v = q.split('/').map(z => /^(-|\d[\d.,]*)(?:\s*(\*)|\s*\((low|hi)\))?$/i.exec(z.trim()));
+        return v.length === LAB_HJ.length && v.every(Boolean) ? v.map((z, i) => (z[1] === '-' ? null : { nama: LAB_HJ[i], k: LAB_HJ[i], kunci: LAB_HJ[i], val: z[1], flag: !!(z[2] || z[3]), arah: (z[3] || '').toLowerCase(), ref: '', unit: '%', grup: '' })).filter(Boolean) : null;
+      });
+      if (!kol.every(Boolean)) return null;
+      const ak = kol[kol.length - 1];
+      if (tebal && ak.length && !ak.some(r => r.flag)) ak[0].flag = true;   // tebal tanpa (low)/(hi): tetap ditandai
+      return { pasti: true, kolom: kol };
+    }
+    const k = LAB_BALIK.get(kk) || kk, kenal = !grup && LAB_K.has(k), kata = !!grup || LAB_KATAN.has(k), n = bag.length;
+    let ref = '', unit = '';
+    const v = bag.map((q, i) => {
+      let x = LAB_ANGKA.exec(q.trim());
+      if (!x && (kata || (!kenal && /^(?:non[- ]?)?(?:reaktif|negatif|positif)\b/i.test(q.trim())))) x = LAB_KATAV.exec(q.trim());
+      if (!x || (i < n - 1 && (x[4] || x[5]))) return null;
+      if (i === n - 1) { ref = (x[4] || '').replace(/\s*[–—]\s*/g, '-').trim(); unit = (x[5] || '').trim(); }
+      return x;
+    });
+    if (!v.every(Boolean) || (unit && !kata && !LAB_SATUAN.test(unit))) return null;
+    const pasti = kenal || !!ref || v.some(x => x[3]) || (!!grup && diBlok);
+    if (!pasti && !diBlok) return null;
+    return { pasti: pasti, kolom: v.map((x, i) => {
+      const val = x[1].replace(/\s+$/, '');
+      if (val === '-') return [];
+      const flag = !!(x[2] || x[3]) || (tebal && i === n - 1);
+      let arah = (x[3] || '').toLowerCase();
+      if (flag && !arah && labNum(val)) { const q = /^(-?[\d.]+)\s*-\s*(-?[\d.]+)$/.exec(ref); arah = q ? (+val < +q[1] ? 'low' : +val > +q[2] ? 'hi' : '') : /^</.test(ref) ? 'hi' : /^>/.test(ref) ? 'low' : ''; }
+      return [{ nama: m[1].trim(), k: k, kunci: (grup ? grup + '|' : '') + k, val: val, flag: flag, arah: arah, ref: ref, unit: unit, grup: grup || '' }];
+    }) };
+  }
+  // Satu bagian catatan (baris berurutan tanpa baris kosong) -> blok lab {a, z, sets, tabel, dobel}; null = bukan lab.
+  // dobel = pemeriksaan yang sama muncul dua kali tanpa pemisah: tidak bisa dipastikan milik tanggal mana
+  function v4LabBagian(L, peta, kepala) {
+    const sets = [], baru = w => { const s = { w: w || { tgl: '', jam: '' }, rows: [], teks: [], ada: {} }; sets.push(s); return s; };
+    const ambil = w => (w.tgl && sets.filter(s => s.w.tgl === w.tgl && s.w.jam === w.jam)[0]) || baru(w);
+    let ctx = kepala ? kepala.map(baru) : null, judul = !!kepala, a = -1, z = -1, tabel = false, dobel = false, run = null, catatan = [], panel = [], sisa = [], grup = '', jorok = false, kuat = 0, gantung = null;
+    const isi = (s, r) => { const k = labKunci(r); if (s.ada[k]) dobel = true; s.ada[k] = 1; s.rows.push(r); };
+    const selipan = () => { if (sisa.length && sets.length) { const s = ctx ? ctx[ctx.length - 1] : sets[sets.length - 1]; sisa.forEach(q => s.teks.push(q)); } sisa = []; };
+    const tutup = () => {
+      if (!run) return;
+      const rows = labBaca(run.join('\n')), ct = catatan; run = null; catatan = [];
+      if (!rows.length) return;
+      const s = ctx && ctx.length === 1 && !ctx[0].rows.length ? ctx[0] : baru(null);
+      rows.forEach(r => isi(s, r));
+      s.teks = s.teks.concat(ct);   // tulisan lain di tengah tabel tidak dibuang
+      ctx = null;
+    };
+    L.forEach((l, i) => {
+      const asli = peta.get(l), w = v4LabJudul(l);
+      if (w) { tutup(); sisa = []; panel = []; grup = ''; ctx = w.map(ambil); judul = true; gantung = { a: i, w: w }; if (a < 0) a = i; return; }
+      if (V4_LABKOP.test(v4Rapat(l))) { tutup(); panel = []; if (a < 0) a = i; return; }
+      const brs = v4LabBaris(l, asli);
+      if (brs || v4LabKolom(asli)) {
+        if (!run) { run = panel; selipan(); }
+        catatan = catatan.concat(sisa);
+        run.push(brs || asli); if (brs) kuat++;
+        if (a < 0) a = i; z = i + 1; tabel = true; gantung = null; panel = []; sisa = [];
+        return;
+      }
+      const g = /^\s*(urin lengkap|tes narkoba|test narkoba)\s*:?\s*$/i.exec(l);
+      if (g && !run && !asli) { grup = /urin/i.test(g[1]) ? 'urin lengkap' : 'test narkoba'; jorok = false; if (a < 0) a = i; return; }
+      if (asli || V4_LABKEL.test(v4Rapat(l)) || /^[^a-z0-9:]{4,}$/.test(l.trim())) { if (run) run.push(asli || l); else { panel.push(asli || l); if (a < 0) a = i; } return; }
+      // isi "Urin lengkap:" menjorok 2 spasi; kalau spasinya hilang (lewat EMR), dikenali dari nama pemeriksaannya. "Leu" = darah, "Leukosit" = urin
+      if (grup && /^\s{2}/.test(l)) jorok = true;
+      else if (grup && (jorok || !(grup === 'urin lengkap' ? LAB_URIN.test(l.trim().replace(/^\*/, '').split(':')[0].trim()) : /:\s*(?:negatif|positif)\*?\s*$/i.test(l)))) grup = '';
+      const r = labBacaRapi(l, grup, kuat > 0 || judul);
+      if (r) {
+        tutup();
+        if (ctx && ctx.length !== r.kolom.length && ctx.some(s => s.rows.length || s.w.tgl)) { sisa.push(l); return; }   // jumlah nilai tidak cocok dengan judulnya
+        if (!ctx || ctx.length !== r.kolom.length) { ctx = r.kolom.map(() => baru(null)); }
+        selipan();
+        r.kolom.forEach((q, c) => q.forEach(y => isi(ctx[c], y)));
+        if (r.pasti) kuat++;
+        if (a < 0) a = i; z = i + 1; gantung = null;
+        return;
+      }
+      if (a >= 0 && z >= 0) sisa.push(l); else { a = -1; panel = []; judul = false; ctx = null; gantung = null; sets.length = 0; }
+    });
+    tutup();
+    if (z < 0) return gantung ? { gantung: gantung } : null;
+    const S = sets.filter(s => s.rows.length);
+    if (!S.length || (kuat < 2 && !(kuat && (judul || tabel)))) return null;
+    return { a: a, z: z, sets: S, tabel: tabel, dobel: dobel, gantung: gantung && gantung.a >= z ? gantung : null };
+  }
+  // Semua blok lab di catatan (lewati = nomor baris yang sudah diurus riwayat poli)
+  function v4LabBlok(B, lewati, raw) {
+    const peta = new Map(raw), out = [];
+    let i = 0, tunggu = null;
+    while (i < B.length) {
+      if (!B[i].l.trim()) { i++; continue; }
+      if (!B[i].s || B[i].s === 'tutup' || B[i].j === 'u' || lewati.has(i)) { tunggu = null; i++; continue; }
+      let j = i;
+      while (j < B.length && B[j].l.trim() && B[j].j !== 'u' && B[j].s === B[i].s && !lewati.has(j)) j++;
+      const r = v4LabBagian(B.slice(i, j).map(x => x.l), peta, tunggu && tunggu.w);
+      if (r && r.sets) out.push({ a: tunggu && r.a === 0 ? tunggu.a : i + r.a, z: i + r.z, s: B[i].s, sets: r.sets, tabel: r.tabel, dobel: r.dobel });
+      tunggu = r && r.gantung ? { a: i + r.gantung.a, w: r.gantung.w } : null;   // "Lab 27/12:" lalu baris kosong lalu tabelnya
+      i = j;
+    }
+    return out;
+  }
+  // Saran "lab serial": di satu bagian ada pemeriksaan yang sama di dua hasil atau lebih
+  function v4LabSaran(B, lewati, raw) {
+    const per = {}, out = [];
+    v4LabBlok(B, lewati, raw).forEach(b => { (per[b.s] || (per[b.s] = [])).push(b); });
+    Object.keys(per).forEach(s => {
+      const K = per[s], n = {};
+      K.filter(b => b.dobel).forEach(b => out.push({ a: b.a, z: b.z, jenis: 'lab dobel', dobel: true }));
+      if (K.some(b => b.dobel)) return;
+      K.forEach(b => b.sets.forEach(x => Object.keys(x.ada).forEach(k => { n[k] = (n[k] || 0) + 1; })));
+      if ((K.length > 1 || K[0].tabel) && Object.keys(n).some(k => n[k] > 1)) out.push({ a: K[0].a, z: K[K.length - 1].z, jenis: 'lab serial', serial: K });
+    });
+    return out;
+  }
+  // Hasil bertanggal dan berjam sama (mis. darah lengkap dan kimia ditempel terpisah) jadi satu; bentrok bila ada pemeriksaan yang sama
+  function v4LabSatukan(sets) {
+    const out = [];
+    let bentrok = null;
+    sets.forEach((s, i) => {
+      const q = out.filter(x => x.w.tgl === s.w.tgl && x.w.jam === s.w.jam)[0];
+      if (!q) { out.push({ w: s.w, rows: s.rows.slice(), teks: s.teks.slice(), ada: Object.assign({}, s.ada), no: i + 1 }); return; }
+      if (Object.keys(s.ada).some(k => q.ada[k])) { if (!bentrok) bentrok = [q.no, i + 1]; return; }
+      q.rows = q.rows.concat(s.rows); q.teks = q.teks.concat(s.teks); Object.assign(q.ada, s.ada);
+    });
+    return { sets: out, bentrok: bentrok };
+  }
+  // Baris hasil gabungan, ditulis oleh mesin yang sama dengan menu Hasil lab
+  function v4LabTulis(sets) {
+    const S = labUrut(sets.map(s => ({ tgl: s.w.tgl, jam: s.w.jam, luar: !!s.w.luar, baris: s.rows, teks: s.teks })));
+    const L = labSerialLines(S).map(b => { const t = b.map(p => p.t).join('').replace(/\s+$/, ''); return b.some(p => p.abn) && !v4LabAbn(t) ? boldT(t) : t; });
+    S.filter(s => s.teks.length).forEach(s => {   // baris yang tidak terbaca sebagai angka tetap ditulis di bawah tanggalnya
+      const jd = 'Lab ' + labLabel(s) + ':';
+      let q = L.indexOf(jd);
+      if (q < 0) { q = L.length; L.push(jd); }
+      do q++; while (q < L.length && !/^Lab .*:$/.test(L[q]));
+      Array.prototype.splice.apply(L, [q, 0].concat(s.teks));
+    });
+    return L;
+  }
+
   // Resep: "AMLODIPINE 5 MG (30.00 TAB) SIGNA : 1DD1" -> "amlodipine 5 mg 1dd1"
   const V4_OBAT = /\bsigna\b|\(\s*\d+(?:[.,]\d+)?\s*(?:tab|tb|kap|caps?|cap|btl|botol|fls|flc|amp|vial|tube|pcs|strip|sach|pen|supp?|syr|bks|ml|gr?)[a-z]*\.?\s*\)/i;
   // Huruf besar semua jadi huruf kecil, singkatan tetap (HHD, CKD, NSTEMI, NYHA III)
@@ -7457,7 +7652,8 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
   // Semua bagian yang bisa dirapikan: a..z = nomor baris isinya (judul di atasnya tidak ikut)
   function v4Saran(p, t) {
     return v4Konteks(t, () => {
-      const B = v4Baris(t), out = [], P = v4PoliBagian(B), tp = p.st.v4.tp;
+      let out = [];
+      const B = v4Baris(t), P = v4PoliBagian(B), tp = p.st.v4.tp;
       P.isi.forEach(x => { const r = v4RapPoli(B.slice(x.a, x.z).map(y => y.l), x.k); if (r) out.push({ a: x.a, z: x.z, jenis: x.k === 'tx' ? 'obat' : 'diagnosis', L: r }); });
       for (let i = 0; i < B.length;) {
         if (!B[i].l.trim() || P.n.has(i)) { i++; continue; }
@@ -7470,6 +7666,8 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
       }
       // CPPT EMR yang belum disusun: satu tanda untuk seluruh tempelan, tanda lain di dalamnya menunggu
       const blok = tp ? t.slice(tp[0], tp[1]) : '', emr = blok && v4Emr(blok);
+      const lab = v4Lama ? [] : v4LabSaran(B, P.n, p.st.v4.raw), dlm = (x, y) => x.a < y.z && x.z > y.a;
+      if (lab.length) { const bl = lab.reduce((q, y) => q.concat(y.serial || [y]), []); out = lab.concat(out.filter(x => x.jenis.indexOf('lab') !== 0 || !bl.some(y => dlm(x, y)))); }
       if (!emr) return out;
       const brs = n => t.slice(0, n).split('\n').length - 1, a = brs(tp[0] + /^\s*/.exec(blok)[0].length), z = brs(tp[0] + blok.replace(/\s+$/, '').length) + 1;
       return out.filter(x => x.z <= a || x.a >= z).concat({ a: a, z: z, jenis: 'jadikan konsul', emr: emr });
@@ -7506,6 +7704,8 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
   function v4Terap(o, s) {
     const p = v4Dari(o.id);
     if (!p) return;
+    if (s.serial) { v4Serial(o); return; }
+    if (s.dobel) { toast('Ada pemeriksaan yang sama dua kali di tabel ini. Beri baris kosong di antara lab lama dan baru, lalu ketuk ! lagi', true); return; }
     v4Wujud(p); v4Pilih(p);
     const y = o.gulir.scrollTop;
     undoable(s.jenis.charAt(0).toUpperCase() + s.jenis.slice(1) + ' dirapikan', () => {
@@ -7516,6 +7716,61 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
       v4Isi(o);
     });
     o.gulir.scrollTop = y;
+  }
+  // Lab serial: tanggal yang belum tertulis ditanyakan dulu. waktu = [{tgl, jam}] dari popup
+  function v4Serial(o, waktu) {
+    const p = v4Dari(o.id), t = o.ta.value, s = p && v4Saran(p, t).filter(x => x.serial)[0];
+    if (!s) return false;
+    const semua = s.serial.reduce((q, b) => q.concat(b.sets), []).map((x, i) => Object.assign({}, x, { w: Object.assign({}, x.w, waktu ? waktu[i] : {}) }));
+    const r = v4LabSatukan(semua);
+    if (semua.some(x => !x.w.tgl) || r.bentrok) { if (!waktu) v4SerialTanya(o, semua); return r.bentrok && semua.every(x => x.w.tgl) ? r.bentrok : false; }
+    v4Wujud(p); v4Pilih(p);
+    const y = o.gulir.scrollTop;
+    undoable('Lab serial disusun', () => {
+      const L = t.split('\n'), blok = i => s.serial.some(b => i >= b.a && i < b.z), sisa = L.slice(s.a, s.z).filter((l, i) => !blok(s.a + i));   // teks lain di antara dua hasil lab tetap ada, di bawahnya
+      while (sisa.length && !sisa[0].trim()) sisa.shift();
+      while (sisa.length && !sisa[sisa.length - 1].trim()) sisa.pop();
+      L.splice.apply(L, [s.a, s.z - s.a].concat(v4LabTulis(r.sets), sisa.length ? [''].concat(sisa.filter((l, i) => l.trim() || sisa[i - 1].trim())) : []));
+      v4Simpan(p, L.join('\n'));
+      editSeq++; saveSoon();
+      v4Isi(o);
+    });
+    o.gulir.scrollTop = y;
+    return true;
+  }
+  function v4SerialTanya(o, sets) {
+    const w = sets.map(x => ({ tgl: x.w.tgl, jam: x.w.jam })), body = h('div', { class: 'v4-pop' }), pesan = h('p', { class: 'v4-lbp', role: 'status' });
+    const kmrn = () => { const d = new Date(); d.setDate(d.getDate() - 1); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); };
+    body.appendChild(h('p', null, 'Isi tanggalnya. Urutannya otomatis dari yang paling lama; jam boleh kosong.'));
+    sets.forEach((x, i) => {
+      const cuplik = x.rows.map(r => [(LAB_K.get(r.k) || [r.nama, 200])[0] + ' ' + labKual(r.val), (LAB_K.get(r.k) || ['', 200])[1]]).sort((p, q) => p[1] - q[1]).map(q => q[0]);
+      const tgl = h('input', { class: 'in in--sm', type: 'date', value: w[i].tgl, 'aria-label': 'Tanggal lab ' + (i + 1) }), jam = h('input', { class: 'in in--sm', type: 'time', value: w[i].jam, 'aria-label': 'Jam lab ' + (i + 1) + ' (boleh kosong)' }), cepat = h('span', { class: 'chips' });
+      const pilih = () => { cepat.textContent = ''; put(cepat, [['hari ini', tglHariIni()], ['kemarin', kmrn()]].map(q => chip({ l: q[0] }, w[i].tgl === q[1], () => { w[i].tgl = q[1]; tgl.value = q[1]; pilih(); }, 'v4:lab:' + i + q[0], 'chip--sm'))); pesan.textContent = ''; };
+      tgl.addEventListener('input', () => { w[i].tgl = /^\d{4}-\d{2}-\d{2}$/.test(tgl.value) ? tgl.value : ''; pilih(); });
+      jam.addEventListener('input', () => { w[i].jam = /^\d{2}:\d{2}$/.test(jam.value) ? jam.value : ''; pesan.textContent = ''; });
+      pilih();
+      body.appendChild(h('div', { class: 'v4-tp v4-lb' }, h('div', { class: 'v4-tp-n' }, h('b', null, 'Lab ' + (i + 1)), h('span', { class: 'hint' }, cuplik.slice(0, 4).join(' · ') + (cuplik.length > 4 ? ' · +' + (cuplik.length - 4) : ''))), h('div', { class: 'v4-lbw' }, cepat, tgl, jam)));
+    });
+    body.appendChild(pesan);
+    body.appendChild(h('div', { class: 'v4-tp-b' }, h('button', { type: 'button', class: 'btn btn--hl', onclick: () => {
+      const kosong = w.map((x, i) => (x.tgl ? 0 : i + 1)).filter(Boolean);
+      if (kosong.length) { pesan.textContent = 'Tanggal lab ' + kosong.join(' dan ') + ' belum diisi.'; return; }
+      const b = v4LabSatukan(sets.map((x, i) => Object.assign({}, x, { w: w[i] }))).bentrok;
+      if (b) { pesan.textContent = 'Lab ' + b[0] + ' dan lab ' + b[1] + ' tanggalnya sama dan pemeriksaannya ada yang sama. Isi jamnya supaya urutannya jelas.'; return; }
+      closeModal(); v4Serial(o, w);
+    } }, 'Susun serial'), h('button', { type: 'button', class: 'btn', onclick: () => { closeModal(); v4LabPisah(o); } }, 'Jangan digabung')));
+    openModal('Lab serial', body, 'v4lab');
+  }
+  // "Jangan digabung": tiap tabel SIMRS dirapikan di tempatnya masing-masing
+  function v4LabPisah(o) {
+    const p = v4Dari(o.id), t = o.ta.value, s = p && v4Saran(p, t).filter(x => x.serial)[0];
+    if (!s) return;
+    v4Wujud(p); v4Pilih(p);
+    if (!undoable('Lab dirapikan', () => {
+      const L = t.split('\n');
+      s.serial.slice().reverse().filter(b => b.tabel).forEach(b => { const r = v4Konteks(t, () => v4RapLab(L.slice(b.a, b.z), p.st.v4.raw, b.a > 0 && v4Judul(L[b.a - 1]) === 'k')); if (r) L.splice.apply(L, [b.a, b.z - b.a].concat(r)); });
+      v4Simpan(p, L.join('\n')); editSeq++; saveSoon(); v4Isi(o);
+    })) toast('Tidak ada tabel yang perlu dirapikan');
   }
   // CPPT EMR -> konsul. Catatan yang S/O/A/P-nya sudah ditulis sendiri ditanya dulu; ruang, nama, dan DPJP di pembuka selalu dipertahankan
   function v4Jadikan(o, cara) {
@@ -7594,7 +7849,7 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
         emr = [a, t.length - z, lama.slice(a, lama.length - z)];
         setTimeout(() => v4Tawar(o), 420);
       } else if (/[\t ]/.test(ins) || (ins.length > 12 && /\S {2,}\S|\n[ \t]+\S|[ \t]\n/.test(ins))) {
-        const c = v4Bersih(ins, p);
+        const c = v4LabJarak(p, t.slice(0, a), t.slice(t.length - z), v4Bersih(ins, p));
         if (c !== ins) { ta.setRangeText(c, a, t.length - z, 'end'); t = ta.value; }
         setTimeout(() => v4Tawar(o), 420);
       }
@@ -7610,6 +7865,11 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
     clearTimeout(o.tT); o.tT = setTimeout(() => v4Tanda(o), 350);
     saveSoon();
   }
+  function v4LabJarak(p, kiri, kanan, isi) {
+    if (v4Lama || isi.split('\n').filter(l => v4LabBaris(l, new Map(p.st.v4.raw).get(l))).length < 2) return isi;
+    const lab = l => !!l && !!l.trim() && (!!v4LabBaris(l, new Map(p.st.v4.raw).get(l)) || !!labBacaRapi(l, '', false)), A = kiri.split('\n'), Z = kanan.split('\n'), sb = A[A.length - 1], sd = Z[0];
+    return (sb.trim() ? (lab(sb) ? '\n\n' : '') : lab(A[A.length - 2]) ? '\n' : '') + isi + (sd.trim() ? (lab(sd) ? '\n\n' : '') : lab(Z[1]) ? '\n' : '');
+  }
   function v4Tempel(o, e) {
     const raw = e.clipboardData && e.clipboardData.getData('text/plain'), p = v4Dari(o.id);
     if (!raw || !p) return;
@@ -7617,7 +7877,7 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
     const ta = o.ta, c = v4Bersih(raw, p);
     // di tengah kalimat: satu spasi pembatas tetap ada
     const kiri = ta.value.charAt(ta.selectionStart - 1), kanan = ta.value.charAt(ta.selectionEnd), satu = c.indexOf('\n') < 0;
-    const isi = (satu && /^\s/.test(raw) && /\S/.test(kiri) ? ' ' : '') + c + (satu && /\s$/.test(raw) && /\w/.test(kanan) ? ' ' : '');
+    const isi = v4LabJarak(p, ta.value.slice(0, ta.selectionStart), ta.value.slice(ta.selectionEnd), (satu && /^\s/.test(raw) && /\S/.test(kiri) ? ' ' : '') + c + (satu && /\s$/.test(raw) && /\w/.test(kanan) ? ' ' : ''));
     if (isi === raw) { setTimeout(() => { v4Tanda(o); v4Tawar(o); }, 60); return; }
     e.preventDefault();
     let ok = false;
