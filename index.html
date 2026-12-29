@@ -7849,7 +7849,7 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
         emr = [a, t.length - z, lama.slice(a, lama.length - z)];
         setTimeout(() => v4Tawar(o), 420);
       } else if (/[\t ]/.test(ins) || (ins.length > 12 && /\S {2,}\S|\n[ \t]+\S|[ \t]\n/.test(ins))) {
-        const c = v4LabJarak(p, t.slice(0, a), t.slice(t.length - z), v4Bersih(ins, p));
+        const A = t.slice(0, a), Z = t.slice(t.length - z), c = v4LabJarak(p, A, Z, v4Tepi(ins, v4Bersih(ins, p), A, Z));
         if (c !== ins) { ta.setRangeText(c, a, t.length - z, 'end'); t = ta.value; }
         setTimeout(() => v4Tawar(o), 420);
       }
@@ -7868,7 +7868,14 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
   function v4LabJarak(p, kiri, kanan, isi) {
     if (v4Lama || isi.split('\n').filter(l => v4LabBaris(l, new Map(p.st.v4.raw).get(l))).length < 2) return isi;
     const lab = l => !!l && !!l.trim() && (!!v4LabBaris(l, new Map(p.st.v4.raw).get(l)) || !!labBacaRapi(l, '', false)), A = kiri.split('\n'), Z = kanan.split('\n'), sb = A[A.length - 1], sd = Z[0];
-    return (sb.trim() ? (lab(sb) ? '\n\n' : '') : lab(A[A.length - 2]) ? '\n' : '') + isi + (sd.trim() ? (lab(sd) ? '\n\n' : '') : lab(Z[1]) ? '\n' : '');
+    // tabel selalu di barisnya sendiri: baris pertama/terakhirnya tidak boleh menyatu dengan teks di sebelahnya
+    return (sb.trim() ? (v4LabJudul(sb) ? '\n' : '\n\n') : lab(A[A.length - 2]) ? '\n' : '') + isi.trim() + (sd.trim() ? '\n\n' : lab(Z[1]) ? '\n' : '');
+  }
+  // Tempelan yang diawali atau diakhiri ganti baris tetap terpisah dari baris di sebelahnya, walau baris kosong di tepinya dibuang
+  function v4Tepi(raw, c, kiri, kanan) {
+    if (v4Lama) return c;
+    const n = x => '\n'.repeat(Math.min(2, x.split('\n').length - 1)), a = /^\s*/.exec(raw)[0], z = /\s*$/.exec(raw)[0];
+    return (/\n/.test(a) && /\S$/.test(kiri) ? n(a) : '') + c + (/\n/.test(z) && /^\S/.test(kanan) ? n(z) : '');
   }
   function v4Tempel(o, e) {
     const raw = e.clipboardData && e.clipboardData.getData('text/plain'), p = v4Dari(o.id);
@@ -7877,7 +7884,8 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
     const ta = o.ta, c = v4Bersih(raw, p);
     // di tengah kalimat: satu spasi pembatas tetap ada
     const kiri = ta.value.charAt(ta.selectionStart - 1), kanan = ta.value.charAt(ta.selectionEnd), satu = c.indexOf('\n') < 0;
-    const isi = v4LabJarak(p, ta.value.slice(0, ta.selectionStart), ta.value.slice(ta.selectionEnd), (satu && /^\s/.test(raw) && /\S/.test(kiri) ? ' ' : '') + c + (satu && /\s$/.test(raw) && /\w/.test(kanan) ? ' ' : ''));
+    const A = ta.value.slice(0, ta.selectionStart), Z = ta.value.slice(ta.selectionEnd), tepi = v4Tepi(raw, c, A, Z);
+    const isi = v4LabJarak(p, A, Z, tepi !== c ? tepi : (satu && /^\s/.test(raw) && /\S/.test(kiri) ? ' ' : '') + c + (satu && /\s$/.test(raw) && /\w/.test(kanan) ? ' ' : ''));
     if (isi === raw) { setTimeout(() => { v4Tanda(o); v4Tawar(o); }, 60); return; }
     e.preventDefault();
     let ok = false;
