@@ -2331,10 +2331,12 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
   // kata lain (mis. "Analisa gas darah") tetap harus Tab, titik dua, baris baru, atau minimal 2 spasi.
   const EMR_SPASI = /^\s*(Subjective|Objective|Assess?ment|Planning|SUBJECTIVE|OBJECTIVE|ASSESS?MENT|PLANNING)( )(\S[\s\S]*)$/;
   // Judul yang menempel di ujung baris sebelumnya ("... disangkal Objective<Tab>K/U") diturunkan ke baris sendiri
-  const EMR_NEMPEL = /(\S)[ \t]*(Subjective|Objective|Assess?ment|Planning)(?=[ ]*[\t:])/g;
+  const EMR_NEMPEL = /(\S)[ \t]*(Subjective|Objective|Assess?ment|Planning)(?=[ ]*[\t:]|[A-Z0-9])/g;
+  // Judul yang isinya menempel tanpa pemisah ("ObjectiveK/U: Berat", bawaan salinan EMR) diberi Tab. "Objectivenya", "Planning/..." bukan judul
+  const EMR_TANPATAB = /^([ \t]*(?:Subjective|Objective|Assess?ment|Planning))(?!(?:s|ly|nya)(?![A-Za-z]))(?=[A-Za-z0-9(\[<>+\-*•·#"'.~=])/gm;
   function emrBersih(raw) {
-    return String(raw || '').replace(/\r\n?|[\u2028\u2029\u000b\u000c]/g, '\n').replace(/[\u200b-\u200f\u2060\ufeff\u00ad]/g, '')
-      .replace(/[\u00a0\u1680\u2000-\u200a\u202f\u205f\u3000]/g, ' ').replace(EMR_NEMPEL, '$1\n$2');
+    return String(raw || '').replace(/\r\n?|[\u2028\u2029\u000b\u000c\u0085]/g, '\n').replace(/[\u0000-\u0008\u000e-\u001f\u007f-\u009f\u200b-\u200f\u2060\ufeff\u00ad]/g, '')
+      .replace(/[\u00a0\u1680\u2000-\u200a\u202f\u205f\u3000]/g, ' ').replace(EMR_NEMPEL, '$1\n$2').replace(EMR_TANPATAB, '$1\t');
   }
   function emrHead(ln, cur) {
     const m = /^\s*([A-Za-z]+)[ ]*(\t|:|$| {2})([\s\S]*)$/.exec(ln) || EMR_SPASI.exec(ln);
@@ -2398,7 +2400,7 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
   function emrKesBit(t) {
     let x = clean(t).replace(/\s+/g, ' ').replace(/^(compos\s*mentis|composmentis|cm)(?![a-z])/i, 'CM');
     if (x === 'CM') return { t: 'CM', abn: false };
-    if (/^(apatis|apatik|delirium|delir|somnolen[st]?|sopor|soporous|stupor|koma|coma)$/i.test(x)) return { t: x.toLowerCase(), abn: true };
+    if (/^(?:(?:apatis|apatik|delirium|delir|somnolen[st]?|sopor|soporous|stupor|koma|coma)(?:\s*[-\/]\s*(?=[a-z])|$))+$/i.test(x)) return { t: x.toLowerCase(), abn: true };   // juga "sopor-koma"
     if (/^(gcs(?![a-z])|e\s*[1-4x])/i.test(x)) {
       x = x.replace(/^gcs\s*[:=]?\s*/i, '').replace(/([evm])\s*([0-9x])/gi, (s, a, b) => a.toUpperCase() + b.toLowerCase())
         .replace(/E([1-4])\s*V([1-5x])\s*M([1-6])/, 'E$1M$3V$2').replace(/E([1-4])\s*M([1-6])\s*V([1-5x])/, 'E$1M$2V$3');
@@ -2490,7 +2492,7 @@ kbd{padding:0 5px;border:1px solid var(--rule);border-bottom-width:2px;border-ra
     return { head: head, items: items };
   }
   // Temuan PF yang ditebalkan: nama temuan + tanda positif (rh +/+, NT (+), edema tungkai +/-), atau frasa yang memang tidak normal
-  const EMR_PFPOS = '(?:rh|rhonki|ronki|ronkhi|rhonkhi|wh|wheezing|wheez|nt|nyeri\\s+tekan|nyeri\\s+ketok(?:\\s+cva)?|nyeri\\s+lepas|nyeri\\s+gerak|cva|edema|oedema|udem|ikterik|ikt|ca|anemis|konjungtiva\\s+anemis|si|sklera\\s+ikterik|sianosis|murmur|gallop|defans(?:\\s+muskular)?|asites|ascites|undulasi|shifting\\s+dullness|retraksi|pch|nch|napas\\s+cuping\\s+hidung|nafas\\s+cuping\\s+hidung|kgb|kaku\\s+kuduk|kk|brudzinski(?:\\s+[iv1-4]+)?|kernig|lasegue|laseque|babinski|chaddock|hoffman|tromner|krepitasi|deformitas|hematom|hematoma|jejas|distensi|meteorismus|murphy(?:\\s+sign)?|mc\\s*burney|rovsing|psoas(?:\\s+sign)?|obturator(?:\\s+sign)?|blumberg|ballotement|mata\\s+cekung|stridor|gurgling|snoring|darah)(?![a-z])';
+  const EMR_PFPOS = '(?:rh|rhonki|ronki|ronkhi|rhonkhi|wh|wheezing|wheez|lateralisasi|nt|nyeri\\s+tekan|nyeri\\s+ketok(?:\\s+cva)?|nyeri\\s+lepas|nyeri\\s+gerak|cva|edema|oedema|udem|ikterik|ikt|ca|anemis|konjungtiva\\s+anemis|si|sklera\\s+ikterik|sianosis|murmur|gallop|defans(?:\\s+muskular)?|asites|ascites|undulasi|shifting\\s+dullness|retraksi|pch|nch|napas\\s+cuping\\s+hidung|nafas\\s+cuping\\s+hidung|kgb|kaku\\s+kuduk|kk|brudzinski(?:\\s+[iv1-4]+)?|kernig|lasegue|laseque|babinski|chaddock|hoffman|tromner|krepitasi|deformitas|hematom|hematoma|jejas|distensi|meteorismus|murphy(?:\\s+sign)?|mc\\s*burney|rovsing|psoas(?:\\s+sign)?|obturator(?:\\s+sign)?|blumberg|ballotement|mata\\s+cekung|stridor|gurgling|snoring|darah)(?![a-z])';
   const EMR_SIGN = '\\s*\\(?\\s*(?:\\+\\s*\\/\\s*[+-]|-\\s*\\/\\s*\\+|\\+{1,3}|positif)\\s*\\)?';
   const EMR_PFRE = new RegExp('(^|[^a-z0-9])(' + EMR_PFPOS + '(?:\\s+[a-z.]+){0,2}' + EMR_SIGN + '|anisokor|akral\\s+dingin|asimetris|crt\\s*[>≥]\\s*[2-9](?:\\s*(?:s|dtk|detik)(?![a-z]))?|bu\\s*(?:\\(\\s*-\\s*\\)|-(?!\\s*\\/)|menurun|meningkat|↑|↓)|ves(?:ikuler)?\\s*(?:↓|menurun)|(?:gds|gula\\s+darah\\s+sewaktu)\\s*[:=]?\\s*(?:[2-9]\\d{2}|[1-6]\\d)(?!\\d)(?:\\s*mg\\s*\\/\\s*dl)?|(?:vas|nrs|skala\\s+nyeri|nyeri)\\s*[:=]\\s*(?:[4-9]|10)(?!\\d))', 'gi');
   function emrMark(line) {
